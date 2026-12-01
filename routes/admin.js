@@ -12,6 +12,7 @@ const { analyzeSubscribers } = require('../lib/subscriber-analysis');
 const { planTrim, applyTrim, restorePaused } = require('../lib/subscriber-trim');
 const indexNow = require('../lib/indexnow');
 const automation = require('../lib/automation');
+const { renderPaste, PASTE_CSS, COPY_JS } = require('../lib/blog-paste');
 
 // --- Cookie options ---
 const COOKIE_OPTS = {
@@ -100,7 +101,7 @@ router.get('/dashboard', requireLogin, async (req, res) => {
   try {
     const supabase = req.supabase;
     const days = [7, 30, 90].includes(Number(req.query.days)) ? Number(req.query.days) : 30;
-    const [colRes, nlRes, typesRes, projRes, stats, mailing, auto] = await Promise.all([
+    const [colRes, nlRes, typesRes, projRes, stats, mailing, auto, blogReview] = await Promise.all([
       // 본문·썸네일 같은 긴 칸은 빼고 표에 필요한 칸만 (has_content: 긴 글이나 예전 요약이 있는지)
       Promise.all([
         supabase.from('columns').select('id, title, url, image, category, sort_order, published_on, summary_ready').order('sort_order'),
@@ -120,7 +121,10 @@ router.get('/dashboard', requireLogin, async (req, res) => {
       automation.getOverview(supabase).catch(err => {
         console.error('Automation overview error:', err.message || err);
         return { setupNeeded: true, error: err.message || String(err) };
-      })
+      }),
+      // 블로그 새글초안 '검토대기' 수 (blog_drafts.sql 실행 전이면 0)
+      supabase.from('blog_drafts').select('id', { count: 'exact', head: true }).eq('status', 'review')
+        .then(r => r.count || 0, () => 0)
     ]);
 
     res.render('admin/dashboard', {
@@ -131,7 +135,8 @@ router.get('/dashboard', requireLogin, async (req, res) => {
       govProjects: projRes.data || [],
       stats,
       mailing,
-      automation: auto
+      automation: auto,
+      blogReview
     });
   } catch (err) {
     console.error('Dashboard error:', err);
@@ -691,6 +696,114 @@ router.post('/automation/social/:id/posted', requireLogin, async (req, res) => {
 
 router.post('/automation/social/:id/delete', requireLogin, async (req, res) => {
   const { error } = await req.supabase.from('social_posts').delete().eq('id', req.params.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+// --- 블로그 새글초안 (supabase/blog_drafts.sql) ---
+// 관리자가 주제·방향·참고자료로 요청 → Claude Code가 scripts/blog-draft.js로 글·이미지를 올림 → 여기서 검토·붙여넣기
+const BLOG_DRAFT_STATUS = { requested: '작성 요청', review: '검토대기', revise: '수정 요청', done: '검토완료' };
+const MAX_ATTACH_BYTES = 2.8 * 1024 * 1024; // 요청 한 번(4mb)·Vercel 한도 안에서 base64로 보내기 위함
+
+async function loadBlogDraft(req, res, next) {
+  const { data, error } = await req.supabase.from('blog_drafts').select('*').eq('id', req.params.id).maybeSingle();
+  if (error || !data) return res.status(404).send('초안을 찾을 수 없습니다.');
+  req.draft = data;
+  next();
+}
+
+router.get('/blog-drafts', requireLogin, async (req, res) => {
+  const { data, error } = await req.supabase.from('blog_drafts')
+    .select('id, created_at, updated_at, status, topic, title, written_at, done_at').order('created_at', { ascending: false });
+  res.render('admin/blog-drafts', {
+    title: '블로그 새글초안', drafts: data || [], statusLabel: BLOG_DRAFT_STATUS,
+    setupNeeded: !!error, error: error ? error.message : null
+  });
+});
+
+// 작성 요청 만들기 (붙임 파일은 만든 뒤 /files로 하나씩 올림)
+router.post('/blog-drafts', requireLogin, async (req, res) => {
+  const topic = String(req.body.topic || '').trim();
+  if (!topic) return res.status(400).json({ error: '주제를 입력하세요.' });
+  const { data, error } = await req.supabase.from('blog_drafts').insert({
+    topic: topic.slice(0, 300),
+    direction: String(req.body.direction || '').trim().slice(0, 5000) || null,
+    notes: String(req.body.notes || '').trim().slice(0, 10000) || null
+  }).select('id').single();
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true, id: data.id });
+});
+
+router.post('/blog-drafts/:id/files', requireLogin, loadBlogDraft, async (req, res) => {
+  const { name, data } = req.body;
+  const m = String(data || '').match(/^data:([^;,]*);base64,(.+)$/);
+  if (!name || !m) return res.status(400).json({ error: '파일을 읽지 못했습니다.' });
+  if (Buffer.byteLength(m[2], 'base64') > MAX_ATTACH_BYTES) return res.status(400).json({ error: `${name}: 2.8MB 이하 파일만 올릴 수 있습니다.` });
+  const { count } = await req.supabase.from('blog_draft_assets').select('id', { count: 'exact', head: true })
+    .eq('draft_id', req.draft.id).eq('kind', 'attachment');
+  const { error } = await req.supabase.from('blog_draft_assets').insert({
+    draft_id: req.draft.id, kind: 'attachment', seq: count || 0,
+    name: String(name).slice(0, 200), mime: m[1] || 'application/octet-stream', data
+  });
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+router.get('/blog-drafts/:id', requireLogin, loadBlogDraft, async (req, res) => {
+  const { data: assets } = await req.supabase.from('blog_draft_assets')
+    .select('id, kind, seq, name, mime, prompt').eq('draft_id', req.draft.id).order('kind').order('seq');
+  const paste = req.draft.body ? renderPaste(`[제목] ${req.draft.title || ''}\n${req.draft.body}`) : null;
+  const byName = new Map((assets || []).filter(a => a.kind !== 'attachment').map(a => [a.name, a]));
+  res.render('admin/blog-draft', {
+    title: `블로그 초안 — ${req.draft.title || req.draft.topic}`,
+    draft: req.draft, statusLabel: BLOG_DRAFT_STATUS, paste,
+    slots: paste ? paste.slots.map(s => ({ ...s, asset: byName.get(s.name) || null })) : [],
+    attachments: (assets || []).filter(a => a.kind === 'attachment'),
+    PASTE_CSS, COPY_JS
+  });
+});
+
+// 붙임 파일·이미지 내려받기 (?download=1 이면 저장 창)
+router.get('/blog-drafts/:id/assets/:assetId', requireLogin, async (req, res) => {
+  const { data } = await req.supabase.from('blog_draft_assets').select('name, data')
+    .eq('id', req.params.assetId).eq('draft_id', req.params.id).maybeSingle();
+  const m = data && String(data.data || '').match(/^data:([^;,]*);base64,([\s\S]+)$/);
+  if (!m) return res.status(404).send('파일이 없습니다.');
+  // 이미지·PDF만 브라우저에서 바로 열고, 그 밖의 파일은 항상 내려받기
+  const inline = /^(image\/(jpeg|png|gif|webp)|application\/pdf)$/i.test(m[1]);
+  if (req.query.download || !inline) res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(data.name)}`);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.type(inline ? m[1] : 'application/octet-stream').send(Buffer.from(m[2], 'base64'));
+});
+
+// 제목·본문 직접 고치기
+router.post('/blog-drafts/:id', requireLogin, loadBlogDraft, async (req, res) => {
+  const update = { updated_at: new Date().toISOString() };
+  if (typeof req.body.title === 'string') update.title = req.body.title.trim().slice(0, 300);
+  if (typeof req.body.body === 'string') update.body = req.body.body.replace(/\r/g, '').slice(0, 100000);
+  const { error } = await req.supabase.from('blog_drafts').update(update).eq('id', req.draft.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+// 상태 바꾸기: 검토완료 / 수정 요청(내용 필수) / 검토대기로 되돌리기
+router.post('/blog-drafts/:id/status', requireLogin, loadBlogDraft, async (req, res) => {
+  const status = req.body.status;
+  if (!['review', 'revise', 'done'].includes(status)) return res.status(400).json({ error: '알 수 없는 상태입니다.' });
+  const update = { status, updated_at: new Date().toISOString() };
+  if (status === 'revise') {
+    const feedback = String(req.body.feedback || '').trim();
+    if (!feedback) return res.status(400).json({ error: '고칠 내용을 적어 주세요.' });
+    update.feedback = feedback.slice(0, 5000);
+  }
+  update.done_at = status === 'done' ? new Date().toISOString() : null;
+  const { error } = await req.supabase.from('blog_drafts').update(update).eq('id', req.draft.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true, status });
+});
+
+router.post('/blog-drafts/:id/delete', requireLogin, async (req, res) => {
+  const { error } = await req.supabase.from('blog_drafts').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });
   res.json({ ok: true });
 });
