@@ -29,7 +29,7 @@ ${PASTE_CSS}
 ol{padding-left:0;list-style:none}li{margin-bottom:16px}li img{max-width:360px;margin-top:6px;border:1px solid #ddd}
 .todo{color:#b8892a}
 </style></head><body>
-<div class="bar"><button onclick="copyRich('paste-title')">① 제목 복사</button><button onclick="copyRich('paste-content')">② 본문 복사</button><span id="copy-msg">스마트에디터에서 제목 칸·본문 칸에 각각 Ctrl+V</span></div>
+<div class="bar"><button onclick="copyText(document.getElementById('paste-title').innerText)">① 제목 복사</button><button onclick="copyRich('paste-content')">② 본문 복사</button><span id="copy-msg">스마트에디터에서 제목 칸·본문 칸에 각각 Ctrl+V</span></div>
 <div class="wrap">
 <div class="box"><h2>제목</h2><div id="paste-title">${esc(title)}</div></div>
 <div class="box"><h2>본문</h2><div id="paste-content">${html}</div></div>

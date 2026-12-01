@@ -24,7 +24,7 @@
 <% const d = draft; const written = !!paste; %>
 <% if (written) { %>
 <div class="copybar text-white px-4 py-3 flex flex-wrap gap-2 items-center">
-    <button onclick="copyRich('paste-title')" class="font-bold py-2 px-4 rounded"><i class="fas fa-heading mr-1"></i>① 제목 복사</button>
+    <button onclick="copyText(document.getElementById('paste-title').innerText)" class="font-bold py-2 px-4 rounded"><i class="fas fa-heading mr-1"></i>① 제목 복사</button>
     <button onclick="copyRich('paste-content')" class="font-bold py-2 px-4 rounded"><i class="fas fa-copy mr-1"></i>② 본문 복사</button>
     <span id="copy-msg" class="text-sm text-yellow-100">스마트에디터 제목 칸·본문 칸에 각각 Ctrl+V → 노란 📷 자리에 아래 이미지를 순서대로</span>
 </div>
