@@ -13,6 +13,7 @@ const { planTrim, applyTrim, restorePaused } = require('../lib/subscriber-trim')
 const indexNow = require('../lib/indexnow');
 const automation = require('../lib/automation');
 const { renderPaste, PASTE_CSS, COPY_JS } = require('../lib/blog-paste');
+const { mdToHtml } = require('../lib/md-lite');
 
 // --- Cookie options ---
 const COOKIE_OPTS = {
@@ -696,6 +697,56 @@ router.post('/automation/social/:id/posted', requireLogin, async (req, res) => {
 
 router.post('/automation/social/:id/delete', requireLogin, async (req, res) => {
   const { error } = await req.supabase.from('social_posts').delete().eq('id', req.params.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+// --- 순위 분석 (supabase/rank_analyses.sql, scripts/rank-request.js) ---
+// 관리자가 화면에서 본 순위·상위 글 주소로 요청 → Claude Code가 분석해 결과(마크다운)를 올림
+const RANK_STATUS = { requested: '분석 요청', done: '분석 완료' };
+
+router.get('/rank-analysis', requireLogin, async (req, res) => {
+  const { data, error } = await req.supabase.from('rank_analyses')
+    .select('id, created_at, status, keyword, our_rank, analyzed_at').order('created_at', { ascending: false });
+  res.render('admin/rank-analyses', { title: '순위 분석', items: data || [], statusLabel: RANK_STATUS,
+    setupNeeded: !!error, error: error ? error.message : null });
+});
+
+router.post('/rank-analysis', requireLogin, async (req, res) => {
+  const keyword = String(req.body.keyword || '').trim();
+  const urls = String(req.body.top_urls || '').split(/[\s,]+/).map(s => s.trim()).filter(u => /^https?:\/\//.test(u));
+  if (!keyword) return res.status(400).json({ error: '키워드를 입력하세요.' });
+  if (!urls.length) return res.status(400).json({ error: '상위 글 주소를 한 줄에 하나씩 순위 순서대로 넣어 주세요.' });
+  const rank = parseInt(req.body.our_rank, 10);
+  const { data, error } = await req.supabase.from('rank_analyses').insert({
+    keyword: keyword.slice(0, 100),
+    our_rank: Number.isFinite(rank) && rank > 0 ? rank : null,
+    our_url: /^https?:\/\//.test(String(req.body.our_url || '').trim()) ? String(req.body.our_url).trim() : null,
+    top_urls: urls.slice(0, 20).join('\n'),
+    terms: String(req.body.terms || '').trim().slice(0, 300) || null,
+    notes: String(req.body.notes || '').trim().slice(0, 3000) || null
+  }).select('id').single();
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true, id: data.id });
+});
+
+router.get('/rank-analysis/:id', requireLogin, async (req, res) => {
+  const { data, error } = await req.supabase.from('rank_analyses').select('*').eq('id', req.params.id).maybeSingle();
+  if (error || !data) return res.status(404).send('분석을 찾을 수 없습니다.');
+  res.render('admin/rank-analysis', { title: `순위 분석 — ${data.keyword}`, item: data, statusLabel: RANK_STATUS,
+    resultHtml: data.result_md ? mdToHtml(data.result_md) : '' });
+});
+
+// 다시 분석 요청 (주소를 바꿨거나 다시 보고 싶을 때)
+router.post('/rank-analysis/:id/rerun', requireLogin, async (req, res) => {
+  const { error } = await req.supabase.from('rank_analyses')
+    .update({ status: 'requested', updated_at: new Date().toISOString() }).eq('id', req.params.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ ok: true });
+});
+
+router.post('/rank-analysis/:id/delete', requireLogin, async (req, res) => {
+  const { error } = await req.supabase.from('rank_analyses').delete().eq('id', req.params.id);
   if (error) return res.status(500).json({ error: error.message });
   res.json({ ok: true });
 });

@@ -48,6 +48,9 @@
                     <i class="fas fa-robot mr-2"></i>자동화
                     <% const openTasks = automation && automation.tasks ? automation.tasks.length : 0; if (openTasks) { %><span class="ml-1 bg-red-500 text-white text-xs rounded-full px-2"><%= openTasks %></span><% } %>
                 </button>
+                <a href="/admin/rank-analysis" class="py-3 px-6 font-semibold text-gray-600 border-b-2 border-transparent hover:text-blue-600">
+                    <i class="fas fa-magnifying-glass-chart mr-2"></i>순위 분석
+                </a>
                 <a href="/admin/blog-drafts" class="py-3 px-6 font-semibold text-gray-600 border-b-2 border-transparent hover:text-blue-600">
                     <i class="fas fa-pen-nib mr-2"></i>블로그 새글초안
                     <% if (typeof blogReview !== 'undefined' && blogReview) { %><span class="ml-1 bg-yellow-500 text-white text-xs rounded-full px-2" title="검토대기"><%= blogReview %></span><% } %>

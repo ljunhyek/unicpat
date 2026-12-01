@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .st-requested { background:#e0e7ff; color:#3730a3; }
+        .st-done { background:#d1fae5; color:#065f46; }
+        .result { line-height: 1.8; color: #1f2937; }
+        .result h2 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 .6rem; color: #111827; }
+        .result h3 { font-size: 1.15rem; font-weight: 700; margin: 1.3rem 0 .5rem; color: #111827; }
+        .result h4, .result h5 { font-weight: 700; margin: 1rem 0 .4rem; }
+        .result p { margin: .5rem 0; }
+        .result ul { margin: .4rem 0 .4rem 1.2rem; list-style: disc; }
+        .result li.sub { margin-left: 1.2rem; list-style: circle; }
+        .result a { color: #2563eb; text-decoration: underline; word-break: break-all; }
+        .result .md-table { overflow-x: auto; margin: .8rem 0; }
+        .result table { border-collapse: collapse; font-size: .85rem; min-width: 100%; }
+        .result th, .result td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; vertical-align: top; }
+        .result th { background: #f3f4f6; white-space: nowrap; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+<% const a = item; %>
+<div class="container mx-auto p-4 md:p-8 max-w-5xl">
+    <div class="flex flex-wrap justify-between items-center mb-4 gap-2">
+        <a href="/admin/rank-analysis" class="text-blue-600 hover:underline"><i class="fas fa-arrow-left mr-1"></i>순위 분석 목록</a>
+        <span class="st-<%= a.status %> px-3 py-1 rounded font-bold text-sm"><%= statusLabel[a.status] %></span>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-5 mb-5">
+        <h1 class="text-xl font-bold text-gray-800 mb-3">"<%= a.keyword %>" <span class="text-gray-500 font-normal">— 우리 글 <%= a.our_rank ? a.our_rank + '위' : '순위 없음' %></span></h1>
+        <dl class="text-sm space-y-2">
+            <div><dt class="font-semibold text-gray-600">상위 글</dt>
+                <dd><ol class="list-decimal ml-5">
+                    <% a.top_urls.split('\n').filter(Boolean).forEach(u => { %><li><a href="<%= u %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline break-all"><%= u %></a></li><% }) %>
+                </ol></dd></div>
+            <% if (a.our_url) { %><div><dt class="font-semibold text-gray-600">우리 글</dt><dd><a href="<%= a.our_url %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline break-all"><%= a.our_url %></a></dd></div><% } %>
+            <% if (a.terms) { %><div><dt class="font-semibold text-gray-600">함께 셀 낱말</dt><dd><%= a.terms %></dd></div><% } %>
+            <% if (a.notes) { %><div><dt class="font-semibold text-gray-600">메모</dt><dd class="whitespace-pre-wrap"><%= a.notes %></dd></div><% } %>
+            <div class="text-gray-500">요청 <%= new Date(a.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) %>
+                <% if (a.analyzed_at) { %> · 분석 <%= new Date(a.analyzed_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' }) %><% } %></div>
+        </dl>
+    </div>
+
+    <% if (a.status === 'requested') { %>
+    <div class="bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-lg p-5 mb-5">
+        <b>아직 분석하지 않았습니다.</b> 프로젝트 폴더에서 Claude Code에 <b>"순위 분석 요청 처리해줘"</b>라고 하면 상위 글과 우리 글을 읽고 비교해 이 화면에 결과를 올립니다.
+    </div>
+    <% } %>
+
+    <% if (resultHtml) { %>
+    <div class="bg-white rounded-lg shadow p-6 mb-5 result"><%- resultHtml %></div>
+    <% } %>
+
+    <div class="bg-white rounded-lg shadow p-5 mb-10 flex flex-wrap gap-2 items-center">
+        <% if (a.status === 'done') { %>
+        <button onclick="act('rerun')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold py-2 px-4 rounded-lg"><i class="fas fa-rotate mr-1"></i>다시 분석 요청</button>
+        <% } %>
+        <button onclick="act('delete')" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg"><i class="fas fa-trash mr-1"></i>삭제</button>
+        <span id="msg" class="text-sm text-gray-600"></span>
+    </div>
+</div>
+<script>
+async function act(kind) {
+    if (kind === 'delete' && !confirm('이 분석을 삭제할까요?')) return;
+    const res = await fetch(`/admin/rank-analysis/<%= a.id %>/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) return document.getElementById('msg').textContent = j.error || '오류';
+    location.href = kind === 'delete' ? '/admin/rank-analysis' : location.href;
+}
+</script>
+</body>
+</html>

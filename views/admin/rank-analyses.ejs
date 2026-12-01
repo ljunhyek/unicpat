@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .st-requested { background:#e0e7ff; color:#3730a3; }
+        .st-done { background:#d1fae5; color:#065f46; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+<div class="container mx-auto p-4 md:p-8 max-w-5xl">
+    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 pb-4 border-b">
+        <h1 class="text-2xl font-bold text-gray-800 mb-3 sm:mb-0"><i class="fas fa-magnifying-glass-chart mr-2"></i>순위 분석</h1>
+        <a href="/admin/dashboard" class="text-blue-600 hover:underline"><i class="fas fa-arrow-left mr-1"></i>관리자 대시보드</a>
+    </div>
+
+    <% if (setupNeeded) { %>
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 mb-6">
+        <b>처음 한 번 설정이 필요합니다.</b> Supabase 대시보드 → SQL Editor에서 <code>supabase/rank_analyses.sql</code>을 실행해 주세요.
+        <div class="text-sm mt-1 text-red-600"><%= error %></div>
+    </div>
+    <% } %>
+
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="text-lg font-bold text-gray-800 mb-1">분석 요청</h2>
+        <p class="text-sm text-gray-500 mb-4">네이버에서 키워드를 검색해 본 순위와 상위 글 주소를 넣어 주세요. Claude Code에서 <b>"순위 분석 요청 처리해줘"</b>라고 하면 상위 글과 우리 글을 비교해 결과를 이 화면에 올립니다.</p>
+        <form id="req-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2">
+                    <label class="block font-semibold text-gray-700 mb-1">키워드 <span class="text-red-500">*</span></label>
+                    <input name="keyword" required maxlength="100" class="w-full border rounded px-3 py-2" placeholder="예: 특허 우선심사">
+                </div>
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">우리 글 순위</label>
+                    <input name="our_rank" type="number" min="1" class="w-full border rounded px-3 py-2" placeholder="예: 15 (없으면 비움)">
+                </div>
+            </div>
+            <div>
+                <label class="block font-semibold text-gray-700 mb-1">상위 글 주소 <span class="text-red-500">*</span> <span class="text-sm font-normal text-gray-500">(한 줄에 하나, 1위부터 순서대로, 5개 정도)</span></label>
+                <textarea name="top_urls" rows="5" required class="w-full border rounded px-3 py-2 font-mono text-sm" placeholder="https://blog.naver.com/.../...&#10;https://blog.naver.com/.../..."></textarea>
+            </div>
+            <div>
+                <label class="block font-semibold text-gray-700 mb-1">우리 글 주소 <span class="text-sm font-normal text-gray-500">(상위 목록에 없을 때)</span></label>
+                <input name="our_url" class="w-full border rounded px-3 py-2 font-mono text-sm" placeholder="https://blog.naver.com/unicpat/...">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">함께 셀 낱말 <span class="text-sm font-normal text-gray-500">(쉼표로)</span></label>
+                    <input name="terms" class="w-full border rounded px-3 py-2" placeholder="예: 가출원, 임시명세서, 국내우선권">
+                </div>
+                <div>
+                    <label class="block font-semibold text-gray-700 mb-1">메모</label>
+                    <input name="notes" class="w-full border rounded px-3 py-2" placeholder="예: 블로그 탭 기준, 12/1 오후 확인">
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-lg"><i class="fas fa-paper-plane mr-1"></i>분석 요청</button>
+                <span id="req-msg" class="text-sm text-gray-600"></span>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+        <% if (!items.length) { %>
+            <p class="text-gray-500 py-6 text-center">아직 분석이 없습니다.</p>
+        <% } else { %>
+        <table class="w-full text-sm">
+            <thead><tr class="text-left text-gray-500 border-b">
+                <th class="py-2 w-24">상태</th><th class="py-2">키워드</th><th class="py-2 w-24 text-center">우리 순위</th><th class="py-2 w-28 hidden sm:table-cell">요청일</th><th class="py-2 w-10"></th>
+            </tr></thead>
+            <tbody>
+            <% items.forEach(a => { %>
+                <tr class="border-b hover:bg-gray-50">
+                    <td class="py-3"><span class="st-<%= a.status %> px-2 py-1 rounded text-xs font-bold whitespace-nowrap"><%= statusLabel[a.status] %></span></td>
+                    <td class="py-3"><a href="/admin/rank-analysis/<%= a.id %>" class="font-semibold text-gray-800 hover:text-blue-600"><%= a.keyword %></a></td>
+                    <td class="py-3 text-center"><%= a.our_rank ? a.our_rank + '위' : '-' %></td>
+                    <td class="py-3 text-gray-500 hidden sm:table-cell"><%= new Date(a.created_at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' }) %></td>
+                    <td class="py-3 text-right"><button class="del text-red-500 hover:text-red-700" data-id="<%= a.id %>" title="삭제"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+        <% } %>
+    </div>
+</div>
+<script>
+async function post(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || `오류 (${res.status})`);
+    return j;
+}
+document.getElementById('req-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('req-msg');
+    try {
+        const { id } = await post('/admin/rank-analysis', Object.fromEntries(new FormData(f)));
+        location.href = `/admin/rank-analysis/${id}`;
+    } catch (err) { msg.textContent = err.message; }
+});
+document.querySelectorAll('.del').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('이 분석을 삭제할까요?')) return;
+    try { await post(`/admin/rank-analysis/${b.dataset.id}/delete`); b.closest('tr').remove(); } catch (err) { alert(err.message); }
+}));
+</script>
+</body>
+</html>
