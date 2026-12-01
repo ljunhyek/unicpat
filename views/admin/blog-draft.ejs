@@ -92,7 +92,7 @@
     <!-- 직접 고치기 -->
     <details class="bg-white rounded-lg shadow p-6 mb-5">
         <summary class="font-bold text-gray-800 cursor-pointer"><i class="fas fa-edit mr-1"></i>제목·본문 직접 고치기</summary>
-        <p class="text-sm text-gray-500 mt-2 mb-3">규칙: <code>▌</code>소제목, <code>&gt; </code>인용, <code>[표]</code> 다음 줄부터 <code>| 칸 | 칸 |</code>, <code>[이미지: 이름]</code>은 그대로 두세요.</p>
+        <p class="text-sm text-gray-500 mt-2 mb-3">규칙: <code>▌</code>소제목, <code>&gt; </code>인용, <code>[표]</code> 다음 줄부터 <code>| 칸 | 칸 |</code>, <code>[이미지: 이름]</code>은 그대로 두세요. 링크는 <code>[글자](https://주소)</code>.</p>
         <input id="ed-title" class="w-full border rounded px-3 py-2 mb-3 font-bold" value="<%= d.title %>">
         <textarea id="ed-body" rows="24" class="w-full border rounded px-3 py-2 font-mono text-sm"><%= d.body %></textarea>
         <button onclick="saveEdit()" class="mt-3 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-lg">저장</button>
