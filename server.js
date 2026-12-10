@@ -63,7 +63,14 @@ app.use((req, res, next) => {
 
 // 정적 파일 (CSS, JS, 이미지)을 제공하기 위한 미들웨어
 // redirect: false — public/newsletter 폴더가 있어도 /newsletter 주소가 /newsletter/ 로 돌지 않고 바로 페이지로 가도록
-app.use(express.static(path.join(__dirname, 'public'), { redirect: false }));
+// Cache-Control — Vercel CDN이 파일을 30일 보관(s-maxage)해서, 같은 이미지를 요청마다 서버 함수에서 다시 내보내지 않음
+//   (Fast Origin Transfer·함수 실행 횟수 절약). public 파일은 배포할 때만 바뀌고, 새로 배포하면 CDN 보관분도 새로 받음.
+//   브라우저 보관은 하루(max-age) — 이미지를 같은 이름으로 바꿔도 방문자에게 늦어도 하루 뒤 반영
+const STATIC_CACHE = 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400';
+app.use(express.static(path.join(__dirname, 'public'), {
+    redirect: false,
+    setHeaders: (res) => res.setHeader('Cache-Control', STATIC_CACHE)
+}));
 
 // 외부 서비스 웹훅 — 서명 확인에 본문 원본이 필요하므로 본문 파싱 미들웨어보다 먼저 연결
 app.use('/api/webhooks', webhookRoutes);
