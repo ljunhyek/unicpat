@@ -5,7 +5,7 @@
         padding-top: 120px;
         padding-bottom: 80px;
         margin-top: -80px;
-        background-color: #EDFBE2;
+        background-color: #F3F6F8;
     }
     .section-title {
         position: relative;
@@ -21,11 +21,11 @@
         left: 50%;
         width: 60px;
         height: 3px;
-        background: #54B435;
+        background: #1B6E8A;
         transform: translateX(-50%);
     }
     .btn-primary {
-        background: #54B435;
+        background: #1B6E8A;
         color: white;
         padding: 0.75rem 1.5rem;
         border-radius: 5px;
@@ -33,7 +33,7 @@
         transition: background 0.3s;
     }
     .btn-primary:hover {
-        background: #469b2d;
+        background: #145A72;
     }
     .newsletter-card {
         display: block;
@@ -42,16 +42,17 @@
         border-radius: 8px;
         box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         transition: transform 0.3s, box-shadow 0.3s;
-        border-left: 4px solid #54B435;
+        border-left: 4px solid #1B6E8A;
     }
     .newsletter-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(84, 180, 53, 0.1);
+        box-shadow: 0 10px 25px rgba(27, 110, 138, 0.1);
     }
 </style>
 
 <!-- 뉴스레터 소개 및 구독신청 섹션 -->
-<section class="page-header">
+<%- include('partials/page-top', { key: 'newsletter' }) %>
+<section class="u-intro">
     <div class="container mx-auto text-center">
         <h1 class="section-title text-4xl font-bold">유니크 뉴스레터</h1>
         <p class="text-lg text-[#2F3B40] max-w-3xl mx-auto my-8 leading-relaxed">

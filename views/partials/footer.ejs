@@ -1,71 +1,39 @@
     </main>
     <!-- 메인 컨텐츠 끝 -->
 
-    <footer class="footer py-12">
-        <div class="container mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <h3 class="text-xl font-bold text-white mb-4"><%= lang === 'en' ? 'Unic Patent Firm' : '유니크 특허사무소' %></h3>
-                    <p class="text-gray-300 mb-4"><%= lang === 'en' ? 'Your partner in maximizing the value of intellectual property' : '지식재산권의 가치를 극대화하는 파트너' %></p>
-                    <div class="flex space-x-4">
-                        <a href="https://blog.naver.com/unicpat" target="_blank" class="text-gray-300 hover:text-white">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" role="img">
-                                <path d="M16.5 6.375c0-1.625-1.375-3-3-3s-3 1.375-3 3.001c0 1.5 1.125 2.75 2.625 2.875v5.312h-3.375v-5.25c1.5-.125 2.625-1.375 2.625-2.876C12 4.75 10.875 3.5 9.375 3.5S6.75 4.75 6.75 6.25c0 1.5 1.125 2.75 2.625 2.875v8.375h5.25V9.25c1.5-.125 2.625-1.375 2.625-2.875M5.25 2.25a3 3 0 0 0-3 3v13.5a3 3 0 0 0 3 3h13.5a3 3 0 0 0 3-3V5.25a3 3 0 0 0-3-3z"/>
-                            </svg>
-                        </a>
+<%
+    const isEn = lang === 'en';
+    const menuShown = siteMenu.filter(m => !(isEn && m.koOnly));
+    const itemsOf = m => m.items.filter(i => !(isEn && i.koOnly));
+    const label = o => isEn ? (o.en || o.ko) : o.ko;
+%>
+    <footer class="u-foot">
+        <div class="u-wrap">
+            <div class="u-foot-grid">
+                <div class="u-foot-brand">
+                    <div class="u-foot-name"><%= isEn ? 'Unic Patent Firm' : '유니크 특허사무소' %></div>
+                    <% if (isEn) { %>
+                    <p>Representative patent attorney: Junhyeok Lee<br>#279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil, Seohae-gu, Incheon (Cheongna Sun&amp;Ville The Terrace)</p>
+                    <% } else { %>
+                    <p>대표 변리사 이준혁<br>인천광역시 서해구 청라커낼로 288번길 26, 103동 279호(청라썬앤빌더테라스)</p>
+                    <% } %>
+                    <p>T. <a href="tel:032-288-7960">032-288-7960</a> · E. <a href="mailto:ljunhyek@naver.com">ljunhyek@naver.com</a></p>
+                    <div class="u-foot-sns">
+                        <a href="https://blog.naver.com/unicpat" target="_blank" rel="noopener"><%= isEn ? 'Naver Blog' : '네이버 블로그' %></a>
+                        <a href="https://www.youtube.com/channel/UCL54RRPri0hOAINC61MT6RA" target="_blank" rel="noopener">YouTube</a>
+                        <a href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener"><%= isEn ? 'KakaoTalk' : '카카오톡 상담' %></a>
                     </div>
                 </div>
-
+                <% menuShown.filter(m => m.key !== 'gov').forEach(m => { %>
                 <div>
-                    <h3 class="text-lg font-bold text-white mb-4"><%= lang === 'en' ? 'Menu' : '메뉴' %></h3>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="/about" class="hover:text-white"><%= lang === 'en' ? 'About Unique' : '유니크 소개' %></a></li>
-                        <li><a href="/patent" class="hover:text-white"><%= lang === 'en' ? 'Services' : '서비스 안내' %></a></li>
-                        <li><a href="/price" class="hover:text-white"><%= lang === 'en' ? 'Fees' : '비용 안내' %></a></li>
-                        <li><a href="/column" class="hover:text-white"><%= lang === 'en' ? 'Unique Column' : '유니크 칼럼' %></a></li>
-                        <% if (lang !== 'en') { %>
-                        <li><a href="/gov-support" class="hover:text-white">정부지원사업</a></li>
-                        <% } %>
-                    </ul>
+                    <h4><%= label(m) %></h4>
+                    <ul><% itemsOf(m).forEach(i => { %><li><a href="<%= i.href %>"><%= label(i) %></a></li><% }) %><% if (m.key === 'newsletter') { %><li><a href="/gov-support">정부지원사업</a></li><% } %></ul>
                 </div>
-
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-4"><%= lang === 'en' ? 'Contact' : '고객지원' %></h3>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="/contact" class="hover:text-white"><%= lang === 'en' ? 'Consultation' : '상담 신청' %></a></li>
-                        <li><a href="/location" class="hover:text-white"><%= lang === 'en' ? 'Location' : '찾아오시는 길' %></a></li>
-                        <% if (lang !== 'en') { %>
-                        <li><a href="/incheon" class="hover:text-white">인천 특허사무소 안내</a></li>
-                        <li><a href="/newsletter" class="hover:text-white">뉴스레터 구독</a></li>
-                        <% } %>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="text-lg font-bold text-white mb-4"><%= lang === 'en' ? 'Contact Info' : '연락처' %></h3>
-                    <ul class="space-y-2 text-gray-300">
-                        <li class="flex items-start">
-                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-[#54B435]"></i>
-                            <% if (lang === 'en') { %>
-                            <span>#279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil, Seohae-gu, Incheon (Cheongna Sun&amp;Ville The Terrace)</span>
-                            <% } else { %>
-                            <span>인천광역시 서해구 청라커낼로 288번길 26, 103동 279호(청라썬앤빌더테라스)</span>
-                            <% } %>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-phone-alt mr-2 text-[#54B435]"></i>
-                            <span>032-288-7960</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-envelope mr-2 text-[#54B435]"></i>
-                            <span><a href="mailto:ljunhyek@naver.com" class="hover:text-white">ljunhyek@naver.com</a></span>
-                        </li>
-                    </ul>
-                </div>
+                <% }) %>
             </div>
-
-            <div class="border-t border-gray-700 mt-8 pt-8">
-                <p class="text-center text-gray-400">ⓒ 2024. Unic Patent Firm all rights reserved.</p>
+            <div class="u-foot-bottom">
+                <span>ⓒ 2014–<%= new Date().getFullYear() %> Unic Patent Firm. All rights reserved.</span>
+                <span><%= isEn ? 'Weekdays 09:00–18:00 · Evenings and weekends by appointment' : '평일 09:00–18:00 · 야간·주말 예약 상담' %></span>
             </div>
         </div>
     </footer>
@@ -75,7 +43,7 @@
         .quick-fab{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;gap:10px}
         .quick-fab a{width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700;letter-spacing:-.03em;line-height:1;text-decoration:none;box-shadow:0 6px 16px rgba(15,23,42,.22);border:2px solid #fff}
         .quick-fab .qf-kakao{background:#FEE500;color:#3C1E1E}
-        .quick-fab .qf-tel{background:#54B435;color:#fff}
+        .quick-fab .qf-tel{background:#0E2236;color:#fff}
         .quick-fab a:active{transform:scale(.95)}
         @media (min-width:768px){.quick-fab{display:none}}
     </style>

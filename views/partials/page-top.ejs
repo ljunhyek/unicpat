@@ -1,0 +1,26 @@
+<%#
+  서브페이지 상단: 큰 메뉴 제목이 걸친 사진 띠 + 서브메뉴 탭 + 현재 위치
+  사용: include('partials/page-top', { key: 'service' })
+%>
+<%
+    const ptMenu = siteMenu.find(m => m.key === key) || siteMenu[0];
+    const ptEn = lang === 'en';
+    const ptLabel = o => ptEn ? (o.en || o.ko) : o.ko;
+    const ptItems = ptMenu.items.filter(i => !(ptEn && i.koOnly));
+    const ptPath = typeof pagePath !== 'undefined' ? pagePath : '';
+    const ptCur = ptItems.find(i => !i.anchor && ptPath === i.href)
+        || ptItems.slice().reverse().find(i => !i.anchor && ptPath.startsWith(i.href + '/'))
+        || ptItems[0];
+%>
+<div class="u-pt">
+    <div class="u-pt-title"><span><%= ptLabel(ptMenu) %></span></div>
+    <div class="u-pt-banner" style="background-image:url('<%= ptMenu.banner %>')" role="img" aria-label=""><span><%= ptMenu.tag %></span></div>
+    <div class="u-pt-bar">
+        <% if (ptItems.length > 1) { %>
+        <nav class="u-pt-tabs" aria-label="<%= ptLabel(ptMenu) %>">
+            <% ptItems.forEach(i => { %><a href="<%= i.href %>" class="<%= i === ptCur ? 'on' : '' %>"<%- i === ptCur ? ' aria-current="page"' : '' %>><%= ptLabel(i) %></a><% }) %>
+        </nav>
+        <% } else { %><div></div><% } %>
+        <div class="u-crumb"><a href="/"><%= ptEn ? 'Home' : '홈' %></a><i>›</i><a href="<%= ptItems[0].href %>"><%= ptLabel(ptMenu) %></a><% if (ptItems.length > 1) { %><i>›</i><b><%= ptLabel(ptCur) %></b><% } %></div>
+    </div>
+</div>

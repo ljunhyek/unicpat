@@ -2,7 +2,7 @@
 
 <style>
     .page-header {
-        background-color: #EDFBE2;
+        background-color: #F3F6F8;
         margin-top: -80px;
         padding: 8rem 0 4rem 0;
     }
@@ -20,22 +20,23 @@
         left: 50%;
         width: 60px;
         height: 3px;
-        background: #54B435;
+        background: #1B6E8A;
         transform: translateX(-50%);
     }
-    .btn-primary { background: #54B435; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; }
-    .btn-primary:hover { background: #469b2d; }
+    .btn-primary { background: #1B6E8A; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; }
+    .btn-primary:hover { background: #145A72; }
     .contact-info-card { background-color: #ffffff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; height: 100%; }
     .info-block { display: flex; align-items: flex-start; margin-bottom: 1.75rem; }
-    .info-block .icon { flex-shrink: 0; width: 50px; height: 50px; background-color: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; }
-    .info-block .icon i { color: #54B435; font-size: 1.5rem; }
+    .info-block .icon { flex-shrink: 0; width: 50px; height: 50px; background-color: #EEF5F8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; }
+    .info-block .icon i { color: #1B6E8A; font-size: 1.5rem; }
     .info-block .info-text h4 { color: #0F172A; font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem; }
     .info-block .info-text p, .info-block .info-text a { color: #2F3B40; font-size: 1rem; line-height: 1.6; }
     .map-container { border-radius: 8px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid #e5e7eb; }
 </style>
 
 <!-- 페이지 헤더 -->
-<section class="page-header text-center">
+<%- include('partials/page-top', { key: 'contact' }) %>
+<section class="u-intro">
     <div class="container mx-auto">
         <h1 class="text-4xl md:text-5xl font-bold text-[#0F172A]"><%= lang === 'en' ? 'Contact Us' : '상담 신청' %></h1>
         <% if (lang === 'en') { %>
@@ -58,9 +59,9 @@
                     <input type="hidden" name="access_key" value="dd3c9ad5-1802-4bd1-b7e6-397002308afa">
                     <input type="hidden" name="redirect" value="https://unicpat.com/thanks">
                     <% if (lang === 'en') { %>
-                    <p class="text-sm mb-5 p-4 rounded" style="background:#f0fdf4;color:#2F3B40;">Helpful to include: a short summary of your idea or brand, product photos or drawings, and your target schedule.</p>
+                    <p class="text-sm mb-5 p-4 rounded" style="background:#EEF5F8;color:#2F3B40;">Helpful to include: a short summary of your idea or brand, product photos or drawings, and your target schedule.</p>
                     <% } else { %>
-                    <div class="text-sm mb-5 p-4 rounded" style="background:#f0fdf4;color:#2F3B40;word-break:keep-all;">
+                    <div class="text-sm mb-5 p-4 rounded" style="background:#EEF5F8;color:#2F3B40;word-break:keep-all;">
                         <p class="font-bold mb-1" style="color:#0F172A;">이런 내용을 함께 적어 주시면 첫 답변이 빨라집니다</p>
                         <p>· 아이디어나 브랜드 요약 (3~5줄이면 충분합니다)<br>· 제품 사진이나 도면이 있는지<br>· 출시·발표·지원사업 신청 같은 희망 일정</p>
                     </div>
@@ -68,22 +69,22 @@
 
                     <div class="mb-4">
                         <label for="name" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Name *' : '이름 *' %></label>
-                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required>
                     </div>
 
                     <div class="mb-4">
                         <label for="email" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Email *' : '이메일 *' %></label>
-                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required>
                     </div>
 
                     <div class="mb-4">
                         <label for="phone" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Phone' : '연락처' %></label>
-                        <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]">
+                        <input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]">
                     </div>
 
                     <div class="mb-4">
                         <label for="inquiry-type" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Inquiry Type *' : '문의 유형 *' %></label>
-                        <select id="inquiry-type" name="inquiry_type" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
+                        <select id="inquiry-type" name="inquiry_type" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required>
                             <% if (lang === 'en') { %>
                             <option value="">Please select...</option>
                             <option value="patent">Patent / Trademark / Design</option>
@@ -108,7 +109,7 @@
 
                     <div class="mb-6">
                         <label for="message" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Message *' : '문의 내용 *' %></label>
-                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required></textarea>
+                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required></textarea>
                     </div>
 
                     <div class="mb-6">
@@ -122,7 +123,7 @@ Items collected: Name, phone, email
 Retention period: Until consultation is complete</textarea>
                         </div>
                         <div class="mt-3 flex items-center">
-                            <input type="checkbox" id="privacy-consent" name="privacy_consent" class="h-4 w-4 text-[#54B435] focus:ring-[#54B435] border-gray-300 rounded" required>
+                            <input type="checkbox" id="privacy-consent" name="privacy_consent" class="h-4 w-4 text-[#1B6E8A] focus:ring-[#1B6E8A] border-gray-300 rounded" required>
                             <label for="privacy-consent" class="ml-2 block text-sm text-[#2F3B40]">I agree to the collection and use of my personal information.</label>
                         </div>
                         <% } else { %>
@@ -135,7 +136,7 @@ Retention period: Until consultation is complete</textarea>
 보유 및 이용 기간 - 상담완료 시</textarea>
                         </div>
                         <div class="mt-3 flex items-center">
-                            <input type="checkbox" id="privacy-consent" name="privacy_consent" class="h-4 w-4 text-[#54B435] focus:ring-[#54B435] border-gray-300 rounded" required>
+                            <input type="checkbox" id="privacy-consent" name="privacy_consent" class="h-4 w-4 text-[#1B6E8A] focus:ring-[#1B6E8A] border-gray-300 rounded" required>
                             <label for="privacy-consent" class="ml-2 block text-sm text-[#2F3B40]">개인정보 수집 및 이용에 동의합니다.</label>
                         </div>
                         <% } %>
@@ -154,7 +155,7 @@ Retention period: Until consultation is complete</textarea>
                     <div class="info-text">
                         <h4><%= lang === 'en' ? 'Phone &amp; Appointment' : '전화상담 및 예약' %></h4>
                         <p class="font-semibold">
-                            <a href="tel:032-288-7960" class="hover:text-[#54B435]">032-288-7960</a>
+                            <a href="tel:032-288-7960" class="hover:text-[#1B6E8A]">032-288-7960</a>
                         </p>
                         <% if (lang === 'en') { %>
                         <p class="text-sm text-gray-600 mt-1">Weekdays 09:00–18:00; Evening/weekend by appointment.</p>
@@ -169,7 +170,7 @@ Retention period: Until consultation is complete</textarea>
                     <div class="info-text">
                         <h4><%= lang === 'en' ? 'KakaoTalk Chat' : '카카오톡 상담' %></h4>
                         <p class="font-semibold">
-                            <a href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener" class="hover:text-[#54B435]"><%= lang === 'en' ? 'Chat with us on KakaoTalk' : '카카오톡으로 상담하기' %></a>
+                            <a href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener" class="hover:text-[#1B6E8A]"><%= lang === 'en' ? 'Chat with us on KakaoTalk' : '카카오톡으로 상담하기' %></a>
                         </p>
                         <p class="text-sm text-gray-600 mt-1"><%= lang === 'en' ? 'Leave a message anytime; we reply during business hours.' : '언제든 남겨 주시면 상담시간에 변리사가 직접 답변드립니다.' %></p>
                     </div>
@@ -180,7 +181,7 @@ Retention period: Until consultation is complete</textarea>
                     <div class="info-text">
                         <h4><%= lang === 'en' ? 'Email &amp; Appointment' : '메일상담 및 예약' %></h4>
                         <p class="font-semibold">
-                            <a href="mailto:ljunhyek@naver.com" class="hover:text-[#54B435]">ljunhyek@naver.com</a>
+                            <a href="mailto:ljunhyek@naver.com" class="hover:text-[#1B6E8A]">ljunhyek@naver.com</a>
                         </p>
                         <% if (lang === 'en') { %>
                         <p class="text-sm text-gray-600 mt-1">Our patent attorney will respond within 24 hours.</p>
@@ -209,7 +210,7 @@ Retention period: Until consultation is complete</textarea>
 <!-- 찾아오시는 길은 /location 으로 옮김. 예전 링크(/contact#directions)용 안내 -->
 <section id="directions" class="pb-16">
     <div class="container mx-auto text-center">
-        <a href="/location" class="inline-block font-bold px-6 py-3 rounded" style="background:#fff;color:#16a34a;border:2px solid #54B435;"><i class="fas fa-map-marker-alt mr-2"></i><%= lang === 'en' ? 'Directions to our office' : '찾아오시는 길 보기' %></a>
+        <a href="/location" class="inline-block font-bold px-6 py-3 rounded" style="background:#fff;color:#145A72;border:2px solid #1B6E8A;"><i class="fas fa-map-marker-alt mr-2"></i><%= lang === 'en' ? 'Directions to our office' : '찾아오시는 길 보기' %></a>
     </div>
 </section>
 

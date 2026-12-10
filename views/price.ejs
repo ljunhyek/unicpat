@@ -29,11 +29,11 @@
 }).replace(/</g, '\\u003c') %></script>
 
 <style>
-    .page-header { background-color: #EDFBE2; margin-top: -80px; padding: 8rem 0 4rem 0; }
+    .page-header { background-color: #F3F6F8; margin-top: -80px; padding: 8rem 0 4rem 0; }
     .section-title { position: relative; display: inline-block; margin-bottom: 1.5rem; font-weight: 700; color: #0F172A; }
-    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #54B435; transform: translateX(-50%); }
+    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #1B6E8A; transform: translateX(-50%); }
     .pr-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: 0 6px 18px rgba(15,23,42,.06); overflow: hidden; }
-    .pr-card h3 { background: #54B435; color: #fff; font-weight: 700; font-size: 1.25rem; padding: 1rem 1.5rem; }
+    .pr-card h3 { background: #1B6E8A; color: #fff; font-weight: 700; font-size: 1.25rem; padding: 1rem 1.5rem; }
     .pr-table { width: 100%; border-collapse: collapse; }
     .pr-table th, .pr-table td { padding: .85rem 1rem; border-top: 1px solid #eef2f0; text-align: left; vertical-align: top; }
     .pr-table th { background: #f9fafb; color: #0F172A; font-size: .9rem; }
@@ -48,15 +48,16 @@
 
 <div style="word-break: keep-all;">
 
-<section class="page-header text-center">
+<%- include('partials/page-top', { key: 'service' }) %>
+<section class="u-intro">
     <div class="container mx-auto px-4">
-        <p class="font-bold mb-3" style="color:#3d8a25;"><%= t('특허 · 상표 · 디자인', 'Patents · Trademarks · Designs') %></p>
+        <p class="font-bold mb-3" style="color:#1B6E8A;"><%= t('특허 · 상표 · 디자인', 'Patents · Trademarks · Designs') %></p>
         <h1 class="text-4xl md:text-5xl font-bold" style="color:#0F172A;"><%= t('비용 안내', 'Fees') %></h1>
         <p class="text-lg mt-4 max-w-2xl mx-auto" style="color:#2F3B40;"><%= t('출원부터 등록까지 드는 비용을 한곳에 모았습니다. 정확한 금액은 무료 상담에서 기술 내용과 일정을 듣고 진행 전에 항목별로 안내드립니다.', 'All the costs from filing to registration in one place. After hearing about your technology and schedule in a free consultation, we give you an itemized quote before any work begins.') %></p>
         <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm font-bold">
-            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#16a34a;border:1px solid #bbf7d0;"><%= t('대리인 수수료 VAT 별도', 'Attorney fees exclude VAT') %></span>
-            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#16a34a;border:1px solid #bbf7d0;"><%= t('관납료 감면 신청 지원', 'Help with official fee reductions') %></span>
-            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#16a34a;border:1px solid #bbf7d0;"><%= t('상담 무료', 'Free consultation') %></span>
+            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#145A72;border:1px solid #C9DEE6;"><%= t('대리인 수수료 VAT 별도', 'Attorney fees exclude VAT') %></span>
+            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#145A72;border:1px solid #C9DEE6;"><%= t('관납료 감면 신청 지원', 'Help with official fee reductions') %></span>
+            <span class="px-3 py-1 rounded-full" style="background:#fff;color:#145A72;border:1px solid #C9DEE6;"><%= t('상담 무료', 'Free consultation') %></span>
         </div>
     </div>
 </section>
@@ -87,12 +88,12 @@
                 <% } %>
             </div>
         </div>
-        <p class="text-center mt-4"><a href="/patent" class="font-bold" style="color:#16a34a;"><%= t('특허·실용신안 출원 절차 보기 →', 'See the patent and utility model filing process →') %></a></p>
+        <p class="text-center mt-4"><a href="/patent" class="font-bold" style="color:#145A72;"><%= t('특허·실용신안 출원 절차 보기 →', 'See the patent and utility model filing process →') %></a></p>
     </div>
 </section>
 
 <!-- 상표 · 디자인 -->
-<section class="py-16" style="background:#EDFBE2;">
+<section class="py-16" style="background:#F3F6F8;">
     <div class="container mx-auto px-4 max-w-5xl">
         <div class="grid md:grid-cols-2 gap-8">
             <div>
@@ -111,7 +112,7 @@
                         <p><%= t('대리인 수수료 40만원 + 특허청 276,120원 (관납료 감면 전, VAT 별도). 상품류가 늘면 그만큼 추가됩니다.', 'Attorney fees KRW 400,000 + KIPO fees KRW 276,120 (before fee reductions, excl. VAT). Each additional class adds the same again.') %></p>
                     </div>
                 </div>
-                <p class="text-center mt-4"><a href="/trademark" class="font-bold" style="color:#16a34a;"><%= t('상표 등록 안내 · 내 업종은 몇 류? →', 'Trademark registration · Which class is my business in? →') %></a></p>
+                <p class="text-center mt-4"><a href="/trademark" class="font-bold" style="color:#145A72;"><%= t('상표 등록 안내 · 내 업종은 몇 류? →', 'Trademark registration · Which class is my business in? →') %></a></p>
             </div>
             <div>
                 <div class="pr-card">
@@ -129,7 +130,7 @@
                         <p><%= t('대리인 수수료 60만원 + 특허청 출원료 25,200원과 등록료 (관납료 감면 전, VAT 별도)', 'Attorney fees KRW 600,000 + KIPO filing fee KRW 25,200 and registration fee (before fee reductions, excl. VAT)') %></p>
                     </div>
                 </div>
-                <p class="text-center mt-4"><a href="/design" class="font-bold" style="color:#16a34a;"><%= t('디자인 등록 안내 →', 'Design registration →') %></a></p>
+                <p class="text-center mt-4"><a href="/design" class="font-bold" style="color:#145A72;"><%= t('디자인 등록 안내 →', 'Design registration →') %></a></p>
             </div>
         </div>
     </div>
@@ -141,18 +142,18 @@
         <div class="text-center"><h2 class="section-title text-3xl"><%= t('비용을 줄이는 방법', 'Ways to Reduce Costs') %></h2></div>
         <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mt-8">
             <div class="p-7 rounded-lg" style="border:1px solid #e5e7eb;">
-                <i class="fas fa-percent text-2xl mb-3" style="color:#54B435;"></i>
+                <i class="fas fa-percent text-2xl mb-3" style="color:#1B6E8A;"></i>
                 <h3 class="text-xl font-bold mb-2" style="color:#0F172A;"><%= t('관납료 감면', 'Official Fee Reductions') %></h3>
                 <p style="color:#2F3B40;"><%= t('개인·중소기업·스타트업은 특허청 관납료를 최대 70%까지 감면받을 수 있습니다. 감면 신청까지 챙겨 드립니다.', 'Individuals, SMEs and startups can get up to 70% off official KIPO fees. We take care of the reduction application for you.') %></p>
             </div>
             <div class="p-7 rounded-lg" style="border:1px solid #e5e7eb;">
-                <i class="fas fa-hand-holding-usd text-2xl mb-3" style="color:#54B435;"></i>
+                <i class="fas fa-hand-holding-usd text-2xl mb-3" style="color:#1B6E8A;"></i>
                 <h3 class="text-xl font-bold mb-2" style="color:#0F172A;"><%= t('정부지원사업', 'Government Support Programs') %></h3>
                 <p style="color:#2F3B40;"><%= t('IP나래, IP디딤돌, 인천지식재산센터 사업 등으로 출원 비용과 수수료 일부를 지원받을 수 있습니다.', 'Programs such as IP Narae, IP Didimdol and those of the Incheon Regional IP Center can cover part of your filing costs and fees.') %></p>
-                <a href="/gov-support" class="inline-block mt-3 font-bold" style="color:#16a34a;"><%= t('지금 신청 가능한 사업 →', 'Programs open now (Korean) →') %></a>
+                <a href="/gov-support" class="inline-block mt-3 font-bold" style="color:#145A72;"><%= t('지금 신청 가능한 사업 →', 'Programs open now (Korean) →') %></a>
             </div>
             <div class="p-7 rounded-lg" style="border:1px solid #e5e7eb;">
-                <i class="fas fa-route text-2xl mb-3" style="color:#54B435;"></i>
+                <i class="fas fa-route text-2xl mb-3" style="color:#1B6E8A;"></i>
                 <h3 class="text-xl font-bold mb-2" style="color:#0F172A;"><%= t('맞는 권리 고르기', 'Choosing the Right Protection') %></h3>
                 <p style="color:#2F3B40;"><%= t('작은 구조 개선은 실용신안, 모양이 핵심이면 디자인처럼 꼭 필요한 권리만 골라 출원하도록 함께 정합니다.', 'A utility model for a small structural improvement, a design when the shape is what matters: we decide together so you file only for the rights you really need.') %></p>
             </div>
@@ -169,7 +170,7 @@
             <% priceFaqs.forEach((f, i) => { %>
             <details class="pr-faq bg-white rounded-lg shadow-sm" <%= i === 0 ? 'open' : '' %>>
                 <summary class="flex items-start gap-3 p-5 cursor-pointer font-medium" style="color:#0F172A;">
-                    <span class="font-bold" style="color:#54B435;">Q</span><span class="flex-1"><%= f.q %></span>
+                    <span class="font-bold" style="color:#1B6E8A;">Q</span><span class="flex-1"><%= f.q %></span>
                     <i class="fas fa-chevron-down text-gray-300 text-sm mt-1 faq-chevron"></i>
                 </summary>
                 <div class="flex items-start gap-3 px-5 pb-5 leading-relaxed" style="color:#2F3B40;">
@@ -182,12 +183,12 @@
 </section>
 
 <!-- CTA -->
-<section class="py-16" style="background: linear-gradient(90deg, #54B435 0%, #16a34a 100%);">
+<section class="py-16" style="background: linear-gradient(90deg, #1B6E8A 0%, #145A72 100%);">
     <div class="container mx-auto px-4 text-center text-white">
         <h2 class="text-3xl font-bold mb-3"><%= t('내 경우엔 얼마일까요?', 'How Much Will Yours Cost?') %></h2>
         <p class="text-lg mb-8 opacity-90"><%= t('아이디어나 브랜드를 알려 주시면 진행 전에 항목별 견적을 무료로 안내드립니다.', 'Tell us about your idea or brand, and we will send you a free itemized quote before any work begins.') %></p>
         <div class="flex flex-wrap justify-center gap-3">
-            <a href="/contact" class="font-bold px-8 py-3 rounded" style="background:#fff;color:#16a34a;"><%= t('무료 견적 상담 신청', 'Request a Free Quote') %></a>
+            <a href="/contact" class="font-bold px-8 py-3 rounded" style="background:#fff;color:#145A72;"><%= t('무료 견적 상담 신청', 'Request a Free Quote') %></a>
             <a href="tel:032-288-7960" class="font-bold px-8 py-3 rounded" style="border:2px solid #fff;color:#fff;"><i class="fas fa-phone mr-2"></i><%= t('032-288-7960', '+82-32-288-7960') %></a>
         </div>
     </div>

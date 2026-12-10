@@ -6,28 +6,29 @@
     .hero-content h1 { color: #0F172A; }
     .hero-content p { color: #2F3B40; }
     .section-title { position: relative; display: inline-block; margin-bottom: 1.5rem; font-weight: 700; color: #0F172A; }
-    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #54B435; transform: translateX(-50%); }
+    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #1B6E8A; transform: translateX(-50%); }
     .info-card { background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb; height: 100%; }
-    .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(84, 180, 53, 0.15); }
-    .info-icon { width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
-    .info-icon i { font-size: 24px; color: #54B435; }
-    .process-step { background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; border-left: 4px solid #54B435; }
-    .process-number { width: 40px; height: 40px; background: #54B435; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; position: absolute; left: -22px; top: 20px; }
+    .info-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(27, 110, 138, 0.15); }
+    .info-icon { width: 60px; height: 60px; background: #EEF5F8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .info-icon i { font-size: 24px; color: #1B6E8A; }
+    .process-step { background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); position: relative; border-left: 4px solid #1B6E8A; }
+    .process-number { width: 40px; height: 40px; background: #1B6E8A; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; position: absolute; left: -22px; top: 20px; }
     .cost-table { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-    .cost-table th { background: #54B435; color: white; padding: 1rem; text-align: center; font-weight: 600; }
+    .cost-table th { background: #1B6E8A; color: white; padding: 1rem; text-align: center; font-weight: 600; }
     .cost-table td { padding: 1rem; border-bottom: 1px solid #e5e7eb; text-align: center; }
     .cost-table tr:last-child td { border-bottom: none; }
-    .btn-primary { background: #54B435; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; display: inline-block; text-decoration: none; }
-    .btn-primary:hover { background: #469b2d; color: white; }
-    .btn-outline { border: 2px solid #54B435; color: #54B435; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s, color 0.3s; display: inline-block; text-decoration: none; }
-    .btn-outline:hover { background: #54B435; color: white; }
-    .highlight-box { background: #EDFBE2; border-left: 4px solid #54B435; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; }
+    .btn-primary { background: #1B6E8A; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; display: inline-block; text-decoration: none; }
+    .btn-primary:hover { background: #145A72; color: white; }
+    .btn-outline { border: 2px solid #1B6E8A; color: #1B6E8A; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s, color 0.3s; display: inline-block; text-decoration: none; }
+    .btn-outline:hover { background: #1B6E8A; color: white; }
+    .highlight-box { background: #F3F6F8; border-left: 4px solid #1B6E8A; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; }
     .case-card { background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e5e7eb; display: flex; flex-direction: column; height: 100%; }
-    .case-header { background: linear-gradient(135deg, #54B435 0%, #16a34a 100%); color: white; padding: 1rem; }
+    .case-header { background: linear-gradient(135deg, #173450 0%, #0E2236 100%); color: white; padding: 1rem; }
 </style>
 
 <!-- 히어로 -->
-<section class="hero flex items-center justify-center">
+<%- include('partials/page-top', { key: 'service' }) %>
+<section class="u-intro">
     <div class="container mx-auto z-10">
         <div class="hero-content">
             <% if (lang === 'en') { %>
@@ -69,7 +70,7 @@
 </section>
 
 <!-- 성공사례 -->
-<section class="py-16" style="background-color: #EDFBE2;">
+<section class="py-16" style="background-color: #F3F6F8;">
     <div class="container mx-auto">
         <% if (lang === 'en') { %>
         <h2 class="section-title text-3xl font-bold text-center">Unic Design Registration Success Cases</h2>
@@ -77,11 +78,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div class="case-card">
                 <div class="case-header"><h3 class="text-xl font-bold">Furniture Designer Mr. Kim</h3><p class="text-sm opacity-90">Secured design rights for an original chair</p></div>
-                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"I was worried my chair design would be copied in China. Unic precisely identified the core aesthetic features and drafted the drawings and description accordingly, securing strong design rights. I can now confidently exhibit at overseas trade shows."</p><div class="text-sm text-[#54B435] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>Key Strategy:</strong> Core design feature analysis &amp; maximum scope of rights</div></div>
+                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"I was worried my chair design would be copied in China. Unic precisely identified the core aesthetic features and drafted the drawings and description accordingly, securing strong design rights. I can now confidently exhibit at overseas trade shows."</p><div class="text-sm text-[#1B6E8A] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>Key Strategy:</strong> Core design feature analysis &amp; maximum scope of rights</div></div>
             </div>
             <div class="case-card">
                 <div class="case-header"><h3 class="text-xl font-bold">Accessories Brand Ms. Park</h3><p class="text-sm opacity-90">Footwear accessory design protection</p></div>
-                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"I was worried copycat products would appear quickly after I launched my accessory for Crocs shoes. Unic identified the combination of shape and form as the creative core and proceeded with filing. I now have the legal right to stop similar products online."</p><div class="text-sm text-[#54B435] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>Key Result:</strong> Blocked online copycats &amp; secured rights</div></div>
+                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"I was worried copycat products would appear quickly after I launched my accessory for Crocs shoes. Unic identified the combination of shape and form as the creative core and proceeded with filing. I now have the legal right to stop similar products online."</p><div class="text-sm text-[#1B6E8A] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>Key Result:</strong> Blocked online copycats &amp; secured rights</div></div>
             </div>
         </div>
         <div class="mt-12 text-center"><a href="https://blog.naver.com/PostList.naver?blogId=unicpat&categoryNo=1" target="_blank" class="btn-outline"><i class="fas fa-external-link-alt mr-2"></i>View More Cases on Our Blog</a></div>
@@ -91,11 +92,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div class="case-card">
                 <div class="case-header"><h3 class="text-xl font-bold">가구 디자이너 김O율 님</h3><p class="text-sm opacity-90">독창적 의자 디자인권 확보</p></div>
-                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"심혈을 기울여 만든 저의 의자 디자인이 중국에서 카피될까 봐 걱정이 많았습니다. 유니크에서 디자인의 핵심적인 조형미와 특징을 정확히 짚어 도면과 상세설명을 작성해주신 덕분에, 강력한 디자인권을 확보했습니다."</p><div class="text-sm text-[#54B435] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>핵심 전략:</strong> 디자인 핵심 특징 분석 및 권리범위 극대화</div></div>
+                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"심혈을 기울여 만든 저의 의자 디자인이 중국에서 카피될까 봐 걱정이 많았습니다. 유니크에서 디자인의 핵심적인 조형미와 특징을 정확히 짚어 도면과 상세설명을 작성해주신 덕분에, 강력한 디자인권을 확보했습니다."</p><div class="text-sm text-[#1B6E8A] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>핵심 전략:</strong> 디자인 핵심 특징 분석 및 권리범위 극대화</div></div>
             </div>
             <div class="case-card">
                 <div class="case-header"><h3 class="text-xl font-bold">액세서리 브랜드 박O님</h3><p class="text-sm opacity-90">신발용 액세서리 디자인 보호</p></div>
-                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"크록스 신발 구멍에 끼우는 합성수지 액세서리를 만들었는데, 금방 모방품이 나올까 걱정이었습니다. 유니크는 제품의 형상과 모양의 결합을 창작 핵심으로 잡아 출원을 진행했고, 덕분에 온라인에서 유사 제품 판매를 막을 법적 권리를 갖게 되었습니다."</p><div class="text-sm text-[#54B435] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>핵심 성과:</strong> 온라인 시장 모방품 방지 및 권리 선점</div></div>
+                <div class="p-6 flex-grow flex flex-col"><p class="text-[#2F3B40] mb-4 flex-grow">"크록스 신발 구멍에 끼우는 합성수지 액세서리를 만들었는데, 금방 모방품이 나올까 걱정이었습니다. 유니크는 제품의 형상과 모양의 결합을 창작 핵심으로 잡아 출원을 진행했고, 덕분에 온라인에서 유사 제품 판매를 막을 법적 권리를 갖게 되었습니다."</p><div class="text-sm text-[#1B6E8A] font-semibold mt-auto"><i class="fas fa-check-circle mr-2"></i><strong>핵심 성과:</strong> 온라인 시장 모방품 방지 및 권리 선점</div></div>
             </div>
         </div>
         <div class="mt-12 text-center"><a href="https://blog.naver.com/PostList.naver?blogId=unicpat&categoryNo=1" target="_blank" class="btn-outline"><i class="fas fa-external-link-alt mr-2"></i>블로그로 더 많은 사례 보러가기</a></div>
@@ -131,7 +132,7 @@
 </section>
 
 <!-- 비용 -->
-<section class="py-16" style="background-color: #EDFBE2;">
+<section class="py-16" style="background-color: #F3F6F8;">
     <div class="container mx-auto">
         <% if (lang === 'en') { %>
         <h2 class="section-title text-3xl font-bold text-center">Fee Guide</h2>
@@ -151,11 +152,11 @@
                 </table>
             </div>
         </div>
-        <div class="highlight-box mt-8"><h4 class="text-xl font-bold mb-3 text-[#0F172A]"><i class="fas fa-info-circle text-[#54B435] mr-2"></i>Cost-Saving Tip!</h4><p class="text-[#2F3B40]">Individuals, SMEs, and startups may receive a <strong>70% reduction</strong> on KIPO official fees. Government support programs (IP Narae, Didimstone, etc.) may also cover attorney fees — contact us now.</p></div>
+        <div class="highlight-box mt-8"><h4 class="text-xl font-bold mb-3 text-[#0F172A]"><i class="fas fa-info-circle text-[#1B6E8A] mr-2"></i>Cost-Saving Tip!</h4><p class="text-[#2F3B40]">Individuals, SMEs, and startups may receive a <strong>70% reduction</strong> on KIPO official fees. Government support programs (IP Narae, Didimstone, etc.) may also cover attorney fees — contact us now.</p></div>
         <% } else { %>
         <h2 class="section-title text-3xl font-bold text-center">비용 안내</h2>
         <p class="text-center text-[#2F3B40] mb-12">출원부터 등록까지 드는 비용을 미리 안내합니다.</p>
-        <p class="text-center -mt-8 mb-10"><a href="/price" class="font-bold" style="color:#16a34a;">특허·상표·디자인 비용 한눈에 보기 →</a></p>
+        <p class="text-center -mt-8 mb-10"><a href="/price" class="font-bold" style="color:#145A72;">특허·상표·디자인 비용 한눈에 보기 →</a></p>
         <div class="max-w-lg mx-auto">
             <div class="cost-table">
                 <table class="w-full">
@@ -171,7 +172,7 @@
                 </table>
             </div>
         </div>
-        <div class="highlight-box mt-8"><h4 class="text-xl font-bold mb-3 text-[#0F172A]"><i class="fas fa-info-circle text-[#54B435] mr-2"></i>비용 절감 Tip!</h4><p class="text-[#2F3B40]">개인, 중소기업, 스타트업의 경우 특허청 관납료의 <strong>70% 감면</strong> 혜택을 받을 수 있습니다. 정부지원사업(IP나래, 디딤돌 등)을 활용하면 대리인 수수료까지 지원받을 수 있으니, 지금 바로 문의주세요.</p></div>
+        <div class="highlight-box mt-8"><h4 class="text-xl font-bold mb-3 text-[#0F172A]"><i class="fas fa-info-circle text-[#1B6E8A] mr-2"></i>비용 절감 Tip!</h4><p class="text-[#2F3B40]">개인, 중소기업, 스타트업의 경우 특허청 관납료의 <strong>70% 감면</strong> 혜택을 받을 수 있습니다. 정부지원사업(IP나래, 디딤돌 등)을 활용하면 대리인 수수료까지 지원받을 수 있으니, 지금 바로 문의주세요.</p></div>
         <% } %>
     </div>
 </section>
@@ -182,16 +183,16 @@
         <h2 class="section-title text-3xl font-bold text-center w-full">디자인 보호, 함께 보면 좋은 글</h2>
         <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mt-10" style="word-break:keep-all;">
             <a href="/column/224235773744" class="block p-8 hover:shadow-lg" style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <span class="text-sm font-bold" style="color:#3d8a25;">유니크 칼럼</span>
+                <span class="text-sm font-bold" style="color:#1B6E8A;">유니크 칼럼</span>
                 <h3 class="text-xl font-bold mt-2 mb-3" style="color:#0F172A;">실용신안과 디자인 동시출원의 숨은 장점</h3>
                 <p style="color:#2F3B40;">기능은 실용신안으로, 모양은 디자인으로 함께 출원하면 한쪽을 피해 가는 모방품까지 막을 수 있습니다.</p>
-                <p class="mt-4 font-bold" style="color:#16a34a;">칼럼 읽기 →</p>
+                <p class="mt-4 font-bold" style="color:#145A72;">칼럼 읽기 →</p>
             </a>
             <a href="/newsletter/6a72cb43-355e-4871-946f-fa27cfde98a0" class="block p-8 hover:shadow-lg" style="background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <span class="text-sm font-bold" style="color:#3d8a25;">유니크 뉴스레터</span>
+                <span class="text-sm font-bold" style="color:#1B6E8A;">유니크 뉴스레터</span>
                 <h3 class="text-xl font-bold mt-2 mb-3" style="color:#0F172A;">중국 OEM 생산 시 디자인 침해 예방</h3>
                 <p style="color:#2F3B40;">중국 공장에 생산을 맡기기 전에 디자인 권리를 어떻게 확보해 둘지, 미리 확인할 점을 정리했습니다.</p>
-                <p class="mt-4 font-bold" style="color:#16a34a;">뉴스레터 읽기 →</p>
+                <p class="mt-4 font-bold" style="color:#145A72;">뉴스레터 읽기 →</p>
             </a>
         </div>
     </div>

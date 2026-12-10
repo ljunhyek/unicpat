@@ -1,562 +1,142 @@
 <%- include('partials/header') %>
+<%
+    const en = lang === 'en';
+    const catName = id => { const c = (categories || []).find(c => c.id === id); return c ? (en ? c.titleEn : c.title) : (en ? 'Column' : '칼럼'); };
+    const services = [
+        { en: 'Patents', ko: '특허 · 실용신안', koT: '선행기술 검토, 청구항 설계, 국내외 출원 및 심사 대응', enH: 'Patent / Utility Model', enT: 'Prior-art review, claim drafting, filing in Korea and abroad, and examination responses', href: '/patent' },
+        { en: 'Trademarks', ko: '상표', koT: '상호·브랜드·로고의 유사 상표 검토, 지정상품 선정과 출원', enH: 'Trademarks', enT: 'Similarity searches for names, brands and logos, choosing goods and filing', href: '/trademark' },
+        { en: 'Designs', ko: '디자인', koT: '제품 외관과 패키지 보호, 도면 검토와 출원', enH: 'Designs', enT: 'Protecting product appearance and packaging, drawing review and filing', href: '/design' },
+        { en: 'Startups', ko: '스타트업 IP 전략', koT: '제품 출시 일정에 맞춘 권리화와 정부지원사업 연계', enH: 'Startup IP Strategy', enT: 'Filing plans built around your launch schedule and support programs', href: '/startup' },
+        { en: 'IP Disputes', ko: 'IP 분쟁 대응', koT: '경고장 검토, 침해·무효 분석 및 심판 대응', enH: 'IP Disputes', enT: 'Reviewing warning letters, infringement and invalidity analysis, trials', href: '/dispute-transfer' },
+        { en: 'Fees', ko: '비용 안내', koT: '단계별 대리인 수수료와 관납료, 감면 방법', enH: 'Fees', enT: 'Attorney and official fees at each step, and how to get reductions', href: '/price' },
+        { en: 'Incheon Office', ko: '인천 지역 상담', koT: '청라 방문 상담 예약, 송도·남동·검단 기업 상담', href: '/incheon', koOnly: true }
+    ].filter(x => !(en && x.koOnly));
+%>
 
-<style>
-    .hero {
-        position: relative;
-        height: 600px;
-        background-image: url('/images/hero-background-tech.jpg');
-        background-size: cover;
-        background-position: center 13%;
-        margin-top: -80px;
-        overflow: hidden;
-    }
-    .hero-content {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        padding-top: 80px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        height: 100%;
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-    .hero-content h1 { color: #0F172A; }
-    .hero-content p { color: #2F3B40; }
-    .section-title {
-        position: relative;
-        display: inline-block;
-        margin-bottom: 1.5rem;
-        font-weight: 700;
-        color: #0F172A;
-    }
-    .section-title::after {
-        content: '';
-        position: absolute;
-        bottom: -8px;
-        left: 50%;
-        width: 60px;
-        height: 3px;
-        background: #54B435;
-        transform: translateX(-50%);
-    }
-    .new-blog-card {
-        background-color: white;
-        border-radius: 8px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        border: 1px solid #e5e7eb;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        display: flex;
-        flex-direction: column;
-        padding: 1.5rem;
-        height: 250px;
-    }
-    .new-blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08); }
-    .card-header { display: flex; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 1rem; }
-    .card-logo { height: 24px; margin-right: 8px; }
-    .card-brand-name { font-size: 0.875rem; font-weight: 500; color: #6b7280; }
-    .card-content { flex-grow: 1; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .card-title { color: #1f2937; font-weight: 600; font-size: 1.125rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
-    .btn-primary { background: #54B435; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; }
-    .btn-primary:hover { background: #469b2d; }
-    .btn-outline { border: 2px solid #54B435; color: #54B435; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s, color 0.3s; }
-    .btn-outline:hover { background: #54B435; color: white; }
-    .contact-info-card { background-color: #ffffff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; height: 100%; }
-    .info-block { display: flex; align-items: flex-start; margin-bottom: 1.75rem; }
-    .info-block .icon { flex-shrink: 0; width: 50px; height: 50px; background-color: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; }
-    .info-block .icon i { color: #54B435; font-size: 1.5rem; }
-    .info-block .info-text h4 { color: #0F172A; font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem; }
-    .info-block .info-text p, .info-block .info-text a { color: #2F3B40; font-size: 1rem; line-height: 1.6; }
-    @media (max-width: 768px) {
-        .hero { background-image: url('/images/hero-background-mobile.jpg'); }
-    }
-</style>
+<!-- 첫 화면 -->
+<section class="u-hero">
+    <div class="u-wrap">
+        <div class="u-eyebrow"><%= en ? 'Unic Patent Firm · Cheongna, Incheon' : 'Unic Patent Office · 인천 청라' %></div>
+        <% if (en) { %>
+        <h1>Turning technology and brands<br><em>into business rights.</em></h1>
+        <p>From patent, trademark and design filings in Korea and abroad to IP disputes. Patent attorney Junhyeok Lee, with 20 years of experience, advises you personally and plans how to protect your rights.</p>
+        <% } else { %>
+        <h1>기술과 브랜드를<br><em>사업의 권리로.</em></h1>
+        <p>국내외 특허·상표·디자인 출원부터 IP 분쟁 대응까지. 인천 청라 유니크 특허사무소의 20년 경력 이준혁 대표 변리사가 직접 상담하고 권리화 전략을 세웁니다.</p>
+        <% } %>
+        <div class="u-acts">
+            <a class="u-btn u-btn-navy" href="/contact"><%= en ? 'Request a Free Consultation' : '무료 상담 신청' %></a>
+            <a class="u-btn u-btn-line" href="#services"><%= en ? 'Our Services' : '업무 분야 보기' %></a>
+        </div>
+    </div>
+    <div class="u-facts"><div class="u-wrap">
+        <div><b><%= en ? '20 years' : '20년 경력' %></b><span><%= en ? 'Lead attorney Junhyeok Lee' : '이준혁 대표 변리사' %></span></div>
+        <div><b><%= en ? 'Direct advice' : '대표 변리사 직접 상담' %></b><span><%= en ? 'From consultation to examination' : '상담부터 심사 대응까지' %></span></div>
+        <div><b><%= en ? 'First consultation free' : '첫 상담 무료' %></b><span><%= en ? 'Email replies within 24 hours' : '메일 문의 24시간 내 답변' %></span></div>
+        <div><b><%= en ? 'Korea & abroad' : '국내외 출원' %></b><span><%= en ? 'Patents · Trademarks · Designs' : '특허 · 상표 · 디자인' %></span></div>
+    </div></div>
+</section>
 
-<!-- 히어로 섹션 -->
-<section class="hero flex items-center justify-center">
-    <div class="container mx-auto z-10">
-        <div class="hero-content">
-            <% if (lang === 'en') { %>
-            <h1 class="text-4xl md:text-6xl font-bold mb-4" style="line-height: 1.35;">
-                Turn your ideas<br><span style="color:#3d8a25;">into business rights.</span>
-            </h1>
-            <p class="text-lg my-8 max-w-3xl mx-auto">Unic Patent Firm in Cheongna, Incheon. Patent attorney Junhyeok Lee, with 20 years of experience, advises you <b>personally from start to finish</b>,<br class="hidden md:block"> from patent, trademark and design applications to linking you with government support programs.</p>
-            <div class="hidden md:block mt-8 text-lg font-semibold space-y-4">
-                <div class="hidden md:grid grid-cols-2 gap-4">
-                    <a href="/contact" class="flex items-center justify-center bg-green-600 p-4 rounded-lg shadow-lg text-white hover:bg-green-700 transition">
-                        <i class="fas fa-comments mr-3"></i>
-                        <span>Free Consultation</span>
-                    </a>
-                    <a href="tel:032-288-7960" class="flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-phone-alt mr-3 text-green-600"></i>
-                        <span>Call +82-32-288-7960</span>
-                    </a>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <a href="https://blog.naver.com/unicpat" target="_blank" rel="noopener" class="hidden md:flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-blog mr-3 text-green-600"></i>
-                        <span>Unic Blog (Korean)</span>
-                    </a>
-                    <a href="https://www.ipbot1.com" target="_blank" class="flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-search mr-3 text-green-600"></i>
-                        <span>Check My Patent Annuities</span>
-                    </a>
-                </div>
-            </div>
+<!-- 업무 분야 -->
+<section class="u-sec" id="services">
+    <div class="u-wrap">
+        <div class="u-sec-head">
+            <div><div class="u-eyebrow">IP Services</div><h2 class="u-h2"><%= en ? 'Our Services' : '업무 분야' %></h2><p class="u-lead"><%= en ? 'From securing rights before launch to overseas expansion and dispute response.' : '출시 전 권리 확보부터 해외 진출과 분쟁 대응까지 지원합니다.' %></p></div>
+            <a class="u-more" href="/price"><%= en ? 'Filing and registration fees' : '출원·등록 비용 안내' %></a>
+        </div>
+        <div class="u-svc">
+            <% services.forEach(x => { %>
+            <a class="u-card" href="<%= x.href %>"><span class="en"><%= x.en %></span><h3><%= en ? x.enH : x.ko %></h3><p><%= en ? x.enT : x.koT %></p><span class="go"><%= en ? 'Learn more →' : '자세히 보기 →' %></span></a>
+            <% }) %>
+            <a class="u-card dark" href="https://www.ipbot1.com" target="_blank" rel="noopener"><span class="en">ipbot1.com</span><h3><%= en ? 'Real-time IP Management' : '실시간 특허관리' %></h3><p><%= en ? 'Check your patent annuities and due dates, no sign-up' : '회원가입 없이 내 특허 연차료와 마감일 조회' %></p><span class="go"><%= en ? 'Look up ↗' : '조회하러 가기 ↗' %></span></a>
+        </div>
+    </div>
+</section>
+
+<!-- 사무소 소개 -->
+<section class="u-sec u-about" id="about">
+    <div class="u-wrap">
+        <div>
+            <div class="u-eyebrow">About Unic</div>
+            <% if (en) { %>
+            <h2>We understand your product and business,<br>then design the scope of your rights.</h2>
+            <p class="u-lead">Drawing on filing work for large companies and research institutes, and on founding a company ourselves, we look at your launch schedule and overseas plans before deciding how to file.</p>
             <% } else { %>
-            <h1 class="text-4xl md:text-6xl font-bold mb-4" style="line-height: 1.35;">
-                아이디어를,<br><span style="color:#3d8a25;">사업의 권리로.</span>
-            </h1>
-            <p class="text-lg my-8 max-w-3xl mx-auto" style="word-break:keep-all;">인천 청라 유니크 특허사무소. 20년 경력 이준혁 변리사가 특허·상표·디자인 출원부터<br class="hidden md:block"> 정부지원사업 연계까지 <b>처음부터 끝까지 직접</b> 상담합니다.</p>
-            <!-- PC: 버튼 4개 / 모바일: 버튼 없음 (상담·전화는 하단 둥근 버튼, footer) -->
-            <div class="hidden md:block mt-8 text-lg font-semibold space-y-4">
-                <div class="hidden md:grid grid-cols-2 gap-4">
-                    <a href="/contact" class="flex items-center justify-center bg-green-600 p-4 rounded-lg shadow-lg text-white hover:bg-green-700 transition">
-                        <i class="fas fa-comments mr-3"></i>
-                        <span>무료 상담 신청</span>
-                    </a>
-                    <a href="tel:032-288-7960" class="flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-phone-alt mr-3 text-green-600"></i>
-                        <span>전화상담 032-288-7960</span>
-                    </a>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <a href="https://blog.naver.com/unicpat" target="_blank" rel="noopener" class="hidden md:flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-blog mr-3 text-green-600"></i>
-                        <span>유니크 블로그</span>
-                    </a>
-                    <a href="https://www.ipbot1.com" target="_blank" class="flex items-center justify-center bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-lg text-gray-800 hover:bg-white transition">
-                        <i class="fas fa-search mr-3 text-green-600"></i>
-                        <span>내 특허 연차료 조회</span>
-                    </a>
-                </div>
-            </div>
+            <h2>제품과 사업을 이해하고<br>권리 범위를 설계합니다.</h2>
+            <p class="u-lead">대기업과 연구기관의 특허 출원 경험, 직접 창업한 경험을 바탕으로 제품 출시 일정과 해외 진출 계획을 함께 살펴 출원 방향을 정합니다.</p>
             <% } %>
+            <div style="margin-top:32px"><a class="u-btn u-btn-line" href="/about"><%= en ? 'About Unique' : '사무소 소개' %></a></div>
+            <div class="u-clients" aria-label="<%= en ? 'Clients we have filed for' : '출원을 맡아 온 기업·기관' %>">
+                <% (en ? ['Samsung Electronics','SAIT','Cheil Industries','Hyosung','KAIST','GIST','Sogang Univ.'] : ['삼성전자','삼성종합기술원','제일모직','효성화학','KAIST','광주과학기술원','서강대']).forEach(n => { %><span><%= n %></span><% }) %>
+            </div>
         </div>
+        <ol>
+            <% if (en) { %>
+            <li><div><b>One attorney from start to finish</b><span>Consultation, prior-art search, drafting and examination responses are all handled by the lead attorney.</span></div></li>
+            <li><div><b>Registrability checked first</b><span>We search prior art and tell you what to strengthen before filing.</span></div></li>
+            <li><div><b>Plans that fit support programs</b><span>We time your filings to the application windows of government support programs.</span></div></li>
+            <li><div><b>Annuities managed after grant</b><span>Our own ipbot1.com reminds you before each deadline.</span></div></li>
+            <% } else { %>
+            <li><div><b>대표 변리사가 처음부터 끝까지</b><span>상담, 선행조사, 명세서 작성, 심사 대응까지 한 사람이 맡습니다.</span></div></li>
+            <li><div><b>등록 가능성부터 확인</b><span>선행기술을 조사해 보완할 점을 먼저 알려 드립니다.</span></div></li>
+            <li><div><b>지원사업 일정에 맞춘 계획</b><span>IP나래, IP디딤돌 등 신청 시기에 맞춰 출원 시점을 정합니다.</span></div></li>
+            <li><div><b>등록 후 연차료까지 관리</b><span>직접 만든 ipbot1.com으로 마감 전에 미리 알려 드립니다.</span></div></li>
+            <% } %>
+        </ol>
     </div>
 </section>
 
-
-<!-- 신뢰 띠 -->
-<section style="background:#0F172A;">
-    <div class="container mx-auto px-4 py-5">
-        <ul class="flex flex-wrap justify-center text-white font-semibold" style="gap:.6rem 2rem;word-break:keep-all;">
-            <li><i class="fas fa-check mr-2" style="color:#54B435;"></i><%= lang === 'en' ? '20 years as a patent attorney' : '20년 경력 변리사' %></li>
-            <li><i class="fas fa-check mr-2" style="color:#54B435;"></i><%= lang === 'en' ? 'First consultation free' : '첫 상담 무료' %></li>
-            <li><i class="fas fa-check mr-2" style="color:#54B435;"></i><%= lang === 'en' ? 'Email replies within 24 hours' : '메일 24시간 내 답변' %></li>
-            <li><i class="fas fa-check mr-2" style="color:#54B435;"></i><%= lang === 'en' ? 'In-person meetings in Cheongna, Incheon' : '인천 청라 방문 상담' %></li>
-        </ul>
-    </div>
-</section>
-
-<!-- 왜 유니크 특허인가요? 섹션 -->
-<section id="about" class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Why Choose Unic Patent?</h2>
-        <p class="text-center text-[#2F3B40] text-lg max-w-2xl mx-auto mb-16">
-            Registration is not the end of a patent but <b>the start of protecting your business</b>.<br>
-            From review before filing to management after registration, this is how Unic works.
-        </p>
-        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-user-tie" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">A Patent Attorney with You from Start to Finish</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">The lead patent attorney personally handles the consultation, prior art search, specification drafting and examination responses. You never have to explain everything again to a new person.</p>
-            </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-file-signature" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">Specifications at the Level of Large Corporations and Research Institutes</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">Drawing on experience filing patents for Samsung Electronics, the Samsung Advanced Institute of Technology, Hyosung, KAIST, GIST and Sogang University, we write SME patents to the same standard.</p>
-            </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-rocket" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">A Patent Attorney Who Has Founded a Company</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">In 2019 our lead attorney founded an eco-friendly capsule coffee company and carried out a Ministry of Environment national R&amp;D project. We work out funding, schedules and support programs together, from your point of view.</p>
-            </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-bell" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">Care That Continues After Registration</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">We track your annuity fees with ipbot1.com, a service we built ourselves, and email you before each deadline, so your rights never lapse by mistake.</p>
-                <a href="https://www.ipbot1.com" target="_blank" class="inline-block mt-4 font-bold" style="color:#16a34a;">Check my patent annuities →</a>
-            </div>
+<!-- 칼럼 · 정부지원사업 · 뉴스레터 -->
+<section class="u-sec u-tint" id="column">
+    <div class="u-wrap">
+        <div class="u-sec-head">
+            <div><div class="u-eyebrow">IP Insights</div><h2 class="u-h2"><%= en ? 'Unique Column' : '유니크 칼럼' %></h2></div>
+            <a class="u-more" href="/column"><%= en ? 'All columns' : '칼럼 전체 보기' %></a>
         </div>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">왜 유니크 특허인가요?</h2>
-        <p class="text-center text-[#2F3B40] text-lg max-w-2xl mx-auto mb-16" style="word-break:keep-all;">
-            특허는 등록이 끝이 아니라, <b>사업을 지키는 시작</b>입니다.<br>
-            출원 전 검토부터 등록 후 관리까지, 유니크가 일하는 방식입니다.
-        </p>
-        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto" style="word-break:keep-all;">
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-user-tie" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">변리사가 처음부터 끝까지 직접</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">상담, 선행조사, 명세서 작성, 심사 대응까지 대표 변리사가 직접 맡습니다. 담당자가 바뀌어 처음부터 다시 설명할 일이 없습니다.</p>
-                
+        <div class="u-ins">
+            <div class="u-rows">
+                <% posts.forEach(post => { const link = en ? post.enInternal : true; %>
+                <a href="<%= link ? post.href : '/column' %>"<%- !en && !post.internal ? ' target="_blank" rel="noopener noreferrer"' : '' %>><span class="cat"><%= catName(post.category) %></span><b><%= post.title %></b></a>
+                <% }) %>
+                <% if (!posts.length) { %><p class="u-lead"><%= en ? 'Columns will appear here soon.' : '곧 새 칼럼이 올라옵니다.' %></p><% } %>
             </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-file-signature" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">대기업·연구기관 수준의 명세서</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">삼성전자, 삼성종합기술원, 효성과 카이스트, 광주과학기술원, 서강대의 특허출원을 맡아 온 경험으로 중소기업 특허도 같은 기준으로 씁니다.</p>
-                
-            </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-rocket" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">창업해 본 변리사</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">2019년 친환경 캡슐커피 회사를 창업하고 환경부 국가 R&amp;D 과제를 수행했습니다. 자금·일정·지원사업을 대표님 입장에서 함께 계산합니다.</p>
-                
-            </div>
-            <div class="rounded-lg p-8" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 6px 18px rgba(15,23,42,.06);">
-                <div class="flex items-center justify-center rounded-full mb-5" style="width:56px;height:56px;background:#f0fdf4;"><i class="fas fa-bell" style="color:#54B435;font-size:1.5rem;"></i></div>
-                <h3 class="text-2xl font-bold mb-3 text-[#0F172A]">등록 후까지 관리</h3>
-                <p class="text-[#2F3B40] text-lg leading-relaxed">직접 만든 ipbot1.com으로 연차료 현황을 관리하고, 마감 전에 이메일로 미리 알려 드립니다. 권리가 실수로 사라지지 않게 지킵니다.</p>
-                <a href="https://www.ipbot1.com" target="_blank" class="inline-block mt-4 font-bold" style="color:#16a34a;">내 특허 연차료 조회하기 →</a>
-            </div>
-        </div>
-        <% } %>
-    </div>
-</section>
-
-<!-- 대표변리사 소개 섹션 -->
-<section id="experts" class="py-16" style="background-color: #EDFBE2;">
-    <div class="container mx-auto">
-        <div class="flex flex-col md:flex-row items-center gap-10">
-            <div class="md:w-1/2">
-                <% if (lang === 'en') { %>
-                <h3 class="text-2xl font-bold mb-6 text-[#0F172A]">About Our Lead Attorney</h3>
-                <p class="text-[#2F3B40] mb-4">
-                    Hello, I am Junhyeok Lee, lead patent attorney at Unic Patent Firm. For 20 years I have written patents for large corporations, research institutes and SMEs, and in 2019 I founded my own company and experienced government support programs and national R&amp;D projects firsthand.
-                </p>
-                <p class="text-[#2F3B40]">
-                    That is why I start by asking <b>"Will this patent actually help your business?"</b> I explain things in plain language, so even if this is your first patent, you can ask me anything.
-                </p>
-                <% } else { %>
-                <h3 class="text-2xl font-bold mb-6 text-[#0F172A]">대표변리사 소개</h3>
-                <p class="text-[#2F3B40] mb-4" style="word-break:keep-all;">
-                    안녕하세요, 유니크 특허사무소 대표 변리사 이준혁입니다. 20년 동안 대기업과 연구기관, 중소기업의 특허를 써 왔고, 2019년에는 직접 회사를 창업해 정부지원사업과 국가 R&amp;D 과제를 경험했습니다.
-                </p>
-                <p class="text-[#2F3B40]" style="word-break:keep-all;">
-                    그래서 특허를 <b>"사업에 실제로 도움이 되는가"</b>부터 묻습니다. 처음 특허를 준비하시는 분도 편하게 물어보실 수 있도록 쉬운 말로 설명드리겠습니다.
-                </p>
+            <div class="u-side">
+                <% if (!en || govProjects.length) { %>
+                <h3><%= en ? 'Government Support Programs' : '정부지원사업' %> <a class="u-more" href="/gov-support"><%= en ? 'More' : '더 보기' %></a></h3>
+                <% govProjects.slice(0, 3).forEach(project => { %>
+                <a class="item" href="<%= project.url %>" target="_blank" rel="noopener noreferrer"><b><%= project.title %></b><small><%= en ? 'Application period' : '신청기간' %> <%= project.period %></small></a>
+                <% }) %>
+                <% if (!govProjects.length) { %><div class="empty">지금 모집 중인 사업을 정리하고 있습니다.</div><% } %>
+                <% } %>
+                <% if (newsletters.length) { %>
+                <h3 style="margin-top:36px"><%= en ? 'Newsletter' : '뉴스레터' %> <a class="u-more" href="/newsletter"><%= en ? 'Past issues' : '지난호' %></a></h3>
+                <% newsletters.slice(0, 3).forEach(item => { %>
+                <a class="item" href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><b><%= item.title %></b><small><%= item.date %></small></a>
+                <% }) %>
                 <% } %>
             </div>
-            <div class="md:w-1/2">
-                <img src="/images/representative-patent-attorney.webp" alt="<%= lang === 'en' ? 'Lead Patent Attorney' : '대표 변리사' %>" class="rounded-lg shadow-lg">
-            </div>
-        </div>
-        <div class="mt-12 text-center">
-            <a href="/about#profile" class="btn-outline"><%= lang === 'en' ? 'Learn More' : '자세히 보러가기' %></a>
         </div>
     </div>
 </section>
 
-<!-- ipbot1 연차료 조회 배너 -->
-<section class="py-14" style="background:linear-gradient(135deg,#0E3A40 0%,#172E39 100%);">
-    <div class="container mx-auto px-4">
-        <div class="flex flex-col lg:flex-row items-center gap-10 max-w-6xl mx-auto" style="word-break:keep-all;">
-            <div class="lg:w-1/2 text-white">
-                <span class="inline-block text-sm font-bold px-3 py-1 rounded-full mb-4" style="background:rgba(255,255,255,.12);color:#7FE0D9;"><%= lang === 'en' ? 'Patent lookup service by Unic' : '유니크가 만든 특허 조회 서비스' %></span>
-                <% if (lang === 'en') { %>
-                <h2 class="text-3xl md:text-4xl font-bold leading-snug mb-4">Check your patent annuities<br><span style="color:#5DD3CB;">instantly, no sign-up</span></h2>
-                <p class="text-lg mb-6" style="color:#c7d6d9;">Enter a business registration number or applicant code to see registered patents, annuity status, due dates and pending applications, based on current KIPO data.</p>
+<!-- ipbot1 -->
+<section class="u-sec">
+    <div class="u-wrap">
+        <div class="u-ipbot">
+            <div>
+                <div class="u-eyebrow"><%= en ? 'ipbot1.com · Patent lookup service by Unic' : 'ipbot1.com · 유니크가 만든 특허 조회 서비스' %></div>
+                <% if (en) { %>
+                <h2>Check your patent annuities<br>instantly, no sign-up</h2>
+                <p>Enter your business registration number or applicant code to see whether annuities are paid, when they are due, and how your pending applications stand, using the latest KIPO data.</p>
                 <% } else { %>
-                <h2 class="text-3xl md:text-4xl font-bold leading-snug mb-4">내 특허 연차료,<br><span style="color:#5DD3CB;">회원가입 없이</span> 바로 조회</h2>
-                <p class="text-lg mb-6" style="color:#c7d6d9;">사업자번호나 특허고객번호만 입력하면 등록특허의 연차료 납부 여부와 마감일, 출원 중인 특허까지 특허청 최신 데이터로 한 번에 확인할 수 있습니다.</p>
+                <h2>내 특허 연차료,<br>회원가입 없이 바로 조회</h2>
+                <p>사업자번호나 특허고객번호만 입력하면 등록특허의 연차료 납부 여부와 마감일, 출원 중인 특허까지 특허청 최신 데이터로 확인합니다.</p>
                 <% } %>
-                <a href="https://www.ipbot1.com" target="_blank" rel="noopener" class="inline-flex items-center font-bold px-7 py-3 rounded-lg" style="background:#5DD3CB;color:#0E3A40;"><i class="fas fa-search mr-2"></i><%= lang === 'en' ? 'Go to ipbot1.com' : 'ipbot1.com에서 조회하기' %></a>
             </div>
-            <div class="lg:w-1/2 w-full">
-                <div class="rounded-2xl p-6" style="background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35);">
-                    <div class="flex gap-3">
-                        <div class="flex-1 min-w-0 truncate rounded-lg px-4 py-3 text-gray-500" style="border:2px solid #C8D4D1;"><%= lang === 'en' ? 'Business no. / Applicant code' : '사업자번호 / 특허고객번호 입력' %></div>
-                        <a href="https://www.ipbot1.com" target="_blank" rel="noopener" class="rounded-lg px-5 py-3 font-bold text-white" style="background:#007C78;"><%= lang === 'en' ? 'Search' : '조회' %></a>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-sm">
-                        <div class="rounded-lg p-3" style="background:#F4F8F7;"><p class="font-bold" style="color:#007C78;"><%= lang === 'en' ? 'Registered' : '등록특허' %></p><p class="font-bold mt-1" style="color:#0F172A;"><%= lang === 'en' ? 'Annuity paid? Due date' : '연차료 납부 · 마감일' %></p></div>
-                        <div class="rounded-lg p-3" style="background:#F4F8F7;"><p class="font-bold" style="color:#007C78;"><%= lang === 'en' ? 'Applications' : '출원특허' %></p><p class="font-bold mt-1" style="color:#0F172A;"><%= lang === 'en' ? 'Granted · Pending' : '등록 · 거절 · 심사 중' %></p></div>
-                        <div class="rounded-lg p-3" style="background:#F4F8F7;"><p class="font-bold" style="color:#007C78;"><%= lang === 'en' ? 'Download' : '다운로드' %></p><p class="font-bold mt-1" style="color:#0F172A;"><%= lang === 'en' ? 'List · Full-text PDF' : '목록 · 전문 PDF' %></p></div>
-                    </div>
-                    <div class="flex items-center gap-3 mt-4 rounded-lg p-3" style="background:#ecfeff;border:1px solid #a5f3fc;">
-                        <i class="fas fa-bell" style="color:#007C78;"></i>
-                        <% if (lang === 'en') { %>
-                        <p class="text-sm" style="color:#0F172A;"><b>If you are a Unic client</b>, we email you before each annuity deadline.</p>
-                        <% } else { %>
-                        <p class="text-sm" style="color:#0F172A;"><b>유니크 고객이라면</b>, 연차료 마감 전에 이메일로 미리 알려 드립니다.</p>
-                        <% } %>
-                    </div>
-                </div>
+            <div class="u-lookup">
+                <div class="row"><div class="box"><%= en ? 'Business no. / Applicant code' : '사업자번호 / 특허고객번호' %></div><a class="u-btn u-btn-navy" style="height:54px" href="https://www.ipbot1.com" target="_blank" rel="noopener"><%= en ? 'Search' : '조회하기' %></a></div>
+                <div class="chips"><span><%= en ? 'Annuity paid · due date' : '연차료 납부·마감일' %></span><span><%= en ? 'Application status' : '출원 진행 상태' %></span><span><%= en ? 'List · full-text PDF' : '목록·전문 PDF' %></span></div>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- 서비스 섹션 -->
-<section id="services" class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Our Services</h2>
-        <p class="text-center text-[#2F3B40] mb-12">Unic Patent Firm provides a wide range of intellectual property services</p>
-        <div class="flex flex-wrap justify-center gap-6">
-            <a href="/patent" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-lightbulb" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Patent / Utility Model Applications</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Korean patent and utility model filing and registration</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Overseas patent filing (PCT, individual countries)</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/trademark" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-trademark" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Trademark Filing / Registration</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Trademark filing and registration in Korea and abroad</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>From choosing classes to 10-year renewals</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/design" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-pencil-ruler" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Design Filing / Registration</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Design rights for product appearance and packaging</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Filing utility models and designs together</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/startup" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-rocket" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Startup IP Services</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>IP portfolio strategy</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Consulting linked to government support programs</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/price" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-won-sign" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Fees</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Costs at each stage for patents, trademarks and designs</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Official fee reductions and support programs</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/incheon" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-map-marker-alt" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">Consultations in Incheon</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Consultations for companies in Cheongna, Songdo, Namdong and across Incheon</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>In-person meetings at our Cheongna office by appointment</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/dispute-transfer" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-gavel" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]">IP Dispute Resolution</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Handling disputes, from warning letters to written responses</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>Technology valuation and technology transfer</span></li>
-                    </ul>
-                </div>
-            </a>
-        </div>
-        <div class="mt-12 text-center">
-            <a href="/patent" class="btn-outline">View All Services</a>
-        </div>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">서비스 안내</h2>
-        <p class="text-center text-[#2F3B40] mb-12">유니크 특허사무소는 다양한 지식재산권 서비스를 제공합니다</p>
-        <div class="flex flex-wrap justify-center gap-6">
-            <a href="/patent" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-lightbulb" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">특허/실용신안 출원</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>국내 특허·실용신안 출원 및 등록</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>해외 특허 출원 (PCT, 개별국)</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/trademark" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-trademark" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">상표 출원/등록</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>국내외 상표 출원 및 등록</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>상품류 선택부터 10년 갱신까지</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/design" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-pencil-ruler" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">디자인 출원/등록</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>제품 외형·패키지 디자인권 확보</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>실용신안·디자인 동시출원</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/startup" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-rocket" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">창업 및 스타트업 특화 서비스</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>IP 포트폴리오 전략 수립</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>정부지원사업 연계 컨설팅</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/price" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-won-sign" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">비용 안내</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>특허·상표·디자인 단계별 비용</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>관납료 감면·지원사업 활용</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/incheon" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-map-marker-alt" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">인천 지역 상담 안내</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>청라·송도·남동 등 인천 기업 상담</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>예약 시 청라 사무실 방문 상담</span></li>
-                    </ul>
-                </div>
-            </a>
-            <a href="/dispute-transfer" class="block" style="flex:0 1 270px;">
-                <div class="service-card p-6 h-full" style="background: white; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb;">
-                    <div class="service-icon" style="width: 60px; height: 60px; background: #f0fdf4; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;"><i class="fas fa-gavel" style="font-size: 24px; color: #54B435;"></i></div>
-                    <h3 class="text-xl font-bold text-center mb-3 text-[#0F172A]" style="word-break:keep-all;">IP 분쟁 대응</h3>
-                    <ul class="text-[#2F3B40] space-y-2 mt-4" style="word-break:keep-all;">
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>경고장, 답변서 등 분쟁 대응</span></li>
-                        <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i><span>기술가치평가 및 기술이전</span></li>
-                    </ul>
-                </div>
-            </a>
-        </div>
-        <div class="mt-12 text-center">
-            <a href="/patent" class="btn-outline">서비스 자세히 보기</a>
-        </div>
-        <% } %>
-    </div>
-</section>
-
-<!-- 유니크 칼럼 섹션 -->
-<section id="column" class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Unique Column</h2>
-        <p class="text-center text-[#2F3B40] mb-12">Useful information on intellectual property</p>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">유니크 칼럼</h2>
-        <p class="text-center text-[#2F3B40] mb-12">지식재산권에 관한 유용한 정보를 제공합니다</p>
-        <% } %>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <% posts.forEach(post => { %>
-                <% if (lang === 'en') { %>
-                <%- post.enInternal ? `<a href="${post.href}" class="block">` : '<div class="block">' %>
-                    <div class="new-blog-card">
-                        <div class="card-header">
-                            <img src="/images/unique-mark.png" alt="Unic" class="card-logo">
-                            <span class="card-brand-name">Unique Column</span>
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title"><%= post.title %></h3>
-                        </div>
-                    </div>
-                <%- post.enInternal ? '</a>' : '</div>' %>
-                <% } else { %>
-                <a href="<%= post.href %>"<%- post.internal ? '' : ' target="_blank" rel="noopener noreferrer"' %> class="block">
-                    <div class="new-blog-card">
-                        <div class="card-header">
-                            <img src="/images/unique-mark.png" alt="Unic" class="card-logo">
-                            <span class="card-brand-name">유니크 칼럼</span>
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title"><%= post.title %></h3>
-                        </div>
-                    </div>
-                </a>
-                <% } %>
-            <% }); %>
-        </div>
-
-        <div class="mt-12 text-center">
-            <a href="/column" class="btn-outline"><%= lang === 'en' ? 'More Columns' : '칼럼 더 보기' %></a>
-        </div>
-    </div>
-</section>
-
-<!-- 유니크 뉴스레터 섹션 (영어 화면은 제목을 번역해 표시, 뉴스레터 본문은 한국어) -->
-<section id="newsletter" class="py-16" style="background-color: #EDFBE2;">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Unique Newsletter</h2>
-        <p class="text-center text-[#2F3B40] mb-12">IP news that helps your business, on patents, trademarks, government support programs and more (in Korean).</p>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">유니크 뉴스레터</h2>
-        <p class="text-center text-[#2F3B40] mb-12">사업에 도움이 되는 특허, 상표, 정부지원사업 등 지식재산 뉴스를 담아 전해드립니다.</p>
-        <% } %>
-
-        <div class="max-w-3xl mx-auto">
-            <div class="space-y-4">
-                <% newsletters.forEach(item => { %>
-                    <a href="<%= item.link %>" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <div class="flex justify-between items-center gap-4">
-                            <h3 class="text-xl font-bold text-[#0F172A] flex-1"><%= item.title %></h3>
-                            <span class="text-gray-500 text-sm flex-shrink-0 whitespace-nowrap"><%= lang === 'en' ? 'Published' : '발행일' %>: <%= item.date %></span>
-                        </div>
-                    </a>
-                <% }); %>
-            </div>
-        </div>
-
-        <div class="mt-12 text-center">
-            <p class="text-[#2F3B40] mb-4"><%= lang === 'en' ? 'See more news and past issues.' : '더 많은 소식과 지난호를 확인해보세요.' %></p>
-            <a href="/newsletter" class="btn-primary"><%= lang === 'en' ? 'All Newsletters' : '뉴스레터 전체보기' %></a>
-        </div>
-    </div>
-</section>
-
-<!-- 정부지원사업 안내 섹션 (영어 화면은 사업명을 번역해 표시) -->
-<section id="gov-support" class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Government Support Programs</h2>
-        <p class="text-center text-[#2F3B40] mb-12">See the latest Korean government support programs for patents and intellectual property.</p>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">정부지원사업 안내</h2>
-        <p class="text-center text-[#2F3B40] mb-12">특허 및 지식재산권 관련 최신 정부지원사업 정보를 확인하세요.</p>
-        <% } %>
-
-        <div class="max-w-3xl mx-auto">
-            <div class="space-y-4">
-                <% govProjects.forEach(project => { %>
-                    <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 border-l-4 border-[#54B435]">
-                        <h3 class="text-xl font-bold text-[#0F172A] mb-2"><%= project.title %></h3>
-                        <p class="text-gray-600"><%= lang === 'en' ? 'Application period' : '신청기간' %>: <%= project.period %></p>
-                    </a>
-                <% }); %>
-            </div>
-        </div>
-
-        <div class="mt-12 text-center">
-            <a href="/gov-support" class="btn-outline"><%= lang === 'en' ? 'More Support Programs' : '지원사업 정보 더 보기' %></a>
         </div>
     </div>
 </section>
@@ -604,158 +184,60 @@
     '@type': 'FAQPage',
     mainEntity: homeFaqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
 }).replace(/</g, '\\u003c') %></script>
-<style>
-    .home-faq summary { list-style: none; }
-    .home-faq summary::-webkit-details-marker { display: none; }
-    .home-faq .faq-chevron { transition: transform 0.15s; }
-    .home-faq[open] .faq-chevron { transform: rotate(180deg); }
-</style>
-<section id="faq" class="py-16" style="background-color: #f9fafb;">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">FAQ: Patent Attorney in Incheon</h2>
-        <p class="text-center text-[#2F3B40] mb-12">Questions often asked by people preparing patent and trademark applications in Incheon.</p>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">인천 특허사무소 자주 묻는 질문</h2>
-        <p class="text-center text-[#2F3B40] mb-12">인천에서 특허·상표 출원을 준비하시는 분들이 자주 물어보시는 내용입니다.</p>
-        <% } %>
-        <div class="max-w-3xl mx-auto space-y-3">
+<section class="u-sec u-tint" id="faq">
+    <div class="u-wrap">
+        <div style="text-align:center">
+            <div class="u-eyebrow">FAQ</div>
+            <h2 class="u-h2"><%= en ? 'FAQ: Patent Attorney in Incheon' : '인천 특허사무소 자주 묻는 질문' %></h2>
+            <p class="u-lead" style="margin-left:auto;margin-right:auto"><%= en ? 'Questions often asked by people preparing patent and trademark applications in Incheon.' : '인천에서 특허·상표 출원을 준비하시는 분들이 자주 물어보시는 내용입니다.' %></p>
+        </div>
+        <div class="u-faq">
             <% homeFaqs.forEach((f, i) => { %>
-            <details class="home-faq bg-white rounded-lg shadow-sm" <%= i === 0 ? 'open' : '' %>>
-                <summary class="flex items-start gap-3 p-5 cursor-pointer font-medium text-[#0F172A]" style="word-break: keep-all;">
-                    <span class="text-[#54B435] font-bold">Q</span>
-                    <span class="flex-1"><%= f.q %></span>
-                    <i class="fas fa-chevron-down text-gray-300 text-sm mt-1 faq-chevron"></i>
-                </summary>
-                <div class="flex items-start gap-3 px-5 pb-5 text-[#2F3B40] leading-relaxed" style="word-break: keep-all;">
-                    <span class="text-gray-400 font-bold">A</span>
-                    <p class="flex-1"><%= f.a %></p>
-                </div>
-            </details>
+            <details<%= i === 0 ? ' open' : '' %>><summary><span><%= f.q %></span></summary><div class="a"><p><%= f.a %></p></div></details>
             <% }) %>
         </div>
-        <p class="text-center mt-8"><a href="/incheon" class="font-bold" style="color:#16a34a;"><%= lang === 'en' ? 'More about consultations in Incheon (Korean) →' : '인천 지역 상담 안내 자세히 보기 →' %></a></p>
+        <% if (!en) { %><p style="text-align:center;margin-top:28px"><a class="u-more" href="/incheon">인천 지역 상담 안내 자세히 보기</a></p><% } %>
     </div>
 </section>
 
-<!-- 상담 신청 및 문의 섹션 -->
-<section id="contact" class="py-16" style="background-color: #EDFBE2;">
-    <div class="container mx-auto">
-        <h2 class="section-title text-3xl font-bold text-center">Contact Us<% if (lang !== 'en') { %> / 상담 신청<% } %></h2>
-        <div class="bg-white rounded-lg shadow-lg p-8 md:p-12 border border-gray-200">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-
-                <!-- 상담 신청 폼 -->
-                <div>
-                    <h3 class="text-2xl font-bold mb-6 text-[#0F172A]"><%= lang === 'en' ? 'Request a Consultation' : '상담 신청하기' %></h3>
-                    <form action="https://api.web3forms.com/submit" method="POST">
-                        <input type="hidden" name="access_key" value="dd3c9ad5-1802-4bd1-b7e6-397002308afa">
-                        <input type="hidden" name="redirect" value="https://unicpat.com/thanks">
-
-                        <div class="mb-4">
-                            <label for="name-main" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Name *' : '이름 *' %></label>
-                            <input type="text" id="name-main" name="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
-                        </div>
-                        <div class="mb-4">
-                            <label for="email-main" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Email *' : '이메일 *' %></label>
-                            <input type="email" id="email-main" name="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
-                        </div>
-                        <div class="mb-4">
-                            <label for="phone-main" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Phone' : '연락처' %></label>
-                            <input type="tel" id="phone-main" name="phone" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]">
-                        </div>
-                        <div class="mb-6">
-                            <label for="message-main" class="block text-[#2F3B40] mb-2 font-medium"><%= lang === 'en' ? 'Message *' : '문의 내용 *' %></label>
-                            <textarea id="message-main" name="message" rows="3" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required></textarea>
-                        </div>
-
-                        <div class="mb-6">
-                            <% if (lang === 'en') { %>
-                            <label class="block text-[#2F3B40] mb-2 font-medium">Consent to Personal Information Collection <span class="text-red-500">*</span></label>
-                            <div class="border rounded-md bg-gray-50 text-sm text-gray-700">
-                                <textarea rows="3" class="w-full p-3 bg-transparent border-0 resize-none focus:outline-none leading-relaxed" readonly>You may refuse consent; however, consultation services will be limited.
-
-Purpose: Processing consultation requests
-Items collected: Name, phone, email
-Retention period: Until consultation is complete</textarea>
-                            </div>
-                            <div class="mt-3 flex items-center">
-                                <input type="checkbox" id="privacy-consent-main" name="privacy_consent" class="h-4 w-4 text-[#54B435] focus:ring-[#54B435] border-gray-300 rounded" required>
-                                <label for="privacy-consent-main" class="ml-2 block text-sm text-[#2F3B40]">I agree to the collection and use of my personal information.</label>
-                            </div>
-                            <% } else { %>
-                            <label class="block text-[#2F3B40] mb-2 font-medium">개인정보 수집 및 이용 동의 <span class="text-red-500">*</span></label>
-                            <div class="border rounded-md bg-gray-50 text-sm text-gray-700">
-                                <textarea rows="3" class="w-full p-3 bg-transparent border-0 resize-none focus:outline-none leading-relaxed" readonly>본 동의는 거부할 수 있으며 거부 시 상담서비스가 제한됩니다.
-
-수집·이용 목적 - 상담신청 답변 처리 등
-수집 항목 - 이름, 연락처, 이메일
-보유 및 이용 기간 - 상담완료 시</textarea>
-                            </div>
-                            <div class="mt-3 flex items-center">
-                                <input type="checkbox" id="privacy-consent-main" name="privacy_consent" class="h-4 w-4 text-[#54B435] focus:ring-[#54B435] border-gray-300 rounded" required>
-                                <label for="privacy-consent-main" class="ml-2 block text-sm text-[#2F3B40]">개인정보 수집 및 이용에 동의합니다.</label>
-                            </div>
-                            <% } %>
-                        </div>
-
-                        <button type="submit" class="btn-primary w-full text-lg"><%= lang === 'en' ? 'Submit Request' : '상담 신청하기' %></button>
-                    </form>
+<!-- 상담 신청 -->
+<section class="u-sec" id="contact">
+    <div class="u-wrap">
+        <div class="u-sec-head">
+            <div><div class="u-eyebrow">Contact</div><h2 class="u-h2"><%= en ? 'Request a Consultation' : '상담 신청' %></h2><p class="u-lead"><%= en ? 'Your first consultation is free. The patent attorney replies personally within 24 hours.' : '첫 상담은 무료입니다. 남겨 주신 내용은 변리사가 직접 확인하고 24시간 안에 답변드립니다.' %></p></div>
+        </div>
+        <div class="u-contact" style="margin-top:40px">
+            <form class="u-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="dd3c9ad5-1802-4bd1-b7e6-397002308afa">
+                <input type="hidden" name="redirect" value="https://unicpat.com/thanks">
+                <div class="two">
+                    <div class="f"><label for="name-main"><%= en ? 'Name *' : '이름 *' %></label><input type="text" id="name-main" name="name" required></div>
+                    <div class="f"><label for="phone-main"><%= en ? 'Phone' : '연락처' %></label><input type="tel" id="phone-main" name="phone"></div>
                 </div>
-
-                <!-- 연락처 정보 -->
-                <div class="contact-info-card">
-                    <h3 class="text-2xl font-bold mb-8 text-[#0F172A]"><%= lang === 'en' ? 'Unic Patent Firm' : '유니크 특허 정보' %></h3>
-                    <div class="info-block">
-                        <div class="icon"><i class="fas fa-phone-alt"></i></div>
-                        <div class="info-text">
-                            <h4><%= lang === 'en' ? 'Phone Consultation' : '전화상담' %></h4>
-                            <p class="font-semibold"><a href="tel:032-288-7960" class="hover:text-[#54B435]">032-288-7960</a></p>
-                        </div>
-                    </div>
-                    <div class="info-block">
-                        <div class="icon"><i class="fas fa-envelope"></i></div>
-                        <div class="info-text">
-                            <h4><%= lang === 'en' ? 'Email Consultation' : '메일상담' %></h4>
-                            <p class="font-semibold"><a href="mailto:ljunhyek@naver.com" class="hover:text-[#54B435]">ljunhyek@naver.com</a></p>
-                        </div>
-                    </div>
-                    <div class="info-block">
-                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="info-text">
-                            <h4><%= lang === 'en' ? 'Location' : '찾아오시는 길' %></h4>
-                            <% if (lang === 'en') { %>
-                            <p>#279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil,<br>Seohae-gu, Incheon</p>
-                            <% } else { %>
-                            <p>인천광역시 서해구 청라커낼로 288번길 26, 103동 279호<br>(청라썬앤빌더테라스)</p>
-                            <% } %>
-                        </div>
-                    </div>
+                <div class="f"><label for="email-main"><%= en ? 'Email *' : '이메일 *' %></label><input type="email" id="email-main" name="email" required></div>
+                <div class="f"><label for="message-main"><%= en ? 'Message *' : '문의 내용 *' %></label><textarea id="message-main" name="message" rows="4" required></textarea></div>
+                <div class="f">
+                    <label><%= en ? 'Consent to Personal Information Collection *' : '개인정보 수집 및 이용 동의 *' %></label>
+                    <% if (en) { %>
+                    <div class="consent">You may refuse consent; however, consultation services will be limited.
+Purpose: Processing consultation requests · Items: Name, phone, email · Retention: Until consultation is complete</div>
+                    <% } else { %>
+                    <div class="consent">본 동의는 거부할 수 있으며 거부 시 상담서비스가 제한됩니다.
+수집·이용 목적: 상담신청 답변 처리 · 수집 항목: 이름, 연락처, 이메일 · 보유 기간: 상담완료 시</div>
+                    <% } %>
+                    <div class="agree"><input type="checkbox" id="privacy-consent-main" name="privacy_consent" required><label for="privacy-consent-main" style="margin:0;font-weight:500"><%= en ? 'I agree to the collection and use of my personal information.' : '개인정보 수집 및 이용에 동의합니다.' %></label></div>
                 </div>
-
+                <button type="submit" class="u-btn u-btn-navy" style="width:100%"><%= en ? 'Submit Request' : '상담 신청하기' %></button>
+            </form>
+            <div class="u-info">
+                <h3><%= en ? 'Unic Patent Firm' : '유니크 특허사무소' %></h3>
+                <dl>
+                    <dt><%= en ? 'PHONE' : '전화 상담' %></dt><dd><a href="tel:032-288-7960">032-288-7960</a><small><%= en ? 'Weekdays 09:00–18:00' : '평일 09:00–18:00 · 야간·주말 예약 상담' %></small></dd>
+                    <dt><%= en ? 'EMAIL' : '메일 상담' %></dt><dd><a href="mailto:ljunhyek@naver.com">ljunhyek@naver.com</a><small><%= en ? 'Replies within 24 hours' : '24시간 내 답변' %></small></dd>
+                    <dt><%= en ? 'LOCATION' : '찾아오시는 길' %></dt><dd><%= en ? '#279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil, Seohae-gu, Incheon' : '인천 서해구 청라커낼로 288번길 26, 103동 279호' %><small><a href="/location" style="text-decoration:underline"><%= en ? 'Directions and parking' : '오시는 길·주차 안내 보기' %></a></small></dd>
+                </dl>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- CTA 섹션 -->
-<section class="cta-section py-12" style="background: linear-gradient(135deg, #54B435 0%, #16a34a 100%);">
-    <div class="container mx-auto text-center">
-        <% if (lang === 'en') { %>
-        <h2 class="text-3xl font-bold mb-6 text-white">Start Your Consultation Today</h2>
-        <p class="text-lg mb-8 max-w-2xl mx-auto text-gray-100">Partner with Unic Patent Firm to protect your ideas and creative works,<br>and build the optimal IP strategy for your business growth.</p>
-        <div class="flex justify-center space-x-4">
-            <a href="/contact" class="bg-white text-green-800 hover:bg-gray-100 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">Request a Consultation</a>
-            <a href="tel:032-288-7960" class="border-2 border-white text-white hover:bg-white hover:text-green-800 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">Call Us</a>
-        </div>
-        <% } else { %>
-        <h2 class="text-3xl font-bold mb-6 text-white">지금 바로 상담을 시작하세요</h2>
-        <p class="text-lg mb-8 max-w-2xl mx-auto text-gray-100">유니크 특허사무소와 함께 귀하의 아이디어와 창작물을 보호하고<br>비즈니스 성장을 위한 최적의 IP 전략을 수립하세요.</p>
-        <div class="flex justify-center space-x-4">
-            <a href="/contact" class="bg-white text-green-800 hover:bg-gray-100 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">상담 신청</a>
-            <a href="tel:032-288-7960" class="border-2 border-white text-white hover:bg-white hover:text-green-800 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">전화 문의</a>
-        </div>
-        <% } %>
     </div>
 </section>
 

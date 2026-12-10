@@ -2,7 +2,7 @@
 
 <style>
     .page-banner {
-        background-color: #EDFBE2;
+        background-color: #F3F6F8;
         padding: 120px 0 60px 0;
         margin-top: -80px;
     }
@@ -20,27 +20,27 @@
         left: 50%;
         width: 60px;
         height: 3px;
-        background: #54B435;
+        background: #1B6E8A;
         transform: translateX(-50%);
     }
     .btn-primary {
-        background: #54B435;
+        background: #1B6E8A;
         color: white;
         padding: 0.75rem 1.5rem;
         border-radius: 5px;
         font-weight: 500;
         transition: background 0.3s;
     }
-    .btn-primary:hover { background: #469b2d; }
+    .btn-primary:hover { background: #145A72; }
     .btn-outline {
-        border: 2px solid #54B435;
-        color: #54B435;
+        border: 2px solid #1B6E8A;
+        color: #1B6E8A;
         padding: 0.75rem 1.5rem;
         border-radius: 5px;
         font-weight: 500;
         transition: background 0.3s, color 0.3s;
     }
-    .btn-outline:hover { background: #54B435; color: white; }
+    .btn-outline:hover { background: #1B6E8A; color: white; }
 
     /* IP 지원사업 준비 팝업 */
     .modal-overlay {
@@ -76,7 +76,8 @@
 </style>
 
 <!-- 페이지 배너 -->
-<section class="page-banner">
+<%- include('partials/page-top', { key: 'gov' }) %>
+<section class="u-intro">
     <div class="container mx-auto text-center">
         <h1 class="text-4xl font-bold text-[#0F172A] mb-4">정부지원사업</h1>
         <p class="text-lg text-[#2F3B40] max-w-3xl mx-auto">
@@ -94,16 +95,16 @@
         <% if (incheonProjects.length) { %>
         <div class="max-w-3xl mx-auto space-y-4">
             <% incheonProjects.forEach(project => { %>
-            <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg border-l-4" style="border-color:#54B435;">
+            <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg border-l-4" style="border-color:#1B6E8A;">
                 <h3 class="text-lg font-bold mb-1" style="color:#0F172A;word-break:keep-all;"><%= project.title %></h3>
-                <p style="color:#6b7280;">신청기간: <%= project.period %> <i class="fas fa-external-link-alt ml-1 text-xs" style="color:#16a34a;"></i></p>
+                <p style="color:#6b7280;">신청기간: <%= project.period %> <i class="fas fa-external-link-alt ml-1 text-xs" style="color:#145A72;"></i></p>
             </a>
             <% }) %>
         </div>
         <% } else { %>
         <p class="text-center" style="color:#6b7280;">지금 접수 중인 인천 지역 공고가 없습니다. 아래 전체 공고와 지원사업 소식 받기를 확인해 주세요.</p>
         <% } %>
-        <p class="text-center mt-8" style="color:#2F3B40;word-break:keep-all;">어떤 사업에 맞는지 모르겠다면 <a href="/contact" class="font-bold" style="color:#16a34a;">무료 상담</a>에서 사업 단계에 맞는 지원사업을 함께 찾아 드립니다.</p>
+        <p class="text-center mt-8" style="color:#2F3B40;word-break:keep-all;">어떤 사업에 맞는지 모르겠다면 <a href="/contact" class="font-bold" style="color:#145A72;">무료 상담</a>에서 사업 단계에 맞는 지원사업을 함께 찾아 드립니다.</p>
     </div>
 </section>
 
@@ -141,7 +142,7 @@
             <!-- 모바일용 카드 리스트 (md 미만 화면에서 보임) -->
             <div class="md:hidden space-y-6">
                 <% programTypes.forEach(item => { %>
-                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#54B435]">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#1B6E8A]">
                         <h3 class="text-xl font-bold text-[#0F172A] mb-2"><%= item.agency %></h3>
                         <p class="text-[#2F3B40] leading-relaxed mb-3"><%= item.programs %></p>
                         <a href="<%= item.url %>" target="_blank" class="inline-block text-blue-600 hover:underline text-sm font-semibold">
@@ -155,7 +156,7 @@
 </section>
 
 <!-- 진행중이거나 예정인 사업 공고 -->
-<section class="py-16" style="background-color: #EDFBE2;">
+<section class="py-16" style="background-color: #F3F6F8;">
     <div class="container mx-auto">
         <h2 class="section-title text-3xl text-center">진행중이거나 예정인 사업 공고</h2>
         <div class="mt-12">
@@ -213,10 +214,10 @@
             </p>
             <div class="flex flex-wrap justify-center gap-3 mt-8">
                 <button type="button" id="open-ip-prep" class="btn-primary text-lg py-3 px-8">IP 지원사업 준비 신청하기</button>
-                <a href="/subscribe" class="text-lg py-3 px-8 rounded font-bold" style="background:#fff;color:#16a34a;border:2px solid #54B435;">지원사업 소식 메일로 받기</a>
+                <a href="/subscribe" class="text-lg py-3 px-8 rounded font-bold" style="background:#fff;color:#145A72;border:2px solid #1B6E8A;">지원사업 소식 메일로 받기</a>
             </div>
             <p class="mt-6 text-sm text-gray-500">
-                * 전화로 문의주셔도 됩니다: <strong class="text-[#54B435]">032-288-7960</strong>
+                * 전화로 문의주셔도 됩니다: <strong class="text-[#1B6E8A]">032-288-7960</strong>
             </p>
         </div>
     </div>
@@ -235,23 +236,23 @@
 
                 <div class="mb-4">
                     <label for="name" class="block text-lg font-medium text-[#2F3B40] mb-2">이름 *</label>
-                    <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required>
                 </div>
                 <div class="mb-4">
                     <label for="email" class="block text-lg font-medium text-[#2F3B40] mb-2">이메일 *</label>
-                    <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]" required>
+                    <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]" required>
                 </div>
                 <div class="mb-4">
                     <label for="phone" class="block text-lg font-medium text-[#2F3B40] mb-2">연락처</label>
-                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]">
+                    <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]">
                 </div>
                 <div class="mb-4">
                     <label for="project-name" class="block text-lg font-medium text-[#2F3B40] mb-2">관심 사업명</label>
-                    <input type="text" id="project-name" name="관심_사업명" placeholder="관심 사업명을 입력하세요." class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]">
+                    <input type="text" id="project-name" name="관심_사업명" placeholder="관심 사업명을 입력하세요." class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]">
                 </div>
                 <div class="mb-6">
                     <label for="project-details" class="block text-lg font-medium text-[#2F3B40] mb-2">필요한 선행조사 및 특허동향</label>
-                    <textarea id="project-details" name="필요조사_및_특허동향" rows="6" placeholder="신청서나 사업계획서에 필요한 내용을 입력하세요." class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#54B435]"></textarea>
+                    <textarea id="project-details" name="필요조사_및_특허동향" rows="6" placeholder="신청서나 사업계획서에 필요한 내용을 입력하세요." class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1B6E8A]"></textarea>
                 </div>
                 <div class="mb-6">
                     <label class="block text-[#2F3B40] mb-2 font-medium">개인정보 수집/이용 및 동의 및 비밀엄수 안내 <span class="text-red-500">*</span></label>
@@ -259,7 +260,7 @@
                         <textarea rows="3" class="w-full p-3 bg-transparent border-0 resize-none focus:outline-none leading-relaxed" readonly>보내주신 개인정보 및 아이디어 내용, 상표 등에 대해 비밀을 엄수합니다. 본 동의는 거부할 수 있으며 거부 시 상담서비스가 제한됩니다. 수집·이용 목적 - 상담신청 답변 처리 등 수집 항목 - 이름, 연락처, 이메일, 아이디어 내용 등 보유 및 이용 기간 - 상담완료 시</textarea>
                     </div>
                     <div class="mt-3 flex items-center">
-                        <input type="checkbox" id="privacy-consent-gov" name="privacy_consent" class="h-4 w-4 text-[#54B435] focus:ring-[#54B435] border-gray-300 rounded" required>
+                        <input type="checkbox" id="privacy-consent-gov" name="privacy_consent" class="h-4 w-4 text-[#1B6E8A] focus:ring-[#1B6E8A] border-gray-300 rounded" required>
                         <label for="privacy-consent-gov" class="ml-2 block text-sm text-[#2F3B40]">개인정보 수집/이용에 동의합니다.</label>
                     </div>
                 </div>

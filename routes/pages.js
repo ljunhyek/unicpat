@@ -84,7 +84,7 @@ function sendNewsletterHtml(res, subject, html) {
 router.get('/', async (req, res) => {
     try {
         const [colRes, newsletters, projRes] = await Promise.all([
-            supabase.from('columns').select(COLUMN_LIST_FIELDS).order('sort_order').limit(3),
+            supabase.from('columns').select(COLUMN_LIST_FIELDS).order('sort_order').limit(5),
             loadNewsletters(),
             supabase.from('gov_projects').select('*')
         ]);
@@ -104,6 +104,7 @@ router.get('/', async (req, res) => {
             descriptionEn: 'Unic Patent Firm in Cheongna, Incheon, Korea. A patent attorney with 20 years of experience handles patent, trademark and design filings and support programs.',
             description: '인천 청라 유니크 특허사무소. 20년 경력 이준혁 변리사가 인천 서구·청라·송도·검단 기업과 스타트업의 특허·상표·디자인 출원부터 정부지원사업 연계, 아이디어 사업화까지 처음부터 끝까지 직접 상담합니다.',
             posts,
+            categories: COLUMN_CATEGORIES,
             newsletters: homeNewsletters,
             govProjects: homeProjects
         });
@@ -112,7 +113,7 @@ router.get('/', async (req, res) => {
         res.render('index', {
             title: '유니크 특허사무소',
             description: '',
-            posts: [], newsletters: [], govProjects: []
+            posts: [], categories: COLUMN_CATEGORIES, newsletters: [], govProjects: []
         });
     }
 });

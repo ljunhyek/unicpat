@@ -21,6 +21,8 @@ const PORT = process.env.PORT || 3000;
 // EJS를 뷰 엔진으로 설정
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+// 머리말·꼬리말·서브페이지 상단이 함께 쓰는 메뉴
+app.locals.siteMenu = require('./lib/site-menu');
 
 // 대표 주소: www.unicpat.com (unicpat.com으로 들어오면 같은 경로로 이동 — 검색엔진이 한 사이트로 인식하도록)
 const SITE_URL = (process.env.SITE_URL || 'https://www.unicpat.com').replace(/\/$/, '');
@@ -51,6 +53,7 @@ app.use((req, res, next) => {
     }
     const pagePath = req.path.replace(/(.)\/$/, '$1');
     res.locals.lang = lang;
+    res.locals.pagePath = pagePath;
     res.locals.canonicalUrl = SITE_URL + (lang === 'en' ? enPath(pagePath) : pagePath);
     // 한국어·영어 주소 짝 (hreflang 표시와 언어 전환 버튼). 칼럼 글에 영어 글이 없으면 글 페이지에서 en을 지움
     res.locals.langUrls = { ko: pagePath, en: hasEnPage(pagePath) ? enPath(pagePath) : null };

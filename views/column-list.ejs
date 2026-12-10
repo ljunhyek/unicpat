@@ -12,10 +12,11 @@
     }
 %>
 
-<section class="hero-section">
+<%- include('partials/page-top', { key: 'column' }) %>
+<section class="u-intro">
     <div class="container mx-auto text-center">
         <p class="text-sm mb-3">
-            <a href="/column" class="text-[#3d8a25] hover:underline"><%= en ? 'Unique Column' : '유니크 칼럼' %></a>
+            <a href="/column" class="text-[#1B6E8A] hover:underline"><%= en ? 'Unique Column' : '유니크 칼럼' %></a>
             <span class="text-gray-400 mx-1">›</span>
             <span class="text-gray-600"><%= name %></span>
         </p>
@@ -70,7 +71,7 @@
         <% } %>
 
         <div class="text-center mt-12">
-            <a href="/column" class="text-sm text-[#3d8a25] hover:underline">← <%= en ? 'Back to Unique Column' : '칼럼 메인으로' %></a>
+            <a href="/column" class="text-sm text-[#1B6E8A] hover:underline">← <%= en ? 'Back to Unique Column' : '칼럼 메인으로' %></a>
         </div>
     </div>
 </section>

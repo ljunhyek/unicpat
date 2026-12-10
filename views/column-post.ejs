@@ -2,19 +2,18 @@
 
 <style>
     .post-header {
-        padding-top: 120px;
-        padding-bottom: 56px;
-        margin-top: -80px;
-        background-color: #EDFBE2;
+        padding-top: 48px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #DDE3E8;
     }
     .post-body p { line-height: 1.95; margin-bottom: 1.25rem; word-break: keep-all; }
     .post-points li { position: relative; padding-left: 1.5rem; line-height: 1.8; word-break: keep-all; }
-    .post-points li::before { content: ''; position: absolute; left: 0.25rem; top: 0.7rem; width: 6px; height: 6px; border-radius: 50%; background: #54B435; }
-    .btn-primary { background: #54B435; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; display: inline-block; }
-    .btn-primary:hover { background: #469b2d; }
-    .btn-outline { border: 1px solid #54B435; color: #3d8a25; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; display: inline-block; transition: background 0.3s; }
-    .btn-outline:hover { background: #EDFBE2; }
-    .post-cta { background: #EDFBE2; border: 1px solid #cdeebb; }
+    .post-points li::before { content: ''; position: absolute; left: 0.25rem; top: 0.7rem; width: 6px; height: 6px; border-radius: 50%; background: #1B6E8A; }
+    .btn-primary { background: #1B6E8A; color: white; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; transition: background 0.3s; display: inline-block; }
+    .btn-primary:hover { background: #145A72; }
+    .btn-outline { border: 1px solid #1B6E8A; color: #1B6E8A; padding: 0.75rem 1.5rem; border-radius: 5px; font-weight: 500; display: inline-block; transition: background 0.3s; }
+    .btn-outline:hover { background: #F3F6F8; }
+    .post-cta { background: #F3F6F8; border: 1px solid #D6E4EA; }
     .post-faq summary { list-style: none; }
     .post-faq summary::-webkit-details-marker { display: none; }
     .post-faq .faq-chevron { transition: transform 0.15s; }
@@ -25,18 +24,18 @@
     .post-article .post-thumb img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .post-article p { margin-bottom: 1rem; }
     .post-article p.lead { font-size: 1.1em; margin-bottom: 1.5rem; }
-    .post-article strong { color: #2f7a1c; font-weight: 700; }
-    .post-article h2 { color: #0F172A; font-size: 1.45em; font-weight: 700; line-height: 1.4; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 2px solid #54B435; }
-    .post-article h3 { color: #2f7a1c; font-size: 1.15em; font-weight: 700; line-height: 1.4; margin: 2rem 0 0.75rem; }
+    .post-article strong { color: #145A72; font-weight: 700; }
+    .post-article h2 { color: #0F172A; font-size: 1.45em; font-weight: 700; line-height: 1.4; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 2px solid #1B6E8A; }
+    .post-article h3 { color: #145A72; font-size: 1.15em; font-weight: 700; line-height: 1.4; margin: 2rem 0 0.75rem; }
     .post-article ul, .post-article ol { padding-left: 1.4rem; margin: 0 0 1.25rem; }
     .post-article ul { list-style: disc; }
     .post-article ol { list-style: decimal; }
     .post-article li { margin-bottom: 0.5rem; }
-    .post-article li::marker { color: #54B435; }
+    .post-article li::marker { color: #1B6E8A; }
     .post-article table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.95em; box-shadow: 0 2px 4px rgba(0,0,0,0.06); background: #fff; }
     .post-article th, .post-article td { border: 1px solid #dfe5dc; padding: 0.7rem 0.8rem; text-align: center; vertical-align: middle; }
-    .post-article th { background: #EDFBE2; color: #0F172A; font-weight: 700; }
-    .post-article blockquote { background: #f7f9f6; border-left: 5px solid #54B435; margin: 1.25rem 0; padding: 1rem 1.25rem; font-style: italic; }
+    .post-article th { background: #F3F6F8; color: #0F172A; font-weight: 700; }
+    .post-article blockquote { background: #f7f9f6; border-left: 5px solid #1B6E8A; margin: 1.25rem 0; padding: 1rem 1.25rem; font-style: italic; }
     @media (max-width: 640px) { .post-article table { font-size: 0.85em; } .post-article th, .post-article td { padding: 0.5rem; } }
 </style>
 <%
@@ -78,10 +77,11 @@
 </div>
 <% } %>
 
+<%- include('partials/page-top', { key: 'column' }) %>
 <article>
     <header class="post-header">
         <div class="container mx-auto max-w-3xl">
-            <a href="/column" class="text-sm text-[#3d8a25] hover:underline"><%= en ? 'Unique Column' : '유니크 칼럼' %></a>
+            <a href="/column" class="text-sm text-[#1B6E8A] hover:underline"><%= en ? 'Unique Column' : '유니크 칼럼' %></a>
             <span class="text-sm text-gray-400 mx-1">›</span>
             <span class="text-sm text-gray-500"><%= categoryName %></span>
             <h1 class="text-2xl md:text-3xl font-bold text-[#0F172A] mt-4 leading-snug" style="word-break: keep-all;"><%= postTitle %></h1>
@@ -111,8 +111,8 @@
         <% } %>
 
         <% if (!bodyHtml && checkpoint) { %>
-        <section class="border-l-4 border-[#54B435] pl-5 py-1 mt-8">
-            <p class="text-xs font-bold tracking-widest text-[#3d8a25] mb-2">UNIC CHECKPOINT</p>
+        <section class="border-l-4 border-[#1B6E8A] pl-5 py-1 mt-8">
+            <p class="text-xs font-bold tracking-widest text-[#1B6E8A] mb-2">UNIC CHECKPOINT</p>
             <p class="text-[#2F3B40] leading-relaxed" style="word-break: keep-all;"><%= checkpoint %></p>
         </section>
         <% } %>
@@ -123,7 +123,7 @@
                 <% faqs.forEach((f, i) => { %>
                 <details class="post-faq bg-white rounded-lg shadow-sm" <%= i === 0 ? 'open' : '' %>>
                     <summary class="flex items-start gap-3 p-5 cursor-pointer font-medium text-[#0F172A]" style="word-break: keep-all;">
-                        <span class="text-[#54B435] font-bold">Q</span>
+                        <span class="text-[#1B6E8A] font-bold">Q</span>
                         <span class="flex-1"><%= f.q %></span>
                         <i class="fas fa-chevron-down text-gray-300 text-sm mt-1 faq-chevron"></i>
                     </summary>
@@ -160,13 +160,13 @@
         <section class="flex items-start gap-4 rounded-lg p-5 mt-12" style="background:#fff;border:1px solid #e5e7eb;word-break:keep-all;">
             <img src="/images/representative-patent-attorney.webp" alt="이준혁 변리사" class="flex-shrink-0 rounded-full object-cover" style="width:64px;height:64px;" loading="lazy">
             <div>
-                <p class="text-xs font-bold" style="color:#3d8a25;">이 글을 쓴 사람</p>
+                <p class="text-xs font-bold" style="color:#1B6E8A;">이 글을 쓴 사람</p>
                 <p class="font-bold" style="color:#0F172A;">이준혁 변리사 <span class="font-normal text-sm" style="color:#6b7280;">· 유니크 특허사무소 대표</span></p>
                 <p class="text-sm mt-1" style="color:#2F3B40;">2004년 변리사 시험에 합격해 20년 동안 대기업·연구기관·중소기업의 특허와 상표를 맡아 왔습니다. 인천 청라에서 직접 상담합니다.</p>
                 <% if (relatedServices.length) { %>
                 <div class="flex flex-wrap gap-2 mt-3">
                     <% relatedServices.forEach(([href, label]) => { %>
-                    <a href="<%= href %>" class="text-sm font-bold px-3 py-1 rounded-full" style="background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;"><%= label %> →</a>
+                    <a href="<%= href %>" class="text-sm font-bold px-3 py-1 rounded-full" style="background:#EEF5F8;color:#145A72;border:1px solid #C9DEE6;"><%= label %> →</a>
                     <% }) %>
                     <a href="/about#profile" class="text-sm px-3 py-1 rounded-full" style="color:#6b7280;border:1px solid #e5e7eb;">변리사 소개</a>
                 </div>
@@ -200,11 +200,11 @@
         <% if (!en) { %>
         <p class="text-sm text-gray-500 mt-6" style="word-break: keep-all;">
             <% if (bodyHtml) { %>
-            이 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#3d8a25] underline hover:no-underline">네이버 블로그 글 ↗</a>을 바탕으로 다시 정리했습니다.
+            이 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#1B6E8A] underline hover:no-underline">네이버 블로그 글 ↗</a>을 바탕으로 다시 정리했습니다.
             <% } else { %>
-            판례·사례와 표로 정리한 전체 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#3d8a25] underline hover:no-underline">네이버 블로그 원문 ↗</a>에서 볼 수 있습니다.
+            판례·사례와 표로 정리한 전체 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#1B6E8A] underline hover:no-underline">네이버 블로그 원문 ↗</a>에서 볼 수 있습니다.
             <% } %>
-            새 칼럼은 <a href="/subscribe" class="text-[#3d8a25] underline hover:no-underline">월간 뉴스레터</a>로도 받아보실 수 있습니다.
+            새 칼럼은 <a href="/subscribe" class="text-[#1B6E8A] underline hover:no-underline">월간 뉴스레터</a>로도 받아보실 수 있습니다.
         </p>
         <% } %>
         <p class="text-xs text-gray-400 mt-4 leading-relaxed">
@@ -219,13 +219,13 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <% related.forEach(r => { %>
                 <a href="<%= r.href %>"<%- r.internal ? '' : ' target="_blank" rel="noopener noreferrer"' %> class="block bg-white rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow">
-                    <span class="block text-xs text-[#3d8a25] mb-1"><%= (en ? CATEGORY_NAMES_EN : CATEGORY_NAMES)[r.category] || '' %></span>
+                    <span class="block text-xs text-[#1B6E8A] mb-1"><%= (en ? CATEGORY_NAMES_EN : CATEGORY_NAMES)[r.category] || '' %></span>
                     <span class="font-medium text-[#0F172A]" style="word-break: keep-all;"><%= r.displayTitle %></span>
                 </a>
                 <% }) %>
             </div>
             <div class="text-right mt-4">
-                <a href="/column" class="text-sm text-[#3d8a25] hover:underline"><%= en ? 'All columns →' : '칼럼 전체 보기 →' %></a>
+                <a href="/column" class="text-sm text-[#1B6E8A] hover:underline"><%= en ? 'All columns →' : '칼럼 전체 보기 →' %></a>
             </div>
         </section>
         <% } %>

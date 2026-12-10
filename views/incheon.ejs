@@ -16,13 +16,13 @@
 }).replace(/</g, '\\u003c') %></script>
 
 <style>
-    .page-header { background-color: #EDFBE2; margin-top: -80px; padding: 8rem 0 4rem 0; }
+    .page-header { background-color: #F3F6F8; margin-top: -80px; padding: 8rem 0 4rem 0; }
     .section-title { position: relative; display: inline-block; margin-bottom: 1.5rem; font-weight: 700; color: #0F172A; }
-    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #54B435; transform: translateX(-50%); }
+    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #1B6E8A; transform: translateX(-50%); }
     .ic-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.75rem; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
     .ic-card h3 { color: #0F172A; font-weight: 700; font-size: 1.2rem; margin-bottom: .6rem; }
     .ic-card p, .ic-card li { color: #2F3B40; line-height: 1.7; }
-    .ic-tag { display: inline-block; font-size: .8rem; font-weight: 700; color: #3d8a25; background: #f0fdf4; border-radius: 999px; padding: .2rem .7rem; margin-bottom: .7rem; }
+    .ic-tag { display: inline-block; font-size: .8rem; font-weight: 700; color: #1B6E8A; background: #EEF5F8; border-radius: 999px; padding: .2rem .7rem; margin-bottom: .7rem; }
     .ic-faq summary { list-style: none; }
     .ic-faq summary::-webkit-details-marker { display: none; }
     .ic-faq .faq-chevron { transition: transform 0.15s; }
@@ -33,14 +33,15 @@
 <div style="word-break: keep-all;">
 
 <!-- 페이지 헤더 -->
-<section class="page-header text-center">
+<%- include('partials/page-top', { key: 'service' }) %>
+<section class="u-intro">
     <div class="container mx-auto px-4">
-        <p class="font-bold mb-3" style="color:#3d8a25;">인천 청라 · 특허 · 상표 · 디자인</p>
+        <p class="font-bold mb-3" style="color:#1B6E8A;">인천 청라 · 특허 · 상표 · 디자인</p>
         <h1 class="text-4xl md:text-5xl font-bold" style="color:#0F172A;">인천 특허사무소, 유니크 특허사무소</h1>
         <p class="text-lg mt-4 max-w-2xl mx-auto" style="color:#2F3B40;">청라·송도·남동·부평·검단까지, 인천 지역 기업과 스타트업의 특허·상표·디자인 출원을 20년 경력 변리사가 직접 상담합니다.</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="tel:032-288-7960" class="ic-btn" style="background:#54B435;color:#fff;"><i class="fas fa-phone mr-2"></i>032-288-7960</a>
-            <a href="/contact" class="ic-btn" style="background:#fff;color:#16a34a;border:2px solid #54B435;">무료 상담 신청</a>
+            <a href="tel:032-288-7960" class="ic-btn" style="background:#1B6E8A;color:#fff;"><i class="fas fa-phone mr-2"></i>032-288-7960</a>
+            <a href="/contact" class="ic-btn" style="background:#fff;color:#145A72;border:2px solid #1B6E8A;">무료 상담 신청</a>
         </div>
     </div>
 </section>
@@ -70,7 +71,7 @@
 </section>
 
 <!-- 지역별 상담 포인트 -->
-<section class="py-16" style="background-color:#EDFBE2;">
+<section class="py-16" style="background-color:#F3F6F8;">
     <div class="container mx-auto px-4">
         <div class="text-center"><h2 class="section-title text-3xl">인천 지역별로 이런 상담을 도와드립니다</h2></div>
         <div class="grid md:grid-cols-2 gap-6 mt-10">
@@ -103,17 +104,17 @@
             <a href="/patent" class="ic-card block hover:shadow-lg">
                 <h3>특허 · 실용신안 출원</h3>
                 <p>출원 140만~180만원 (심사청구 포함)<br>의견서·보정서 30만~50만원<br>등록 100만~130만원</p>
-                <p class="mt-3 font-bold" style="color:#16a34a;">자세히 보기 →</p>
+                <p class="mt-3 font-bold" style="color:#145A72;">자세히 보기 →</p>
             </a>
             <a href="/trademark" class="ic-card block hover:shadow-lg">
                 <h3>상표 등록 (1상품류)</h3>
                 <p>출원 20만원<br>등록 20만원<br>중간사건 대응 수수료 없음</p>
-                <p class="mt-3 font-bold" style="color:#16a34a;">자세히 보기 →</p>
+                <p class="mt-3 font-bold" style="color:#145A72;">자세히 보기 →</p>
             </a>
             <a href="/design" class="ic-card block hover:shadow-lg">
                 <h3>디자인 등록</h3>
                 <p>출원 30만원<br>등록 30만원<br>중간사건 대응 수수료 없음</p>
-                <p class="mt-3 font-bold" style="color:#16a34a;">자세히 보기 →</p>
+                <p class="mt-3 font-bold" style="color:#145A72;">자세히 보기 →</p>
             </a>
         </div>
         <p class="text-center mt-6" style="color:#2F3B40;">개인·중소기업·스타트업은 특허청 관납료 70% 감면을 받을 수 있습니다. 감면 신청까지 챙겨 드립니다.</p>
@@ -126,8 +127,8 @@
         <h2 class="section-title text-3xl">인천 기업을 위한 지원사업 연계</h2>
         <p class="mt-4 leading-relaxed" style="color:#2F3B40;">특허·상표·디자인 출원 비용은 인천테크노파크 등 지역 기관과 특허청의 지원사업(IP나래, IP디딤돌 등)으로 줄일 수 있습니다. 지원사업은 신청 기간과 조건이 정해져 있어, 출원 일정을 미리 맞춰 두는 것이 중요합니다.</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="/gov-support" class="ic-btn" style="background:#54B435;color:#fff;">지금 신청 가능한 지원사업 보기</a>
-            <a href="/startup" class="ic-btn" style="background:#fff;color:#16a34a;border:2px solid #54B435;">스타트업 특허 서비스</a>
+            <a href="/gov-support" class="ic-btn" style="background:#1B6E8A;color:#fff;">지금 신청 가능한 지원사업 보기</a>
+            <a href="/startup" class="ic-btn" style="background:#fff;color:#145A72;border:2px solid #1B6E8A;">스타트업 특허 서비스</a>
         </div>
     </div>
 </section>
@@ -138,31 +139,31 @@
         <div class="text-center"><h2 class="section-title text-3xl">상담 방법과 찾아오시는 길</h2></div>
         <div class="grid md:grid-cols-3 gap-6 mt-10">
             <div class="ic-card">
-                <h3><i class="fas fa-phone-alt mr-2" style="color:#54B435;"></i>전화 상담</h3>
+                <h3><i class="fas fa-phone-alt mr-2" style="color:#1B6E8A;"></i>전화 상담</h3>
                 <p><a href="tel:032-288-7960" class="font-bold">032-288-7960</a><br>평일 09:00~18:00<br>예약 시 야간·주말 상담 가능</p>
             </div>
             <div class="ic-card">
-                <h3><i class="fas fa-envelope mr-2" style="color:#54B435;"></i>메일 상담</h3>
+                <h3><i class="fas fa-envelope mr-2" style="color:#1B6E8A;"></i>메일 상담</h3>
                 <p><a href="mailto:ljunhyek@naver.com" class="font-bold">ljunhyek@naver.com</a><br>24시간 안에 변리사가 직접 답변드립니다</p>
             </div>
             <div class="ic-card">
-                <h3><i class="fas fa-map-marker-alt mr-2" style="color:#54B435;"></i>방문 상담</h3>
+                <h3><i class="fas fa-map-marker-alt mr-2" style="color:#1B6E8A;"></i>방문 상담</h3>
                 <p>인천광역시 서해구 청라커낼로 288번길 26, 103동 279호 (청라썬앤빌더테라스)<br>지하주차장 이용 가능 · 사전 예약</p>
-                <p class="mt-3"><a href="/location" class="font-bold" style="color:#16a34a;">자세한 길 안내 →</a></p>
+                <p class="mt-3"><a href="/location" class="font-bold" style="color:#145A72;">자세한 길 안내 →</a></p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- FAQ -->
-<section class="py-16" style="background-color:#EDFBE2;">
+<section class="py-16" style="background-color:#F3F6F8;">
     <div class="container mx-auto px-4">
         <div class="text-center"><h2 class="section-title text-3xl">인천 지역 자주 묻는 질문</h2></div>
         <div class="max-w-3xl mx-auto space-y-3 mt-10">
             <% incheonFaqs.forEach((f, i) => { %>
             <details class="ic-faq bg-white rounded-lg shadow-sm" <%= i === 0 ? 'open' : '' %>>
                 <summary class="flex items-start gap-3 p-5 cursor-pointer font-medium" style="color:#0F172A;">
-                    <span class="font-bold" style="color:#54B435;">Q</span>
+                    <span class="font-bold" style="color:#1B6E8A;">Q</span>
                     <span class="flex-1"><%= f.q %></span>
                     <i class="fas fa-chevron-down text-gray-300 text-sm mt-1 faq-chevron"></i>
                 </summary>
@@ -173,7 +174,7 @@
             </details>
             <% }) %>
         </div>
-        <p class="text-center mt-8"><a href="/#faq" class="font-bold" style="color:#16a34a;">자주 묻는 질문 더 보기 →</a></p>
+        <p class="text-center mt-8"><a href="/#faq" class="font-bold" style="color:#145A72;">자주 묻는 질문 더 보기 →</a></p>
     </div>
 </section>
 
