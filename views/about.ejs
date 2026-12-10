@@ -1,475 +1,223 @@
 <%- include('partials/header') %>
-
+<%
+    const en = lang === 'en';
+    const principles = en ? [
+        ['Free Consultation,<br>Costs Up Front', 'Your first consultation is free. We itemize the costs of filing, examination responses and registration before any work begins.'],
+        ['Registrability<br>Checked First', 'We search the prior art, tell you what needs strengthening, and design the scope of your rights accordingly.'],
+        ['Handled by the<br>Lead Attorney', 'The lead attorney handles the consultation, specification and office action responses, so what you hear first carries through.'],
+        ['Planned Around<br>Support Programs', 'We set the order and timing of filings around programs such as IP Narae and IP Didimdol and your business schedule.'],
+        ['Annuities Managed<br>After Registration', 'We track your annuities with ipbot1.com, a service we built, and email you before each deadline.']
+    ] : [
+        ['상담은 무료,<br>비용은 미리', '첫 상담은 무료입니다. 출원·심사 대응·등록 비용은 진행하기 전에 항목별로 안내합니다.'],
+        ['등록 가능성부터<br>확인', '선행기술을 조사해 등록 가능성과 보완할 점을 먼저 알려 드리고, 그에 맞춰 권리 범위를 설계합니다.'],
+        ['대표 변리사가<br>직접', '상담, 명세서 작성, 의견서·보정서 대응까지 대표 변리사가 직접 맡아 처음 설명한 내용이 끝까지 이어집니다.'],
+        ['지원사업 일정에<br>맞춘 계획', 'IP나래, IP디딤돌 등 정부지원사업 신청 시기와 사업 일정에 맞춰 출원 순서와 시점을 함께 정합니다.'],
+        ['등록 후 연차료까지<br>관리', '직접 만든 ipbot1.com으로 연차료 현황을 관리하고, 마감 전에 이메일로 미리 알려 드립니다.']
+    ];
+    const strengths = en ? [
+        ['Expertise & Experience', [['20-Year Expert Attorney', 'Proven expertise and rich practical experience'], ['From Large Corps to Startups', 'Tailored services through broad experience'], ['Startup Founding Experience', 'An entrepreneur\'s perspective from founding a company'], ['Prior Art Search First', 'Before filing, we tell you how likely registration is and what needs strengthening']]],
+        ['Rapid Service', [['Response Within 24 Hours', 'Email inquiries are answered by the patent attorney within 24 hours'], ['Priority Exam & Provisional Filing', 'If a launch is coming up, we propose ways to secure your filing date first'], ['Real-Time Progress Updates', 'Transparent updates at every step of the work']]],
+        ['Reasonable Cost', [['Itemized Costs Up Front', 'We tell you the costs of each step before work begins'], ['Startup Discount', 'Special discount for prospective and early-stage startups'], ['Performance-Based Option', 'Fee-upon-registration option available']]]
+    ] : [
+        ['전문성과 경험', [['20년 경력 변리사', '검증된 전문성과 풍부한 실무 경험'], ['대기업부터 스타트업까지', '폭넓은 경험으로 맞춤형 서비스'], ['스타트업 창업경험', '창업경험으로 사업가적 관점 보유'], ['선행조사로 거절 위험 먼저 확인', '출원 전에 등록 가능성과 보완할 점을 미리 알려 드립니다']]],
+        ['신속한 서비스', [['24시간 내 답변', '이메일 상담시 24시간 내 전문변리사 직접 답변'], ['급할 땐 우선심사·가출원', '출시·발표 일정이 급하면 출원일부터 확보할 방법을 제안합니다'], ['실시간 진행상황 공유', '투명한 업무 진행과정 안내']]],
+        ['합리적 비용', [['항목별 비용 사전 안내', '출원·심사 대응·등록 비용을 진행 전에 미리 알려 드립니다'], ['창업자 할인', '예비창업가 및 초기 스타트업 특별할인'], ['성과연동제', '등록 성공시 비용 발생하는 옵션제']]]
+    ];
+    const history = en ? [
+        ['2004', 'Passed the 42nd Korean Patent Attorney Examination', ''],
+        ['2006–2014', 'Phoenix, Alex and other patent law firms', 'Patent work for large corporations and research institutes'],
+        ['Aug 2014', 'Opened Unic Patent Firm', ''],
+        ['2019', 'Founded WePaper, an eco-friendly capsule coffee company', 'Filed and registered capsule coffee patents and carried out a Ministry of Environment national R&D project'],
+        ['2022', 'Took part in government support programs as a startup', ''],
+        ['Oct 2024', 'Moved the office to Cheongna, Incheon', ''],
+        ['Today', 'Operating ipbot1.com', 'A patent and annuity lookup service']
+    ] : [
+        ['2004', '제42회 변리사 시험 합격', ''],
+        ['2006–2014', '피닉스, 알렉스 등 특허법률사무소', '대기업·연구기관 특허 업무'],
+        ['2014.8', '유니크 특허사무소 개업', ''],
+        ['2019', '친환경 캡슐커피 회사 위페이퍼 창업', '캡슐커피 특허 출원·등록, 환경부 국가 R&D 과제 수행'],
+        ['2022', '창업 기업으로 정부지원사업 참여', ''],
+        ['2024.10', '인천 청라로 사무실 이전', ''],
+        ['현재', 'ipbot1.com 운영', '특허·연차료 조회 서비스']
+    ];
+    const team = en ? [
+        { name: 'Taehee Kang', role: 'Patent Attorney (Licensed 2006)', rows: [['Career', 'Hanwha Corporation'], ['Specialty', 'Chemistry, Biotech']] },
+        { name: 'Hyeok Choo', role: 'Patent Attorney (Licensed 2005)', rows: [['Career', 'CEO, GM International Patent Law Firm'], ['Specialty', 'Physics, Chemistry, Biological R&D']] },
+        { name: 'Ikju Moon', role: 'Director / Technology Planning Specialist', photo: '/images/mun.png', rows: [['Career', 'Samsung Electronics (LCD Division) – Technology Planning Team Leader'], ['Role', 'Technology planning, business model development & commercialization']] }
+    ] : [
+        { name: '강태희 변리사', role: '2006년 변리사 자격 취득', rows: [['경력', '(주)한화 근무'], ['주요 담당 분야', '화학, 바이오 분야']] },
+        { name: '추혁 변리사', role: '2005년 변리사 자격 취득', rows: [['경력', '지엠 국제특허법률사무소 대표'], ['주요 담당 분야', '물리, 화학, 생물학 연구개발']] },
+        { name: '문익주 이사', role: '기술기획 전문가', photo: '/images/mun.png', rows: [['주요 경력', '삼성전자(LCD 총괄) 기술기획 총괄 팀장'], ['주요 업무', '기술기획, 비즈니스 모델 설정 및 사업화']] }
+    ];
+%>
 <style>
-    .page-hero { background: linear-gradient(135deg, #173450 0%, #0E2236 100%); color: white; margin-top: -80px; padding: 8rem 0 4rem 0; }
-    .section-title { position: relative; display: inline-block; margin-bottom: 1.5rem; font-weight: 700; color: #0F172A; }
-    .section-title::after { content: ''; position: absolute; bottom: -8px; left: 50%; width: 60px; height: 3px; background: #1B6E8A; transform: translateX(-50%); }
-    .strength-card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #e5e7eb; height: 100%; }
-    .strength-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(27, 110, 138, 0.1); }
-    .strength-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #173450 0%, #0E2236 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
-    .strength-icon i { font-size: 32px; color: white; }
-    .ceo-card { background: white; border-radius: 16px; padding: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e5e7eb; }
-    .member-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; text-align: center; height: 100%; }
-    .member-card:hover { transform: translateY(-5px); }
-    .member-avatar { width: 80px; height: 80px; background: #EEF5F8; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; border: 3px solid #1B6E8A; }
-    .member-avatar i { font-size: 32px; color: #1B6E8A; }
-    .btn-primary { background: #1B6E8A; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 500; transition: background 0.3s; text-decoration: none; display: inline-block; }
-    .btn-primary:hover { background: #145A72; color: white; }
-    .ceo-image { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; background: #fff; border: 6px solid #fff; box-shadow: 0 0 0 1px #DDE3E8, 0 18px 36px -20px rgba(14,34,54,.35); margin: 0 auto 2rem; }
-    .ceo-card { border-radius: 2px !important; }
-    .comparison-section { background: white; border-radius: 16px; padding: 2rem; margin: 2rem 0; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-    .vs-badge { background: #1B6E8A; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600; font-size: 0.9rem; }
+.ab-body{max-width:1400px;margin:0 auto;padding:48px 80px 110px}
+.ab-sec{scroll-margin-top:100px}
+.ab-sec+.ab-sec{margin-top:104px}
+.ab-h2{margin:10px 0 0;font-size:clamp(26px,2.6vw,34px);font-weight:800;line-height:1.4;color:var(--navy)}
+.ab-greet{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:start}
+.ab-portrait{margin:0;background:var(--paper);padding:36px 28px 28px;text-align:center}
+.ab-portrait img{width:100%;max-width:240px;height:auto;margin:0 auto;aspect-ratio:1/1;object-fit:cover;border-radius:50%;background:#fff;border:6px solid #fff;box-shadow:0 0 0 1px var(--line),0 18px 36px -20px rgba(14,34,54,.35)}
+.ab-portrait figcaption{padding:22px 0 0}
+.ab-portrait b{display:block;font-size:20px;color:var(--navy)}
+.ab-portrait span{font-size:14px;color:var(--muted)}
+.ab-greet .text p{font-size:17px;margin:20px 0 0;line-height:1.85}
+.ab-sign{margin-top:32px;font-weight:700;color:var(--navy)}
+.ab-creds{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:32px}
+.ab-creds h3{margin:0 0 10px;font-size:14px;color:var(--teal);letter-spacing:.04em;font-weight:800}
+.ab-creds ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.ab-creds li{padding:4px 0;line-height:1.6}
+.ab-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:2px solid var(--navy)}
+.ab-team>div{padding:28px 28px 8px 0;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}
+.ab-team>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.ab-av{width:64px;height:64px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--teal);font-size:24px;overflow:hidden}
+.ab-av img{width:100%;height:100%;object-fit:cover}
+.ab-team h3{margin:0;font-size:19px;font-weight:800;color:var(--navy)}
+.ab-team .role{font-size:14px;color:var(--teal);font-weight:700}
+.ab-team dl{margin:12px 0 0;font-size:14.5px}
+.ab-team dt{font-weight:700;color:var(--text);margin-top:8px}
+.ab-team dd{margin:2px 0 0;color:var(--muted)}
+.ab-prin{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:36px}
+.ab-prin>div{border:1px solid var(--line);padding:28px 22px;background:#fff}
+.ab-prin .n{font-size:14px;font-weight:800;color:var(--teal)}
+.ab-prin h3{margin:8px 0 10px;font-size:18px;font-weight:800;color:var(--navy);line-height:1.4}
+.ab-prin p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.ab-str{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--navy)}
+.ab-str>div{padding:28px 28px 8px 0}
+.ab-str>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.ab-str h3{margin:0 0 6px;font-size:19px;color:var(--navy);font-weight:800}
+.ab-str dt{font-weight:700;color:var(--text);font-size:15.5px;margin-top:12px}
+.ab-str dd{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.ab-tl{position:relative;max-width:900px;margin-top:40px}
+.ab-tl::before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ab-tl>div{display:grid;grid-template-columns:150px 1fr;gap:40px;padding:0 0 40px;position:relative}
+.ab-tl>div:last-child{padding-bottom:0}
+.ab-tl>div::after{content:"";position:absolute;left:145px;top:8px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.ab-tl time{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.ab-tl b{display:block;font-size:18px;color:var(--navy)}
+.ab-tl p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.ab-help{margin-top:96px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--paper);padding:32px 36px}
+.ab-help h2{margin:0;font-size:24px;font-weight:800;color:var(--navy)}
+.ab-help p{margin:6px 0 0;color:var(--muted)}
+.ab-help .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1180px){.ab-greet{grid-template-columns:280px 1fr;gap:44px}.ab-prin{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-creds{grid-template-columns:1fr 1fr}}
+@media (max-width:1080px){.ab-body{padding:40px 32px 90px}.ab-team,.ab-str{grid-template-columns:1fr}.ab-team>div+div,.ab-str>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media (max-width:720px){
+  .ab-body{padding:32px 20px 80px}
+  .ab-greet{grid-template-columns:1fr}.ab-portrait{max-width:320px}.ab-creds{grid-template-columns:1fr}
+  .ab-prin{grid-template-columns:1fr}
+  .ab-tl::before{left:6px}.ab-tl>div{grid-template-columns:1fr;gap:4px;padding-left:32px}.ab-tl>div::after{left:1px}
+}
 </style>
 
-<!-- 페이지 히어로 -->
 <%- include('partials/page-top', { key: 'about' }) %>
 <section class="u-intro">
-    <div class="container mx-auto text-center">
-        <% if (lang === 'en') { %>
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">About Unique</h1>
-        <p class="text-xl text-gray-100 max-w-3xl mx-auto">Since opening in 2014, a patent attorney with 20 years of experience has protected our clients' technology and brands</p>
-        <% } else { %>
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">유니크 소개</h1>
-        <p class="text-xl text-gray-100 max-w-3xl mx-auto" style="word-break:keep-all;">2014년 인천 청라에서 개업, 20년 경력 변리사가 대표님의 기술과 브랜드를 지켜 왔습니다</p>
-        <% } %>
-    </div>
+    <% if (en) { %>
+    <h1>About Unique</h1>
+    <p>Since opening in 2014, a patent attorney with 20 years of experience has protected our clients' technology and brands.</p>
+    <% } else { %>
+    <h1>유니크 소개</h1>
+    <p>2014년 개업 이후 20년 경력 변리사가 대표님의 기술과 브랜드를 지켜 왔습니다. 지금은 인천 청라에서 상담합니다.</p>
+    <% } %>
 </section>
 
-<!-- 비교 섹션 -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Why Choose Unic Patent?</h2>
-        <p class="text-center text-[#2F3B40] text-lg max-w-3xl mx-auto mb-12">
-            From the first consultation to managing your rights after registration, this is how Unic works
-        </p>
-        <div class="max-w-4xl mx-auto space-y-4">
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">1</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-comments mr-2" style="color:#1B6E8A;"></i>Free Consultation, Costs Up Front</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">Your first consultation is free. We itemize the costs of filing, examination responses and registration before any work begins.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">2</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-search mr-2" style="color:#1B6E8A;"></i>Registrability Checked First</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">We search the prior art, tell you up front how likely registration is and what needs strengthening, and then design the scope of your rights accordingly.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">3</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-user-tie mr-2" style="color:#1B6E8A;"></i>Handled Personally by the Lead Attorney</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">The lead patent attorney personally handles the consultation, the specification, and responses to office actions and amendments, so what you hear at the start carries through to the end.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">4</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-calendar-check mr-2" style="color:#1B6E8A;"></i>Planned Around Support Program Schedules</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">We set the order and timing of your filings with you, in line with application windows for government programs such as IP Narae and IP Didimdol and with your business schedule.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">5</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-bell mr-2" style="color:#1B6E8A;"></i>Annuity Management After Registration</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">We track your annuity fees with ipbot1.com, a service we built ourselves, and email you before each deadline.</p>
-                </div>
-            </div>
-        </div>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">왜 유니크 특허여야 할까요?</h2>
-        <p class="text-center text-[#2F3B40] text-lg max-w-3xl mx-auto mb-12" style="word-break:keep-all;">
-            상담부터 등록 후 관리까지, 유니크는 이렇게 일합니다
-        </p>
-        <div class="max-w-4xl mx-auto space-y-4" style="word-break:keep-all;">
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">1</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-comments mr-2" style="color:#1B6E8A;"></i>상담은 무료, 비용은 미리</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">첫 상담은 무료입니다. 출원·심사 대응·등록 비용은 진행하기 전에 항목별로 안내합니다.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">2</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-search mr-2" style="color:#1B6E8A;"></i>등록 가능성부터 확인</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">선행기술을 조사해 등록 가능성과 보완할 점을 먼저 알려 드리고, 그에 맞춰 권리 범위를 설계합니다.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">3</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-user-tie mr-2" style="color:#1B6E8A;"></i>대표 변리사가 직접</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">상담, 명세서 작성, 의견서·보정서 대응까지 대표 변리사가 직접 맡아 처음 설명한 내용이 끝까지 이어집니다.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">4</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-calendar-check mr-2" style="color:#1B6E8A;"></i>지원사업 일정에 맞춘 계획</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">IP나래, IP디딤돌 등 정부지원사업 신청 시기와 사업 일정에 맞춰 출원 순서와 시점을 함께 정합니다.</p>
-                </div>
-            </div>
-            <div class="flex items-start rounded-lg p-6" style="background:#fff;border:1px solid #e5e7eb;box-shadow:0 4px 12px rgba(15,23,42,.05);">
-                <div class="flex-shrink-0 flex items-center justify-center rounded-full mr-5 font-bold text-white" style="width:44px;height:44px;background:#1B6E8A;">5</div>
-                <div>
-                    <h3 class="text-xl font-bold mb-1" style="color:#0F172A;"><i class="fas fa-bell mr-2" style="color:#1B6E8A;"></i>등록 후 연차료까지 관리</h3>
-                    <p class="text-[#2F3B40] leading-relaxed">직접 만든 ipbot1.com으로 연차료 현황을 관리하고, 마감 전에 이메일로 미리 알려 드립니다.</p>
-                </div>
-            </div>
-        </div>
-        <% } %>
-    </div>
-</section>
-
-<!-- 강점 섹션 -->
-<section class="py-16" style="background-color: #F3F6F8;">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Unic Patent's Unique Strengths</h2>
-        <p class="text-center text-[#2F3B40] text-lg mb-12">Differentiated services built on 20 years of expertise and real-world experience</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-medal"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">Expertise &amp; Experience</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>20-Year Expert Attorney</strong><br>Proven expertise and rich practical experience</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>From Large Corps to Startups</strong><br>Tailored services through broad experience</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Startup Founding Experience</strong><br>Entrepreneurial perspective gained through startup experience</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Prior Art Search to Spot Rejection Risks First</strong><br>Before filing, we tell you how likely registration is and what needs strengthening</span></div>
-                </div>
-            </div>
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-rocket"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">Rapid Service</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Response Within 24 Hours</strong><br>Direct response from our patent attorney within 24 hours for email inquiries</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Priority Examination &amp; Provisional Filing When Time Is Short</strong><br>If a launch or announcement is coming up, we propose ways to secure your filing date first</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Real-Time Progress Updates</strong><br>Transparent updates at every step of the work</span></div>
-                </div>
-            </div>
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-coins"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">Reasonable Cost</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Itemized Costs Up Front</strong><br>We tell you the costs of filing, examination responses and registration before work begins</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Startup Discount</strong><br>Special discount for prospective and early-stage startups</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>Performance-Based Option</strong><br>Fee-upon-registration option available</span></div>
-                </div>
-            </div>
-        </div>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">유니크 특허만의 차별화된 강점</h2>
-        <p class="text-center text-[#2F3B40] text-lg mb-12">20년 경력의 전문성과 실전 경험이 만든 차별화된 서비스</p>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-medal"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">전문성과 경험</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>20년 경력 변리사</strong><br>검증된 전문성과 풍부한 실무 경험</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>대기업부터 스타트업까지</strong><br>폭넓은 경험으로 맞춤형 서비스</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>스타트업 창업경험</strong><br>창업경험으로 사업가적 관점 보유</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>선행조사로 거절 위험 먼저 확인</strong><br>출원 전에 등록 가능성과 보완할 점을 미리 알려 드립니다</span></div>
-                </div>
-            </div>
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-rocket"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">신속한 서비스</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>24시간 내 답변</strong><br>이메일 상담시 24시간 내 전문변리사 직접 답변</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>급할 땐 우선심사·가출원</strong><br>출시·발표 일정이 급하면 출원일부터 확보할 방법을 제안합니다</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>실시간 진행상황 공유</strong><br>투명한 업무 진행과정 안내</span></div>
-                </div>
-            </div>
-            <div class="strength-card">
-                <div class="strength-icon"><i class="fas fa-coins"></i></div>
-                <h3 class="text-2xl font-bold text-center mb-4 text-[#0F172A]">합리적 비용</h3>
-                <div class="space-y-3 text-[#2F3B40]">
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>항목별 비용 사전 안내</strong><br>출원·심사 대응·등록 비용을 진행 전에 미리 알려 드립니다</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>창업자 할인</strong><br>예비창업가 및 초기 스타트업 특별할인</span></div>
-                    <div class="flex items-start"><i class="fas fa-check text-[#1B6E8A] mt-1 mr-3 flex-shrink-0"></i><span><strong>성과연동제</strong><br>등록 성공시 비용 발생하는 옵션제</span></div>
-                </div>
-            </div>
-        </div>
-        <% } %>
-    </div>
-</section>
-
-<!-- 연혁 -->
-<section class="py-16" style="background:#f9fafb;">
-    <div class="container mx-auto px-4">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center w-full">Our Journey</h2>
-        <div class="max-w-3xl mx-auto mt-10" style="border-left:3px solid #1B6E8A;">
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2004</p>
-                <p class="text-lg" style="color:#0F172A;">Passed the 42nd Korean Patent Attorney Examination</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2006–2014</p>
-                <p class="text-lg" style="color:#0F172A;">Patent work for large corporations and research institutes at patent law firms including Phoenix and Alex</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">Aug 2014</p>
-                <p class="text-lg" style="color:#0F172A;">Opened Unic Patent Firm</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2019</p>
-                <p class="text-lg" style="color:#0F172A;">Founded WePaper, an eco-friendly capsule coffee company: filed and registered capsule coffee patents and carried out a Ministry of Environment national R&amp;D project</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2022</p>
-                <p class="text-lg" style="color:#0F172A;">Took part in government support programs as a startup</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">Oct 2024</p>
-                <p class="text-lg" style="color:#0F172A;">Moved the office to Cheongna, Incheon</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">Today</p>
-                <p class="text-lg" style="color:#0F172A;">Operating ipbot1.com, a patent and annuity lookup service</p>
-            </div>
-        </div>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center w-full">유니크가 걸어온 길</h2>
-        <div class="max-w-3xl mx-auto mt-10" style="border-left:3px solid #1B6E8A;word-break:keep-all;">
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2004</p>
-                <p class="text-lg" style="color:#0F172A;">제42회 변리사 시험 합격</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2006~2014</p>
-                <p class="text-lg" style="color:#0F172A;">피닉스, 알렉스 등 특허법률사무소에서 대기업·연구기관 특허 업무</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2014.8</p>
-                <p class="text-lg" style="color:#0F172A;">유니크 특허사무소 개업</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2019</p>
-                <p class="text-lg" style="color:#0F172A;">친환경 캡슐커피 회사 위페이퍼 창업 — 캡슐커피 특허 출원·등록, 환경부 국가 R&amp;D 과제 수행</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2022</p>
-                <p class="text-lg" style="color:#0F172A;">창업 기업으로 정부지원사업 참여</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">2024.10</p>
-                <p class="text-lg" style="color:#0F172A;">인천 청라로 사무실 이전</p>
-            </div>
-            <div class="relative pl-8 pb-7">
-                <span class="absolute rounded-full" style="left:-9px;top:6px;width:15px;height:15px;background:#fff;border:3px solid #1B6E8A;"></span>
-                <p class="font-bold" style="color:#1B6E8A;">현재</p>
-                <p class="text-lg" style="color:#0F172A;">ipbot1.com 특허·연차료 조회 서비스 운영</p>
-            </div>
-        </div>
-        <% } %>
-    </div>
-</section>
-
-<!-- 구성원 소개 섹션 -->
-<section id="profile" class="py-16 bg-white">
-    <div class="container mx-auto">
-        <% if (lang === 'en') { %>
-        <h2 class="section-title text-3xl font-bold text-center">Meet Our Team</h2>
-        <p class="text-center text-[#2F3B40] text-lg mb-12">Meet the expert team at Unic Patent Firm</p>
-        <% } else { %>
-        <h2 class="section-title text-3xl font-bold text-center">구성원 소개</h2>
-        <p class="text-center text-[#2F3B40] text-lg mb-12">전문성과 경험을 갖춘 유니크 특허사무소 구성원들을 소개합니다</p>
-        <% } %>
-
-        <div class="mb-16">
-            <div class="ceo-card">
-                <div class="flex flex-col lg:flex-row items-center gap-12">
-                    <div class="lg:w-1/3 text-center">
-                        <img src="/images/redesign/attorney-round.webp" alt="<%= lang === 'en' ? 'Junhyeok Lee, Lead Patent Attorney' : '이준혁 대표변리사' %>" class="ceo-image" width="220" height="220">
-                        <% if (lang === 'en') { %>
-                        <h3 class="text-3xl font-bold text-[#0F172A] mb-2">Junhyeok Lee</h3>
-                        <p class="text-[#1B6E8A] font-semibold text-lg">Lead Patent Attorney</p>
-                        <p class="text-gray-500 text-sm mt-1">42nd Patent Attorney Exam (2004)</p>
-                        <% } else { %>
-                        <h3 class="text-3xl font-bold text-[#0F172A] mb-2">이준혁 대표변리사</h3>
-                        <p class="text-[#1B6E8A] font-semibold text-lg">제 42회 변리사 시험합격 (2004년)</p>
-                        <% } %>
-                    </div>
-                    <div class="lg:w-2/3">
-                        <% if (lang === 'en') { %>
-                        <div class="space-y-6">
-                            <div>
-                                <h4 class="text-xl font-bold text-[#0F172A] mb-3">Key Career</h4>
-                                <div class="space-y-2 text-[#2F3B40]">
-                                    <p>• Phoenix, Alex and other patent law firms (2006 – July 2014)</p>
-                                    <p>• Current: Head Patent Attorney, Unic Patent Firm (August 2014 – present)</p>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold text-[#0F172A] mb-3">Key Activities</h4>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2">Patent Filing</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• Samsung Electronics, SAIT, Cheil Industries, Hyosung Chemical</li>
-                                            <li>• Universities &amp; institutes: Jeonbuk Nat'l Univ., Hoseo Univ., Gachon Univ., Sogang Univ., KAIST, GIST, etc.</li>
-                                            <li>• KOPTI, KIER, KGS, Jeonju Biomaterials Institute, etc.</li>
-                                            <li>• SMEs &amp; individuals: STS, KMF, RTI, KSF, All&amp;All, and many others</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2">Trial &amp; Litigation</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• Invalidity trials for Rasgo, BL Process, etc.</li>
-                                            <li>• Scope of rights confirmation trials</li>
-                                        </ul>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2 mt-4">WePaper Startup</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• Founded eco-friendly capsule coffee company</li>
-                                            <li>• Filed and registered multiple capsule coffee patents</li>
-                                            <li>• Executed government R&amp;D project (Ministry of Environment)</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <% } else { %>
-                        <div class="space-y-6">
-                            <div>
-                                <h4 class="text-xl font-bold text-[#0F172A] mb-3">주요 경력</h4>
-                                <div class="space-y-2 text-[#2F3B40]">
-                                    <p>• 피닉스, 알렉스 등 특허법률사무소 근무 (2006 ~ 2014.7월)</p>
-                                    <p>• 現 유니크 특허사무소 대표 변리사 (2014. 8월~)</p>
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="text-xl font-bold text-[#0F172A] mb-3">주요 활동</h4>
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2">특허 출원</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• 삼성전자, 삼성종합기술원, 제일모직, 효성화학 담당</li>
-                                            <li>• 대학, 연구소: 전북대, 호서대, 가천대, 서강대, 카이스트, 광주과학기술원 등</li>
-                                            <li>• 한국광기술원, 에너지기술원, 가스안전공사, 전주생물소재연구소 등</li>
-                                            <li>• 중소기업, 개인: STS, KMF, RTI, KSF, 올앤올 등 다수</li>
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2">심판 소송</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• 라스고, 비엘프로세스 등 무효심판</li>
-                                            <li>• 권리범위 확인 심판</li>
-                                        </ul>
-                                        <h5 class="font-semibold text-[#1B6E8A] mb-2 mt-4">위페이퍼 창업</h5>
-                                        <ul class="text-sm text-[#2F3B40] space-y-1">
-                                            <li>• 친환경 캡슐커피 회사 창업</li>
-                                            <li>• 친환경 캡슐커피 특허 다수 출원, 등록</li>
-                                            <li>• 환경부 국가 R&D 과제 수행</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <% } %>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="member-card">
-                <div class="member-avatar"><i class="fas fa-user"></i></div>
-                <% if (lang === 'en') { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">Taehee Kang</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">Patent Attorney (Licensed 2006)</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>Career:</strong><p>Hanwha Corporation</p></div>
-                    <div><strong>Specialty:</strong><p>Chemistry, Biotech</p></div>
-                </div>
+<div class="ab-body">
+    <!-- 대표 변리사 인사 -->
+    <section class="ab-sec" id="profile">
+        <div class="ab-greet">
+            <figure class="ab-portrait">
+                <img src="/images/redesign/attorney-round.webp" alt="<%= en ? 'Junhyeok Lee, Lead Patent Attorney' : '이준혁 대표 변리사' %>" width="240" height="240">
+                <figcaption><b><%= en ? 'Junhyeok Lee' : '이준혁' %></b><span><%= en ? 'Lead Patent Attorney, Unic Patent Firm' : '유니크 특허사무소 대표 변리사' %></span></figcaption>
+            </figure>
+            <div class="text">
+                <div class="u-eyebrow">Greeting</div>
+                <% if (en) { %>
+                <h2 class="ab-h2">We start by asking whether a patent<br>will actually help your business.</h2>
+                <p>Before opening Unic Patent Firm in 2014, I handled patent filings at patent law firms for companies such as Samsung Electronics, SAIT and Hyosung, and for research institutes such as KAIST and GIST.</p>
+                <p>In 2019 I founded a company myself and carried out a national R&amp;D project. Because of that experience, I start not from registration itself but from the question "Will this right actually protect your product and business?" I work through funding, schedules and support programs from your point of view.</p>
+                <p>If you are preparing a patent for the first time, feel free to ask anything. I explain things in plain words and personally handle everything from the first consultation to managing your rights after registration.</p>
+                <div class="ab-sign">Junhyeok Lee, Lead Patent Attorney, Unic Patent Firm</div>
                 <% } else { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">강태희 변리사</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">2006년 변리사 자격 취득</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>경력:</strong><p>(주)한화 근무</p></div>
-                    <div><strong>주요 담당 분야:</strong><p>화학, 바이오 분야</p></div>
-                </div>
+                <h2 class="ab-h2">특허가 사업에 실제로<br>도움이 되는지부터 묻습니다.</h2>
+                <p>2014년 유니크 특허사무소를 열기 전에는 특허법률사무소에서 삼성전자, 삼성종합기술원, 효성과 같은 기업, 카이스트와 광주과학기술원 같은 연구기관의 특허 출원을 맡았습니다.</p>
+                <p>2019년에는 직접 회사를 창업해 국가 R&amp;D 과제를 수행했습니다. 그 경험 덕분에 특허를 등록 자체보다 "이 권리가 제품과 사업을 실제로 지켜 주는가"라는 질문에서 출발합니다. 자금과 일정, 지원사업까지 대표님 입장에서 함께 계산합니다.</p>
+                <p>처음 특허를 준비하시는 분도 편하게 물어보실 수 있도록 쉬운 말로 설명드리겠습니다. 상담부터 등록 후 관리까지 제가 직접 맡겠습니다.</p>
+                <div class="ab-sign">유니크 특허사무소 대표 변리사 이준혁</div>
                 <% } %>
-            </div>
-            <div class="member-card">
-                <div class="member-avatar"><i class="fas fa-user"></i></div>
-                <% if (lang === 'en') { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">Hyeok Choo</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">Patent Attorney (Licensed 2005)</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>Career:</strong><p>CEO, GM International Patent Law Firm</p></div>
-                    <div><strong>Specialty:</strong><p>Physics, Chemistry, Biological R&amp;D</p></div>
+                <div class="ab-creds">
+                    <% if (en) { %>
+                    <div><h3>Career</h3><ul><li>42nd Patent Attorney Exam (2004)</li><li>Phoenix, Alex and other patent law firms (2006 – July 2014)</li><li>Head Patent Attorney, Unic Patent Firm (Aug 2014 – present)</li></ul></div>
+                    <div><h3>Patent Filing</h3><ul><li>Samsung Electronics, SAIT, Cheil Industries, Hyosung Chemical</li><li>Jeonbuk Nat'l Univ., Hoseo Univ., Gachon Univ., Sogang Univ., KAIST, GIST</li><li>KOPTI, KIER, KGS, Jeonju Biomaterials Institute</li><li>SMEs &amp; individuals: STS, KMF, RTI, KSF, All&amp;All and many others</li></ul></div>
+                    <div><h3>Trials &amp; Startup</h3><ul><li>Invalidity trials for Rasgo, BL Process, etc.</li><li>Scope of rights confirmation trials</li><li>Founded WePaper: capsule coffee patents filed and registered, Ministry of Environment R&amp;D project</li></ul></div>
+                    <% } else { %>
+                    <div><h3>주요 경력</h3><ul><li>제42회 변리사 시험 합격 (2004)</li><li>피닉스, 알렉스 등 특허법률사무소 (2006 ~ 2014.7)</li><li>現 유니크 특허사무소 대표 변리사 (2014.8 ~)</li></ul></div>
+                    <div><h3>특허 출원</h3><ul><li>삼성전자, 삼성종합기술원, 제일모직, 효성화학 담당</li><li>전북대, 호서대, 가천대, 서강대, 카이스트, 광주과학기술원 등</li><li>한국광기술원, 에너지기술원, 가스안전공사, 전주생물소재연구소 등</li><li>중소기업·개인: STS, KMF, RTI, KSF, 올앤올 등 다수</li></ul></div>
+                    <div><h3>심판 소송 · 창업</h3><ul><li>라스고, 비엘프로세스 등 무효심판</li><li>권리범위 확인 심판</li><li>위페이퍼 창업: 친환경 캡슐커피 특허 다수 출원·등록, 환경부 국가 R&amp;D 과제 수행</li></ul></div>
+                    <% } %>
                 </div>
-                <% } else { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">추혁 변리사</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">2005년 변리사 자격 취득</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>경력:</strong><p>지엠 국제특허법률사무소 대표</p></div>
-                    <div><strong>주요 담당 분야:</strong><p>물리, 화학, 생물학 연구개발</p></div>
-                </div>
-                <% } %>
-            </div>
-            <div class="member-card">
-                <div class="member-avatar">
-                    <img src="/images/mun.png" alt="<%= lang === 'en' ? 'Ikju Moon, Director' : '문익주 이사' %>" class="w-full h-full object-cover rounded-full">
-                </div>
-                <% if (lang === 'en') { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">Ikju Moon</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">Director / Technology Planning Specialist</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>Career:</strong><p>Samsung Electronics (LCD Division) – Technology Planning Team Leader</p></div>
-                    <div><strong>Role:</strong><p>Technology planning, business model development &amp; commercialization</p></div>
-                </div>
-                <% } else { %>
-                <h4 class="text-xl font-bold text-[#0F172A] mb-2">문익주 이사</h4>
-                <p class="text-[#1B6E8A] font-semibold mb-3">기술기획 전문가</p>
-                <div class="text-left space-y-2 text-sm text-[#2F3B40]">
-                    <div><strong>주요 경력:</strong><p>삼성전자(LCD 총괄) 기술기획 총괄 팀장</p></div>
-                    <div><strong>주요 업무:</strong><p>기술기획, 비즈니스 모델 설정 및 사업화</p></div>
-                </div>
-                <% } %>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- CTA 섹션 -->
-<section class="py-16" style="background: linear-gradient(135deg, #173450 0%, #0E2236 100%);">
-    <div class="container mx-auto text-center">
-        <% if (lang === 'en') { %>
-        <h2 class="text-3xl font-bold mb-6 text-white">Partner With Unic Patent Firm</h2>
-        <p class="text-lg mb-8 max-w-2xl mx-auto text-gray-100">Built on 20 years of expertise and real-world startup experience,<br>we will turn your ideas into successful businesses.</p>
-        <div class="flex justify-center space-x-4">
-            <a href="/contact" class="bg-white text-[#0E2236] hover:bg-gray-100 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">Request a Consultation</a>
-            <a href="tel:032-288-7960" class="border-2 border-white text-white hover:bg-white hover:text-[#0E2236] text-lg px-8 py-3 rounded-lg font-bold transition duration-300">Call Us</a>
+    <!-- 구성원 -->
+    <section class="ab-sec" id="team">
+        <div class="u-eyebrow">Our Team</div>
+        <h2 class="ab-h2"><%= en ? 'Working with experienced specialists' : '전문성과 경험을 갖춘 구성원' %></h2>
+        <div class="ab-team">
+            <% team.forEach(m => { %>
+            <div>
+                <div class="ab-av"><% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>" width="64" height="64"><% } else { %><i class="fas fa-user" aria-hidden="true"></i><% } %></div>
+                <div>
+                    <h3><%= m.name %></h3>
+                    <div class="role"><%= m.role %></div>
+                    <dl><% m.rows.forEach(r => { %><dt><%= r[0] %></dt><dd><%= r[1] %></dd><% }) %></dl>
+                </div>
+            </div>
+            <% }) %>
         </div>
-        <% } else { %>
-        <h2 class="text-3xl font-bold mb-6 text-white">유니크 특허사무소와 함께하세요</h2>
-        <p class="text-lg mb-8 max-w-2xl mx-auto text-gray-100">20년 경력의 전문성과 실전 창업 경험을 바탕으로<br>귀하의 아이디어를 성공적인 비즈니스로 만들어드리겠습니다</p>
-        <div class="flex justify-center space-x-4">
-            <a href="/contact" class="bg-white text-[#0E2236] hover:bg-gray-100 text-lg px-8 py-3 rounded-lg font-bold transition duration-300">상담 신청하기</a>
-            <a href="tel:032-288-7960" class="border-2 border-white text-white hover:bg-white hover:text-[#0E2236] text-lg px-8 py-3 rounded-lg font-bold transition duration-300">전화 문의하기</a>
+    </section>
+
+    <!-- 일하는 원칙 · 강점 -->
+    <section class="ab-sec" id="principles">
+        <div class="u-eyebrow">How We Work</div>
+        <h2 class="ab-h2"><%- en ? 'From the first consultation to managing your rights,<br>this is how Unic works' : '상담부터 등록 후 관리까지,<br>유니크는 이렇게 일합니다' %></h2>
+        <div class="ab-prin">
+            <% principles.forEach((p, i) => { %>
+            <div><span class="n">0<%= i + 1 %></span><h3><%- p[0] %></h3><p><%= p[1] %></p></div>
+            <% }) %>
         </div>
-        <% } %>
+        <div style="margin-top:72px">
+            <div class="u-eyebrow">Strengths</div>
+            <h2 class="ab-h2"><%= en ? '20 years of expertise and real-world experience' : '20년의 전문성과 실전 경험' %></h2>
+            <div class="ab-str">
+                <% strengths.forEach(g => { %>
+                <div><h3><%= g[0] %></h3><dl><% g[1].forEach(r => { %><dt><%= r[0] %></dt><dd><%= r[1] %></dd><% }) %></dl></div>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <!-- 걸어온 길 -->
+    <section class="ab-sec" id="history">
+        <div class="u-eyebrow">History</div>
+        <h2 class="ab-h2"><%= en ? 'Our Journey' : '유니크가 걸어온 길' %></h2>
+        <div class="ab-tl">
+            <% history.forEach(h => { %>
+            <div><time><%= h[0] %></time><div><b><%= h[1] %></b><% if (h[2]) { %><p><%= h[2] %></p><% } %></div></div>
+            <% }) %>
+        </div>
+    </section>
+
+    <div class="ab-help">
+        <div>
+            <h2><%= en ? 'Partner With Unic Patent Firm' : '유니크 특허사무소와 함께하세요' %></h2>
+            <p><%= en ? 'Built on 20 years of expertise and real startup experience, we help turn your ideas into a business.' : '20년 경력의 전문성과 실전 창업 경험을 바탕으로 아이디어를 사업의 권리로 만들어 드립니다.' %></p>
+        </div>
+        <div class="acts">
+            <a class="u-btn u-btn-navy" href="/contact"><%= en ? 'Request a Consultation' : '상담 신청하기' %></a>
+            <a class="u-btn u-btn-line" href="tel:032-288-7960"><%= en ? 'Call Us' : '전화 문의 032-288-7960' %></a>
+        </div>
     </div>
-</section>
+</div>
 
 <%- include('partials/footer') %>
