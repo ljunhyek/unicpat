@@ -7,6 +7,8 @@ const { UUID_RE, TEST_TOKEN, archiveHtml, sendSignupNotice } = require('../lib/n
 const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, parseFaq, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
 const { dataImages } = require('../lib/newsletter-import');
 const { EN_PAGES, hasEnPage, enPath } = require('../lib/i18n');
+// 큰 PNG/JPG → 같은 해상도의 가벼운 WebP (원본 주소 → WebP 주소). 원본 파일은 이미 보낸 메일이 쓰므로 그대로 둠
+const OPTIMIZED_IMAGES = require('../lib/optimized-images.json');
 
 const supabase = createAnonClient();
 
@@ -68,7 +70,9 @@ function sendNewsletterHtml(res, subject, html) {
     let body = archiveHtml(html)
         .replace(/<meta[^>]+name=["']?(robots|googlebot|description)["']?[^>]*>/gi, '')
         .replace(/<link[^>]+rel=["']?canonical["']?[^>]*>/gi, '')
-        .replace(/<title>[\s\S]*?<\/title>/gi, '');
+        .replace(/<title>[\s\S]*?<\/title>/gi, '')
+        // 지난 뉴스레터 본문의 큰 이미지는 홈페이지에서 볼 때 WebP로 (Vercel 전송량 절약)
+        .replace(/\/(?:newsletter|images)\/[^"'\s)]+\.(?:png|jpe?g)/gi, src => OPTIMIZED_IMAGES[src] || src);
     if (/<html[\s>]/i.test(body)) {
         body = /<\/head>/i.test(body) ? body.replace(/<\/head>/i, `${head}</head>`) : body.replace(/<html[^>]*>/i, m => `${m}<head>${head}</head>`);
         return res.type('html').send(body);
