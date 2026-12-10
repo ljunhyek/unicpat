@@ -1,89 +1,98 @@
 <%- include('partials/header') %>
-
+<%
+    // "[유니크 특허 인사이트 · 11월] 제목" → 꼬리표와 제목으로 나눔
+    const split = t => { const m = String(t || '').match(/^\s*\[([^\]]+)\]\s*(.+)$/); return m ? { tag: m[1], title: m[2] } : { tag: '뉴스레터', title: t }; };
+    const list = newsletters || [];
+    const latest = list[0] ? split(list[0].title) : null;
+%>
 <style>
-    .page-header {
-        padding-top: 120px;
-        padding-bottom: 80px;
-        margin-top: -80px;
-        background-color: #F3F6F8;
-    }
-    .section-title {
-        position: relative;
-        display: inline-block;
-        margin-bottom: 1.5rem;
-        font-weight: 700;
-        color: #0F172A;
-    }
-    .section-title::after {
-        content: '';
-        position: absolute;
-        bottom: -8px;
-        left: 50%;
-        width: 60px;
-        height: 3px;
-        background: #1B6E8A;
-        transform: translateX(-50%);
-    }
-    .btn-primary {
-        background: #1B6E8A;
-        color: white;
-        padding: 0.75rem 1.5rem;
-        border-radius: 5px;
-        font-weight: 500;
-        transition: background 0.3s;
-    }
-    .btn-primary:hover {
-        background: #145A72;
-    }
-    .newsletter-card {
-        display: block;
-        background: white;
-        padding: 1.5rem;
-        border-radius: 8px;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        transition: transform 0.3s, box-shadow 0.3s;
-        border-left: 4px solid #1B6E8A;
-    }
-    .newsletter-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 25px rgba(27, 110, 138, 0.1);
-    }
+.nl-body{max-width:1400px;margin:0 auto;padding:56px 80px 110px}
+.nl-feat{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.nl-feat .cover{background:var(--navy);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:340px}
+.nl-feat .cover .u-eyebrow{color:var(--aqua)}
+.nl-feat .cover h2{margin:14px 0 0;font-size:32px;font-weight:800;line-height:1.4;color:#fff}
+.nl-feat .cover time{color:#B7C6D4;font-size:14px}
+.nl-feat .body{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.nl-feat .body p{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.8}
+.nl-head{display:flex;justify-content:space-between;align-items:flex-end;margin-top:80px;gap:16px}
+.nl-head h2{margin:8px 0 0;font-size:28px;font-weight:800;color:var(--navy)}
+.nl-issues{margin-top:24px}
+.nl-issues a{display:grid;grid-template-columns:200px 1fr 120px;gap:24px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line)}
+.nl-issues a:first-child{border-top:2px solid var(--navy)}
+.nl-issues a:hover b{color:var(--teal)}
+.nl-issues .tag{font-size:13px;font-weight:700;color:var(--teal)}
+.nl-issues b{font-size:17px;color:var(--navy);font-weight:700;line-height:1.5}
+.nl-issues time{font-size:14px;color:var(--muted);text-align:right}
+.nl-sub{margin-top:96px;padding-top:64px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;scroll-margin-top:100px}
+.nl-sub h2{margin:10px 0 0;font-size:32px;font-weight:800;color:var(--navy);line-height:1.35}
+.nl-sub ul{margin:24px 0 0;padding:0;list-style:none;color:var(--muted)}
+.nl-sub li{padding:8px 0 8px 26px;position:relative}
+.nl-sub li::before{content:"";position:absolute;left:0;top:20px;width:12px;height:2px;background:var(--teal)}
+.nl-form{border:1px solid var(--line);padding:36px;display:grid;gap:16px;background:#fff}
+.nl-form label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.nl-form input[type=text],.nl-form input[type=email]{width:100%;border:1px solid var(--line);padding:13px 14px;font:inherit;border-radius:0}
+.nl-form input:focus{outline:2px solid var(--teal);outline-offset:-2px}
+.nl-form .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nl-form .agree{display:flex;gap:10px;font-size:13.5px;color:var(--muted);align-items:flex-start;font-weight:500;margin:0}
+.nl-form .agree input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--teal)}
+.nl-form .hp{position:absolute;left:-9999px}
+@media (max-width:1080px){.nl-body{padding:44px 32px 90px}.nl-feat,.nl-sub{grid-template-columns:1fr;gap:40px}}
+@media (max-width:720px){.nl-body{padding:36px 20px 80px}.nl-feat .cover,.nl-feat .body{padding:30px}.nl-feat .cover h2{font-size:25px}.nl-issues a{grid-template-columns:1fr;gap:4px}.nl-issues time{text-align:left}.nl-form{padding:24px}.nl-form .two{grid-template-columns:1fr}.nl-head{flex-direction:column;align-items:flex-start}}
 </style>
 
-<!-- 뉴스레터 소개 및 구독신청 섹션 -->
 <%- include('partials/page-top', { key: 'newsletter' }) %>
 <section class="u-intro">
-    <div class="container mx-auto text-center">
-        <h1 class="section-title text-4xl font-bold">유니크 뉴스레터</h1>
-        <p class="text-lg text-[#2F3B40] max-w-3xl mx-auto my-8 leading-relaxed">
-            사업에 도움이 되는 특허·상표 실무 팁과 지금 신청할 수 있는 정부지원사업 소식을<br class="hidden md:block">
-            이준혁 변리사가 직접 정리해 <b>한 달에 한 번</b> 메일로 보내 드립니다.
-        </p>
-        <!-- 구독 신청 페이지 링크를 절대 경로로 수정 -->
-        <a href="/subscribe" class="btn-primary text-lg px-8 py-3 inline-block">뉴스레터 구독 신청</a>
-    </div>
+    <h1>유니크 뉴스레터</h1>
+    <p>사업에 도움이 되는 특허·상표 실무 팁과 지금 신청할 수 있는 정부지원사업 소식을 이준혁 변리사가 직접 정리해 <b>한 달에 한 번</b> 메일로 보내 드립니다.</p>
 </section>
 
-<!-- 지난 뉴스레터 보기 섹션 -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto">
-        <h2 class="text-3xl font-bold text-center mb-12 text-[#0F172A]">지난 뉴스레터 보기</h2>
-        
-        <div class="max-w-4xl mx-auto space-y-6">
-            <% if (newsletters && newsletters.length > 0) { %>
-                <% newsletters.forEach(item => { %>
-                    <a href="<%= item.link %>" target="_blank" rel="noopener noreferrer" class="newsletter-card">
-                        <div class="flex flex-col sm:flex-row justify-between sm:items-center">
-                            <h3 class="text-xl font-bold text-[#0F172A] mb-2 sm:mb-0"><%= item.title %></h3>
-                            <span class="text-gray-500 text-sm flex-shrink-0">발행일: <%= item.date %></span>
-                        </div>
-                    </a>
-                <% }) %>
-            <% } else { %>
-                <p class="text-center text-gray-500">등록된 뉴스레터가 없습니다. 관리자 페이지에서 추가해주세요.</p>
-            <% } %>
+<div class="nl-body">
+    <% if (latest) { %>
+    <div class="nl-feat">
+        <div class="cover">
+            <div><div class="u-eyebrow"><%= latest.tag %></div><h2><%= latest.title %></h2></div>
+            <time><%= list[0].date %> 발행 · 최신호</time>
+        </div>
+        <div class="body">
+            <p>이번 호에서는 실무에서 자주 받는 질문을 사례와 함께 정리했습니다. 지난 뉴스레터도 아래에서 모두 다시 보실 수 있습니다.</p>
+            <div><a class="u-btn u-btn-navy" href="<%= list[0].link %>" target="_blank" rel="noopener noreferrer">이번 호 읽기</a></div>
         </div>
     </div>
-</section>
+    <% } %>
+
+    <div class="nl-head">
+        <div><div class="u-eyebrow">Archive</div><h2>지난 뉴스레터</h2></div>
+        <a class="u-more" href="#subscribe">뉴스레터 구독 신청</a>
+    </div>
+    <div class="nl-issues">
+        <% list.slice(latest ? 1 : 0).forEach(item => { const t = split(item.title); %>
+        <a href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><span class="tag"><%= t.tag %></span><b><%= t.title %></b><time><%= item.date %></time></a>
+        <% }) %>
+        <% if (!list.length) { %><p style="padding:24px 0;color:var(--muted)">곧 첫 뉴스레터가 발행됩니다.</p><% } %>
+    </div>
+
+    <section class="nl-sub" id="subscribe">
+        <div>
+            <div class="u-eyebrow">Subscribe</div>
+            <h2>사업에 도움이 되는<br>지식재산 소식을 메일로</h2>
+            <ul>
+                <li>한 달에 한 번, 특허·상표·디자인 실무 이야기</li>
+                <li>인천 기업이 신청할 수 있는 정부지원사업 마감 안내</li>
+                <li>언제든 메일 하단에서 바로 구독 해지</li>
+            </ul>
+        </div>
+        <form class="nl-form" action="/subscribe" method="POST">
+            <label class="hp" aria-hidden="true">웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <input type="hidden" name="subscription_list" value="Newsletter">
+            <div class="two">
+                <div><label for="nl-name">이름 *</label><input type="text" id="nl-name" name="name" maxlength="100" required></div>
+                <div><label for="nl-company">회사명</label><input type="text" id="nl-company" name="company_name" maxlength="200"></div>
+            </div>
+            <div><label for="nl-email">이메일 *</label><input type="email" id="nl-email" name="email" maxlength="254" required></div>
+            <label class="agree"><input type="checkbox" name="privacy_consent" value="Agreed" required> 뉴스레터 수신과 개인정보 수집 및 이용에 동의합니다. *</label>
+            <button class="u-btn u-btn-navy" type="submit">구독 신청</button>
+        </form>
+    </section>
+</div>
 
 <%- include('partials/footer') %>
