@@ -22,19 +22,19 @@ function html(s, en) {
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#fff;position:relative;background:#0F2A1D}
-.bg{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#2f6b3a 0,transparent 45%),linear-gradient(135deg,#0F2A1D 0%,#143824 60%,#1b4a2c 100%)}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#fff;position:relative;background:#0E2236}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#1B6E8A 0,transparent 45%),linear-gradient(135deg,#0E2236 0%,#173450 60%,#1D4466 100%)}
 .wrap{position:absolute;left:70px;right:70px;top:54px}
-.tag{display:inline-block;background:#54B435;color:#0F2A1D;font-weight:700;font-size:22px;padding:8px 18px;border-radius:999px}
+.tag{display:inline-block;background:#4FB3C4;color:#0E2236;font-weight:700;font-size:22px;padding:8px 18px;border-radius:999px}
 h1{margin-top:24px;font-size:${s.size || (en ? 58 : 58)}px;font-weight:900;line-height:1.2;letter-spacing:${en ? '-1.2px' : '-1.8px'}}
-h1 em{font-style:normal;color:#9BE07A}
-.sub{margin-top:14px;font-size:25px;color:#cfe8c4;font-weight:500}
+h1 em{font-style:normal;color:#8FDCE6}
+.sub{margin-top:14px;font-size:25px;color:#C2D3DF;font-weight:500}
 .flow{position:absolute;left:70px;right:70px;bottom:120px;display:flex;align-items:center;gap:14px}
 .box{flex:1;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:12px;
-  background:rgba(255,255,255,.08);border:2px solid #54B435;font-size:${en ? 20 : 22}px;font-weight:700;line-height:1.3;word-break:keep-all}
-.box.last{background:#fff;color:#0F2A1D;border-color:#fff}
-.arr{color:#9BE07A;font-size:30px;font-weight:900}
-.foot{position:absolute;left:70px;right:70px;bottom:40px;display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#cfe8c4}
+  background:rgba(255,255,255,.08);border:2px solid #4FB3C4;font-size:${en ? 20 : 22}px;font-weight:700;line-height:1.3;word-break:keep-all}
+.box.last{background:#fff;color:#0E2236;border-color:#fff}
+.arr{color:#8FDCE6;font-size:30px;font-weight:900}
+.foot{position:absolute;left:70px;right:70px;bottom:40px;display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#C2D3DF}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff;font-size:24px}
 .brand img{height:40px;background:#fff;border-radius:8px;padding:4px}
 </style></head><body><div class="bg"></div>

@@ -79,8 +79,8 @@ a.cl-post:hover b{color:var(--teal)}
         <% posts.forEach(post => {
             const linked = en ? post.enInternal : true;
             const no = post.internal ? noOf(post.url) : null;
-            const thumb = no ? `/column/${no}/thumbnail${en ? '-en' : ''}.jpg` : null;
-            const fallback = no && en ? `/column/${no}/thumbnail.jpg` : '';
+            const thumb = no ? `/column/${no}/thumbnail${en ? '-en' : ''}.jpg?v=2` : null;
+            const fallback = no && en ? `/column/${no}/thumbnail.jpg?v=2` : '';
         %>
         <<%= linked ? 'a' : 'div' %> class="cl-post"<% if (linked) { %> href="<%= post.href %>"<%- post.internal ? '' : ' target="_blank" rel="noopener noreferrer"' %><% } %>>
             <div class="cl-thumb">
