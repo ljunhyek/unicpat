@@ -74,6 +74,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="/css/site.css?v=20261210">
+    <link rel="stylesheet" href="/css/services.css?v=20261210">
 </head>
 <%
     // 지금 보고 있는 메뉴: 주소로 판단 (/column/123 → 유니크 칼럼)
@@ -84,7 +85,7 @@
     const label = o => isEn ? (o.en || o.ko) : o.ko;
     const curSection = (menuShown.find(m => itemsOf(m).some(i => !i.anchor && (curPath === i.href || curPath.startsWith(i.href + '/')))) || {}).key;
 %>
-<body class="u-site<%= curPath === '/' ? ' u-home-page' : '' %>">
+<body class="u-site<%= curPath === '/' ? ' u-home-page' : '' %><%= curSection === 'service' ? ' u-svcpage' : '' %>">
     <!-- lang 값을 클라이언트 JS에 전달 -->
     <script>window.SITE_LANG = '<%= lang %>';</script>
 
