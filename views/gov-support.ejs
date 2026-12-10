@@ -75,153 +75,120 @@
     .modal-close:hover { color: #0F172A; }
 </style>
 
-<!-- 페이지 배너 -->
+<style>
+.gv-body{max-width:1400px;margin:0 auto;padding:40px 80px 110px}
+.gv-sec{scroll-margin-top:100px}
+.gv-sec+.gv-sec{margin-top:96px}
+.gv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.gv-head h2{margin:8px 0 0;font-size:28px;font-weight:800;color:var(--navy)}
+.gv-head p{margin:8px 0 0;color:var(--muted)}
+.gv-now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gv-card{border:1px solid var(--line);background:#fff;padding:28px 26px;display:flex;flex-direction:column;gap:12px;min-height:220px;transition:.2s}
+.gv-card:hover{border-color:var(--navy);box-shadow:0 18px 40px -24px rgba(14,34,54,.35);transform:translateY(-2px)}
+.gv-card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gv-card .org{font-size:13px;color:var(--muted)}
+.gv-card h3{margin:0;font-size:18.5px;font-weight:800;line-height:1.45;color:var(--navy)}
+.gv-card .period{margin-top:auto;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.gv-badge{flex:none;display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;background:var(--aqua);color:var(--navy)}
+.gv-badge.hot{background:#B3261E;color:#fff}
+.gv-badge.local{background:var(--navy);color:#fff}
+.gv-empty{border:1px solid var(--line);padding:40px;text-align:center;color:var(--muted)}
+.gv-help{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--paper);padding:28px 32px}
+.gv-help p{margin:0}.gv-help b{color:var(--navy)}
+.gv-table{width:100%;border-collapse:collapse;font-size:15px}
+.gv-table th,.gv-table td{padding:18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gv-table thead th{background:var(--paper);color:var(--navy);font-weight:800;border-top:2px solid var(--navy);font-size:14px}
+.gv-table tbody th{color:var(--navy);font-weight:700;width:24%}
+.gv-table .r{text-align:right;white-space:nowrap}
+.gv-rnd{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.gv-rnd h2{margin:10px 0 0;font-size:32px;font-weight:800;color:var(--navy);line-height:1.35}
+.gv-rnd p{color:var(--muted);font-size:16px;line-height:1.8}
+.gv-steps{border-top:2px solid var(--navy)}
+.gv-steps>div{padding:22px 0;border-bottom:1px solid var(--line)}
+.gv-steps .n{font-size:14px;font-weight:800;color:var(--teal)}
+.gv-steps h3{margin:6px 0;font-size:18px;font-weight:800;color:var(--navy)}
+.gv-steps p{margin:0;font-size:15px}
+.gv-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:1080px){.gv-body{padding:32px 32px 90px}.gv-now{grid-template-columns:1fr 1fr}.gv-rnd{grid-template-columns:1fr;gap:40px}}
+@media (max-width:720px){.gv-body{padding:28px 20px 80px}.gv-now{grid-template-columns:1fr}.gv-card{min-height:0}
+  .gv-table thead{display:none}.gv-table tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.gv-table th,.gv-table td{display:block;border:0;padding:3px 0;width:auto!important}.gv-table .r{text-align:left}}
+</style>
+
 <%- include('partials/page-top', { key: 'gov' }) %>
 <section class="u-intro">
-    <div class="container mx-auto text-center">
-        <h1 class="text-4xl font-bold text-[#0F172A] mb-4">정부지원사업</h1>
-        <p class="text-lg text-[#2F3B40] max-w-3xl mx-auto">
-            인천 기업이 활용할 수 있는 특허·상표 지원사업을 안내하고, 국가 R&D 지원사업 신청에 필요한 특허 관련 자료를 제공하며, 과제 준비부터 제안서 작성, 선정 및 결과보고서까지 함께 고민하고 작성합니다.
-        </p>
-    </div>
+    <h1>정부지원사업</h1>
+    <p>인천 기업이 활용할 수 있는 특허·상표 지원사업을 안내하고, 국가 R&amp;D 지원사업 신청에 필요한 특허 관련 자료를 제공하며, 과제 준비부터 제안서 작성, 선정 및 결과보고서까지 함께 고민하고 작성합니다.</p>
 </section>
 
-<!-- 인천 기업 우선 안내 -->
-<% const incheonProjects = govProjects.filter(p => /인천/.test(p.title || '')); %>
-<section class="py-16" style="background:#f9fafb;">
-    <div class="container mx-auto px-4">
-        <h2 class="section-title text-3xl text-center w-full">인천 기업이 지금 신청할 수 있는 사업</h2>
-        <p class="text-center mt-2 mb-10" style="color:#2F3B40;word-break:keep-all;">인천지식재산센터 등 인천 지역 기관이 공고한 지원사업만 모았습니다.</p>
-        <% if (incheonProjects.length) { %>
-        <div class="max-w-3xl mx-auto space-y-4">
-            <% incheonProjects.forEach(project => { %>
-            <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-lg border-l-4" style="border-color:#1B6E8A;">
-                <h3 class="text-lg font-bold mb-1" style="color:#0F172A;word-break:keep-all;"><%= project.title %></h3>
-                <p style="color:#6b7280;">신청기간: <%= project.period %> <i class="fas fa-external-link-alt ml-1 text-xs" style="color:#145A72;"></i></p>
+<div class="gv-body">
+    <!-- 지금 신청할 수 있는 사업 (마감 임박순) -->
+    <section class="gv-sec" id="now">
+        <div class="gv-head">
+            <div><div class="u-eyebrow">Open Now</div><h2>지금 신청할 수 있는 사업</h2><p>접수 중이거나 곧 열리는 지원사업 공고입니다. 마감이 가까운 순서이며, 인천 지역 기관 공고는 '인천' 표시를 붙였습니다.</p></div>
+        </div>
+        <% if (govProjects.length) { %>
+        <div class="gv-now">
+            <% govProjects.forEach(project => {
+                const d = project.daysLeft;
+                const badge = d === null ? '' : d === 0 ? '오늘 마감' : 'D-' + d;
+            %>
+            <a class="gv-card" href="<%= project.url %>" target="_blank" rel="noopener noreferrer">
+                <div class="top">
+                    <span class="org"><% if (/인천/.test(project.title || '')) { %><span class="gv-badge local">인천</span><% } else { %>지원사업 공고<% } %></span>
+                    <% if (badge) { %><span class="gv-badge<%= d !== null && d <= 7 ? ' hot' : '' %>"><%= badge %></span><% } %>
+                </div>
+                <h3><%= project.title %></h3>
+                <div class="period">신청기간 <%= project.period %></div>
             </a>
             <% }) %>
         </div>
         <% } else { %>
-        <p class="text-center" style="color:#6b7280;">지금 접수 중인 인천 지역 공고가 없습니다. 아래 전체 공고와 지원사업 소식 받기를 확인해 주세요.</p>
+        <div class="gv-empty">지금 접수 중인 공고가 없습니다. 새 공고가 올라오면 뉴스레터로 알려 드립니다.</div>
         <% } %>
-        <p class="text-center mt-8" style="color:#2F3B40;word-break:keep-all;">어떤 사업에 맞는지 모르겠다면 <a href="/contact" class="font-bold" style="color:#145A72;">무료 상담</a>에서 사업 단계에 맞는 지원사업을 함께 찾아 드립니다.</p>
-    </div>
-</section>
+        <div class="gv-help">
+            <p><b>어떤 사업에 맞는지 모르겠다면,</b> 무료 상담에서 사업 단계에 맞는 지원사업을 함께 찾아 드립니다.</p>
+            <a class="u-btn u-btn-navy" href="/contact">무료 상담 신청</a>
+        </div>
+    </section>
 
-<!-- 정부 지원 사업 종류 -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto">
-        <h2 class="section-title text-3xl text-center">정부 지원 사업 종류</h2>
-        <div class="mt-12">
-            <!-- 데스크탑용 테이블 (md 이상 화면에서 보임) -->
-            <div class="hidden md:block overflow-x-auto">
-                <div class="bg-white shadow-lg rounded-lg border border-gray-200">
-                    <table class="min-w-full">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">주관기관</th>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">사업명</th>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">사이트 바로가기</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-200">
-                            <% programTypes.forEach(item => { %>
-                                <tr>
-                                    <td class="py-4 px-6 whitespace-nowrap font-medium"><%= item.agency %></td>
-                                    <td class="py-4 px-6"><%= item.programs %></td>
-                                    <td class="py-4 px-6">
-                                        <a href="<%= item.url %>" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline"><%= item.url.replace('https://', '').replace('www.', '') %></a>
-                                    </td>
-                                </tr>
-                            <% }) %>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 모바일용 카드 리스트 (md 미만 화면에서 보임) -->
-            <div class="md:hidden space-y-6">
+    <!-- 기관별 지원사업 -->
+    <% if (programTypes.length) { %>
+    <section class="gv-sec" id="programs">
+        <div class="gv-head">
+            <div><div class="u-eyebrow">Programs</div><h2>기관별 지원사업</h2><p>정부와 공공기관이 운영하는 주요 창업·지식재산 지원사업입니다.</p></div>
+        </div>
+        <table class="gv-table">
+            <thead><tr><th>주관기관</th><th>사업명</th><th class="r">사이트 바로가기</th></tr></thead>
+            <tbody>
                 <% programTypes.forEach(item => { %>
-                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-[#1B6E8A]">
-                        <h3 class="text-xl font-bold text-[#0F172A] mb-2"><%= item.agency %></h3>
-                        <p class="text-[#2F3B40] leading-relaxed mb-3"><%= item.programs %></p>
-                        <a href="<%= item.url %>" target="_blank" class="inline-block text-blue-600 hover:underline text-sm font-semibold">
-                            사이트 바로가기 <i class="fas fa-external-link-alt ml-1 text-xs"></i>
-                        </a>
-                    </div>
+                <tr><th><%= item.agency %></th><td><%= item.programs %></td><td class="r"><a class="u-more" href="<%= item.url %>" target="_blank" rel="noopener"><%= String(item.url || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '') %></a></td></tr>
                 <% }) %>
-            </div>
-        </div>
-    </div>
-</section>
+            </tbody>
+        </table>
+    </section>
+    <% } %>
 
-<!-- 진행중이거나 예정인 사업 공고 -->
-<section class="py-16" style="background-color: #F3F6F8;">
-    <div class="container mx-auto">
-        <h2 class="section-title text-3xl text-center">진행중이거나 예정인 사업 공고</h2>
-        <div class="mt-12">
-            <!-- 데스크탑용 테이블 (md 이상 화면에서 보임) -->
-            <div class="hidden md:block overflow-x-auto">
-                <div class="bg-white shadow-lg rounded-lg border border-gray-200">
-                    <table class="min-w-full">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">사업명</th>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">신청기간</th>
-                                <th class="py-4 px-6 text-left text-sm font-bold text-[#0F172A] uppercase tracking-wider">공고 보기</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-200">
-                            <% govProjects.forEach(project => { %>
-                                <tr>
-                                    <td class="py-4 px-6 font-medium text-[#0F172A]"><%= project.title %></td>
-                                    <td class="py-4 px-6 whitespace-nowrap text-[#2F3B40]"><%= project.period %></td>
-                                    <td class="py-4 px-6 whitespace-nowrap">
-                                        <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline">바로 가기</a>
-                                    </td>
-                                </tr>
-                            <% }) %>
-                        </tbody>
-                    </table>
+    <!-- 국가 R&D · IP 지원사업 준비 -->
+    <section class="gv-sec" id="rnd">
+        <div class="gv-rnd">
+            <div>
+                <div class="u-eyebrow">National R&amp;D</div>
+                <h2>과제 준비부터 결과보고서까지<br>특허 자료를 함께 만듭니다</h2>
+                <p>국가 R&amp;D 지원사업 신청에 필요한 선행특허 분석과 IP 확보 계획을 제공하고, 제안서 작성, 선정, 결과보고서까지 함께 고민하고 작성합니다.</p>
+                <p>관심 있는 IP 지원사업이나 R&amp;D 사업을 적어 주시면 공고가 나올 때 메일로 알려 드립니다. 신청서나 사업계획서에 IP 관련 내용이 필요하시면 문의해 주세요. 전화(<a href="tel:032-288-7960" style="color:var(--navy);font-weight:700">032-288-7960</a>)로 문의하셔도 됩니다.</p>
+                <div class="gv-acts">
+                    <button type="button" id="open-ip-prep" class="u-btn u-btn-navy">IP 지원사업 준비 신청하기</button>
+                    <a href="/newsletter#subscribe" class="u-btn u-btn-line">지원사업 소식 메일로 받기</a>
                 </div>
             </div>
-
-            <!-- 모바일용 리스트 (md 미만 화면에서 보임) -->
-            <div class="md:hidden bg-white rounded-lg shadow-md border border-gray-200 divide-y divide-gray-200">
-                <% govProjects.forEach(project => { %>
-                    <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block p-4">
-                        <p class="font-semibold text-[#0F172A] leading-snug"><%= project.title %></p>
-                        <p class="text-sm text-gray-500 mt-1"><%= project.period %> <i class="fas fa-external-link-alt ml-1 text-xs text-blue-600"></i></p>
-                    </a>
-                <% }) %>
+            <div class="gv-steps">
+                <div><span class="n">01</span><h3>선행특허 조사·분석</h3><p>과제 기술과 관련된 특허 동향과 회피 방향을 정리합니다.</p></div>
+                <div><span class="n">02</span><h3>제안서 IP 항목 작성</h3><p>IP 확보 전략과 출원 계획을 제안서에 맞게 작성합니다.</p></div>
+                <div><span class="n">03</span><h3>과제 수행·결과보고</h3><p>성과물 특허 출원과 결과보고서의 IP 성과를 정리합니다.</p></div>
             </div>
-
-            <% if (govProjects.length === 0) { %>
-                <p class="text-center text-gray-500">현재 접수 중인 공고가 없습니다.</p>
-            <% } %>
         </div>
-    </div>
-</section>
-
-<!-- IP 지원사업 준비 섹션 -->
-<section class="py-16 bg-white">
-    <div class="container mx-auto">
-        <h2 class="section-title text-3xl text-center">IP 지원사업 준비</h2>
-        <div class="max-w-3xl mx-auto text-center">
-            <p class="text-[#2F3B40] leading-relaxed">
-                관심 IP 지원사업이나 R&D 사업을 적어주시면, 공고시 메일 드리겠습니다.<br>
-                신청서나 사업계획서에 IP 관련 내용이 필요하시면 문의주시기 바랍니다.
-            </p>
-            <div class="flex flex-wrap justify-center gap-3 mt-8">
-                <button type="button" id="open-ip-prep" class="btn-primary text-lg py-3 px-8">IP 지원사업 준비 신청하기</button>
-                <a href="/subscribe" class="text-lg py-3 px-8 rounded font-bold" style="background:#fff;color:#145A72;border:2px solid #1B6E8A;">지원사업 소식 메일로 받기</a>
-            </div>
-            <p class="mt-6 text-sm text-gray-500">
-                * 전화로 문의주셔도 됩니다: <strong class="text-[#1B6E8A]">032-288-7960</strong>
-            </p>
-        </div>
-    </div>
-</section>
+    </section>
+</div>
 
 <!-- IP 지원사업 준비 신청 팝업 -->
 <div id="ip-prep-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ip-prep-title">

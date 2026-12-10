@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { createAnonClient } = require('../lib/supabase');
 const { translatePostTitles } = require('../lib/translate');
-const { sortByDateDesc, currentByDeadline } = require('../lib/sort');
+const { sortByDateDesc, currentByDeadline, daysLeft } = require('../lib/sort');
 const { UUID_RE, TEST_TOKEN, archiveHtml, sendSignupNotice } = require('../lib/newsletter-mailer');
 const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, parseFaq, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
 const { dataImages } = require('../lib/newsletter-import');
@@ -338,7 +338,7 @@ router.get('/gov-support', async (req, res) => {
             title: '정부지원사업 안내 | 인천 특허 지원사업·국가 R&D 특허 컨설팅',
             description: '인천 기업이 활용할 수 있는 특허·상표 정부지원사업과 국가 R&D 과제 특허 컨설팅 안내. 출원비용 지원사업 정보부터 과제 준비, 제안서 작성, 선정과 결과보고서까지 인천 청라 유니크 특허사무소 변리사가 함께합니다.',
             programTypes: typesRes.data || [],
-            govProjects: currentByDeadline(projRes.data || [])
+            govProjects: currentByDeadline(projRes.data || []).map(p => ({ ...p, daysLeft: daysLeft(p.period) }))
         });
     } catch (err) {
         console.error('Gov-support page error:', err);
