@@ -1,79 +1,114 @@
 <%- include('partials/header') %>
-<%- include('partials/column-styles') %>
 <%
     const en = lang === 'en';
-    const name = en ? category.titleEn : category.title;
-    const pageUrl = p => `/column/${category.id}${p > 1 ? `?page=${p}` : ''}`;
+    const name = category ? (en ? category.titleEn : category.title) : (en ? 'Unique Column' : '유니크 칼럼');
+    const catName = id => { const c = categories.find(x => x.id === id); return c ? (en ? c.titleEn : c.title) : ''; };
+    const base = category ? `/column/${category.id}` : '/column';
+    const pageUrl = p => {
+        const qs = [];
+        if (q) qs.push('q=' + encodeURIComponent(q));
+        if (p > 1) qs.push('page=' + p);
+        return base + (qs.length ? '?' + qs.join('&') : '');
+    };
     // 페이지 번호는 현재 페이지 앞뒤 2개씩 + 처음/끝
     const pages = [];
     for (let p = 1; p <= totalPages; p++) {
         if (p === 1 || p === totalPages || Math.abs(p - page) <= 2) pages.push(p);
         else if (pages[pages.length - 1] !== '…') pages.push('…');
     }
+    const noOf = url => (String(url || '').match(/(\d+)\/?$/) || [])[1];
 %>
+<style>
+.cl-body{max-width:1400px;margin:0 auto;padding:48px 80px 110px}
+.cl-tools{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.cl-tools h1{margin:0 0 8px;font-size:clamp(26px,2.6vw,34px);font-weight:800;color:var(--navy);line-height:1.3}
+.cl-tools p{margin:0;color:var(--muted);font-size:16px}
+.cl-tools p b{color:var(--navy)}
+.cl-search{display:flex;border:1px solid var(--line);background:#fff}
+.cl-search:focus-within{border-color:var(--navy)}
+.cl-search input{border:0;outline:0;padding:0 14px;height:46px;font:inherit;font-size:15px;width:280px;min-width:0;background:none}
+.cl-search button{border:0;background:var(--navy);color:#fff;width:50px;cursor:pointer;display:grid;place-items:center}
+.cl-search button:hover{background:var(--teal)}
+.cl-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 28px}
+.cl-post{display:block;color:inherit;text-decoration:none}
+.cl-thumb{position:relative;aspect-ratio:1200/630;overflow:hidden;border:1px solid var(--line);background:var(--navy)}
+.cl-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+a.cl-post:hover .cl-thumb img{transform:scale(1.04)}
+/* 썸네일이 없는 글: 남색 바탕에 제목 */
+.cl-ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;color:#fff}
+.cl-ph small{font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--aqua)}
+.cl-ph strong{font-size:19px;font-weight:800;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.cl-cat{display:block;margin-top:18px;font-size:13px;font-weight:700;color:var(--teal)}
+.cl-post b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:18px;line-height:1.5;color:var(--navy);font-weight:700;word-break:keep-all}
+a.cl-post:hover b{color:var(--teal)}
+.cl-post time{display:block;margin-top:10px;font-size:13px;color:var(--muted)}
+.cl-empty{padding:80px 0;text-align:center;color:var(--muted)}
+.cl-empty a{color:var(--teal);font-weight:700}
+.cl-pager{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:72px}
+.cl-pager a,.cl-pager span{min-width:42px;height:42px;padding:0 10px;display:grid;place-items:center;border:1px solid var(--line);font-size:14px;color:var(--muted);background:#fff}
+.cl-pager a:hover{border-color:var(--navy);color:var(--navy)}
+.cl-pager .on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.cl-pager .off{color:#C5CDD5}
+@media (max-width:1180px){.cl-posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1080px){.cl-body{padding:40px 32px 90px}}
+@media (max-width:720px){.cl-body{padding:32px 20px 72px}.cl-posts{grid-template-columns:1fr;gap:40px}.cl-search,.cl-search input{width:100%}.cl-tools{align-items:stretch}}
+</style>
 
 <%- include('partials/page-top', { key: 'column' }) %>
-<section class="u-intro">
-    <div class="container mx-auto text-center">
-        <p class="text-sm mb-3">
-            <a href="/column" class="text-[#1B6E8A] hover:underline"><%= en ? 'Unique Column' : '유니크 칼럼' %></a>
-            <span class="text-gray-400 mx-1">›</span>
-            <span class="text-gray-600"><%= name %></span>
-        </p>
-        <h1 class="section-title text-4xl md:text-5xl font-bold mb-8 text-[#0F172A]"><%= name %></h1>
-        <p class="text-lg text-[#2F3B40]">
-            <%= en ? `${total} posts · newest first` : `전체 ${total}개 · 최신 글부터` %>
-        </p>
+<div class="cl-body">
+    <div class="cl-tools">
+        <div>
+            <h1><%= name %></h1>
+            <% if (q) { %>
+            <p><% if (en) { %>Results for <b>“<%= q %>”</b>: <%= total %><% } else { %><b>‘<%= q %>’</b> 검색 결과 <%= total %>개<% } %></p>
+            <% } else if (category) { %>
+            <p><%= en ? `${total} posts · newest first` : `전체 ${total}개 · 최신 글부터` %></p>
+            <% } else { %>
+            <p><%= en ? 'Practical patent, trademark and design insights, written by our patent attorney.' : '사업에 바로 쓰는 특허·상표·디자인 이야기를 이준혁 변리사가 직접 씁니다.' %></p>
+            <% } %>
+        </div>
+        <form class="cl-search" role="search" action="<%= base %>" method="get">
+            <label for="cl-q" style="position:absolute;left:-9999px"><%= en ? 'Search columns' : '칼럼 검색' %></label>
+            <input id="cl-q" name="q" value="<%= q %>" placeholder="<%= en ? 'Search columns' : '칼럼 검색' %>">
+            <button type="submit" aria-label="<%= en ? 'Search' : '검색' %>"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
+        </form>
     </div>
-</section>
 
-<section class="py-16" style="background-color: <%= category.bgColor %>;">
-    <div class="container mx-auto">
-        <!-- 분류 이동 -->
-        <div class="flex flex-wrap justify-center gap-2 mb-12">
-            <% categories.forEach(c => { %>
-                <a href="/column/<%= c.id %>" class="cat-tab <%= c.id === category.id ? 'active' : '' %>"><%= en ? c.titleEn : c.title %></a>
-            <% }) %>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <% if (posts.length) { %>
-                <% posts.forEach(post => { %>
-                    <%- include('partials/column-card', { post, lang }) %>
-                <% }) %>
-            <% } else { %>
-                <p class="col-span-full text-center text-gray-500"><%= en ? 'No posts in this category yet.' : '해당 분류의 글이 아직 없습니다.' %></p>
-            <% } %>
-        </div>
-
-        <% if (totalPages > 1) { %>
-        <nav class="pager flex flex-wrap justify-center items-center gap-2 mt-14" aria-label="<%= en ? 'Pages' : '페이지' %>">
-            <% if (page > 1) { %>
-                <a href="<%= pageUrl(page - 1) %>" rel="prev">‹ <%= en ? 'Newer' : '최신 글' %></a>
-            <% } else { %>
-                <span class="disabled">‹ <%= en ? 'Newer' : '최신 글' %></span>
-            <% } %>
-            <% pages.forEach(p => { %>
-                <% if (p === '…') { %>
-                    <span class="disabled">…</span>
-                <% } else if (p === page) { %>
-                    <span class="current" aria-current="page"><%= p %></span>
-                <% } else { %>
-                    <a href="<%= pageUrl(p) %>"><%= p %></a>
-                <% } %>
-            <% }) %>
-            <% if (page < totalPages) { %>
-                <a href="<%= pageUrl(page + 1) %>" rel="next"><%= en ? 'Older' : '이전 글' %> ›</a>
-            <% } else { %>
-                <span class="disabled"><%= en ? 'Older' : '이전 글' %> ›</span>
-            <% } %>
-        </nav>
-        <% } %>
-
-        <div class="text-center mt-12">
-            <a href="/column" class="text-sm text-[#1B6E8A] hover:underline">← <%= en ? 'Back to Unique Column' : '칼럼 메인으로' %></a>
-        </div>
+    <% if (posts.length) { %>
+    <div class="cl-posts">
+        <% posts.forEach(post => {
+            const linked = en ? post.enInternal : true;
+            const no = post.internal ? noOf(post.url) : null;
+            const thumb = no ? `/column/${no}/thumbnail${en ? '-en' : ''}.jpg` : null;
+            const fallback = no && en ? `/column/${no}/thumbnail.jpg` : '';
+        %>
+        <<%= linked ? 'a' : 'div' %> class="cl-post"<% if (linked) { %> href="<%= post.href %>"<%- post.internal ? '' : ' target="_blank" rel="noopener noreferrer"' %><% } %>>
+            <div class="cl-thumb">
+                <div class="cl-ph" aria-hidden="true"><small>UNIC COLUMN</small><strong><%= post.title %></strong></div>
+                <% if (thumb) { %><img src="<%= thumb %>" alt="" loading="lazy"<% if (fallback) { %> data-fb="<%= fallback %>"<% } %> onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else{this.remove()}"><% } %>
+            </div>
+            <span class="cl-cat"><%= catName(post.category) %></span>
+            <b><%= post.title %></b>
+            <% if (post.published_on) { %><time datetime="<%= post.published_on %>"><%= String(post.published_on).replace(/-/g, '.') %></time><% } %>
+        </<%= linked ? 'a' : 'div' %>>
+        <% }) %>
     </div>
-</section>
+    <% } else { %>
+    <p class="cl-empty"><%= q ? (en ? 'No posts match your search.' : '검색어와 맞는 글이 없습니다.') : (en ? 'No posts in this category yet.' : '해당 분류의 글이 아직 없습니다.') %>
+        <% if (q) { %><br><a href="<%= base %>"><%= en ? 'See all posts' : '전체 글 보기' %></a><% } %></p>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+    <nav class="cl-pager" aria-label="<%= en ? 'Pages' : '페이지' %>">
+        <% if (page > 1) { %><a href="<%= pageUrl(page - 1) %>" rel="prev" aria-label="<%= en ? 'Previous page' : '이전 페이지' %>">‹</a><% } else { %><span class="off">‹</span><% } %>
+        <% pages.forEach(p => { %>
+            <% if (p === '…') { %><span class="off">…</span>
+            <% } else if (p === page) { %><span class="on" aria-current="page"><%= p %></span>
+            <% } else { %><a href="<%= pageUrl(p) %>"><%= p %></a><% } %>
+        <% }) %>
+        <% if (page < totalPages) { %><a href="<%= pageUrl(page + 1) %>" rel="next" aria-label="<%= en ? 'Next page' : '다음 페이지' %>">›</a><% } else { %><span class="off">›</span><% } %>
+    </nav>
+    <% } %>
+</div>
 
 <%- include('partials/footer') %>

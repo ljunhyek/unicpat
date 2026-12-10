@@ -146,52 +146,55 @@ async function loadColumnPosts(lang) {
     return withColumnLinks(posts);
 }
 
-router.get('/column', async (req, res) => {
+// 칼럼 목록 화면 (전체 또는 분류별) — 썸네일 카드 12개씩, 제목 검색(?q=), 페이지 번호(?page=)
+async function renderColumnList(req, res, next, category) {
+    const en = res.locals.lang === 'en';
+    const q = String(req.query.q || '').trim().slice(0, 50);
+    let all = [];
     try {
-        const posts = await loadColumnPosts(res.locals.lang);
-        res.render('column', {
-            title: '유니크 칼럼 | 변리사가 쓰는 특허·상표·디자인 실무 정보',
-            titleEn: 'Unique Column: Korean Patent & Trademark Insights',
-            descriptionEn: 'Practical, expert articles on intellectual property in Korea: patents, trademarks and designs, AI patents, overseas filing and more.',
-            description: '이준혁 변리사가 쓰는 유니크 칼럼. 특허 출원, 상표·디자인 등록, 지식재산 전략, AI 특허, 해외 출원, 정부지원사업까지 인천 지역 기업과 창업자에게 필요한 지식재산 실무 정보를 쉽게 정리합니다.',
-            posts,
-            categories: COLUMN_CATEGORIES
-        });
-    } catch (err) {
-        console.error('Column page error:', err);
-        res.render('column', { title: '유니크 칼럼', description: '', posts: [], categories: COLUMN_CATEGORIES });
-    }
-});
-
-// 분류별 전체 칼럼 목록 (12개씩 페이지로 나눔, 새 글이 앞에 쌓임)
-router.get('/column/:cat(strategy|patent|trademark)', async (req, res, next) => {
-    const category = COLUMN_CATEGORIES.find(c => c.id === req.params.cat);
-    try {
-        const all = (await loadColumnPosts(res.locals.lang)).filter(p => p.category === category.id);
-        const totalPages = Math.max(1, Math.ceil(all.length / COLUMN_PAGE_SIZE));
-        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-        if (page > totalPages) return next();
-        // 2페이지부터는 페이지마다 다른 주소로 검색엔진에 알림
-        if (page > 1) res.locals.canonicalUrl += `?page=${page}`;
-        const en = res.locals.lang === 'en';
-        const name = en ? category.titleEn : category.title;
-        res.render('column-list', {
-            title: `${name}${page > 1 ? (en ? ` (Page ${page})` : ` (${page}페이지)`) : ''} - ${en ? 'Unique Column by a Korean Patent Attorney' : '변리사가 쓰는 유니크 칼럼'}`,
-            description: en
-                ? `All Unique Column posts on ${name}, newest first: practical articles on Korean IP by a patent attorney at Unic Patent Firm, Incheon.`
-                : `유니크 특허사무소 이준혁 변리사의 '${name}' 칼럼 전체 목록입니다. 인천 청라 유니크 특허사무소 변리사가 인천 지역 기업과 창업자에게 필요한 실무 정보를 최신 글부터 차례로 정리했습니다.`,
-            category,
-            categories: COLUMN_CATEGORIES,
-            posts: all.slice((page - 1) * COLUMN_PAGE_SIZE, page * COLUMN_PAGE_SIZE),
-            total: all.length,
-            page,
-            totalPages
-        });
+        all = await loadColumnPosts(res.locals.lang);
     } catch (err) {
         console.error('Column list error:', err);
-        next(err);
+        if (category) return next(err);
     }
-});
+    if (category) all = all.filter(p => p.category === category.id);
+    if (q) {
+        const needle = q.toLowerCase();
+        all = all.filter(p => [p.title, p.title_en].some(t => t && t.toLowerCase().includes(needle)));
+    }
+    const totalPages = Math.max(1, Math.ceil(all.length / COLUMN_PAGE_SIZE));
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    if (page > totalPages) return next();
+    // 2페이지부터는 페이지마다 다른 주소로 검색엔진에 알림
+    if (page > 1 && !q) res.locals.canonicalUrl += `?page=${page}`;
+    const name = category ? (en ? category.titleEn : category.title) : '';
+    const pageNote = page > 1 ? (en ? ` (Page ${page})` : ` (${page}페이지)`) : '';
+    res.render('column-list', {
+        title: category
+            ? `${name}${pageNote} - ${en ? 'Unique Column by a Korean Patent Attorney' : '변리사가 쓰는 유니크 칼럼'}`
+            : `유니크 칼럼${pageNote} | 변리사가 쓰는 특허·상표·디자인 실무 정보`,
+        titleEn: category ? undefined : `Unique Column${pageNote}: Korean Patent & Trademark Insights`,
+        descriptionEn: category ? undefined : 'Practical, expert articles on intellectual property in Korea: patents, trademarks and designs, AI patents, overseas filing and more.',
+        description: category
+            ? (en
+                ? `All Unique Column posts on ${name}, newest first: practical articles on Korean IP by a patent attorney at Unic Patent Firm, Incheon.`
+                : `유니크 특허사무소 이준혁 변리사의 '${name}' 칼럼 전체 목록입니다. 인천 청라 유니크 특허사무소 변리사가 인천 지역 기업과 창업자에게 필요한 실무 정보를 최신 글부터 차례로 정리했습니다.`)
+            : '이준혁 변리사가 쓰는 유니크 칼럼. 특허 출원, 상표·디자인 등록, 지식재산 전략, AI 특허, 해외 출원, 정부지원사업까지 인천 지역 기업과 창업자에게 필요한 지식재산 실무 정보를 쉽게 정리합니다.',
+        category,
+        categories: COLUMN_CATEGORIES,
+        posts: all.slice((page - 1) * COLUMN_PAGE_SIZE, page * COLUMN_PAGE_SIZE),
+        total: all.length,
+        page,
+        totalPages,
+        q
+    });
+}
+
+router.get('/column', (req, res, next) => renderColumnList(req, res, next, null));
+
+// 분류별 전체 칼럼 목록
+router.get('/column/:cat(strategy|patent|trademark)', (req, res, next) =>
+    renderColumnList(req, res, next, COLUMN_CATEGORIES.find(c => c.id === req.params.cat)));
 
 // 칼럼 글 페이지: 블로그 글의 요약 + 블로그 전체 글 링크 (관리자가 요약을 '공개'한 글만)
 router.get('/column/:no(\\d+)', async (req, res, next) => {
