@@ -11,8 +11,144 @@
         { en: 'Fees', ko: '비용 안내', koT: '단계별 대리인 수수료와 관납료, 감면 방법', enH: 'Fees', enT: 'Attorney and official fees at each step, and how to get reductions', href: '/price' },
         { en: 'Incheon Office', ko: '인천 지역 상담', koT: '청라 방문 상담 예약, 송도·남동·검단 기업 상담', href: '/incheon', koOnly: true }
     ].filter(x => !(en && x.koOnly));
+    const mSvc = [
+        { no: '01', en: 'Patents', ko: '특허 · 실용신안', koT: '선행기술 검토, 청구항 설계, 국내외 출원과 심사 대응', enH: 'Patents', enT: 'Prior-art review, claim drafting, filing and examination responses', href: '/patent', img: 'services' },
+        { no: '02', en: 'Trademarks', ko: '상표', koT: '상호·브랜드·로고의 유사 상표 검토와 지정상품 선정', enH: 'Trademarks', enT: 'Similarity searches for names, brands and logos', href: '/trademark', img: 'about' },
+        { no: '03', en: 'Designs', ko: '디자인', koT: '제품 외관과 패키지 보호, 도면 검토와 출원', enH: 'Designs', enT: 'Protecting product appearance and packaging', href: '/design', img: 'column' },
+        { no: '04', en: 'Startups', ko: '스타트업 IP 전략', koT: '출시 일정에 맞춘 권리화와 정부지원사업 연계', enH: 'Startup IP Strategy', enT: 'Filing plans built around your launch and support programs', href: '/startup', img: 'gov' },
+        { no: '05', en: 'IP Disputes', ko: 'IP 분쟁 대응', koT: '경고장 검토, 침해·무효 분석과 심판 대응', enH: 'IP Disputes', enT: 'Warning letters, infringement and invalidity analysis, trials', href: '/dispute-transfer', img: 'contact' },
+        { no: '06', en: 'Fees', ko: '비용 안내', koT: '단계별 수수료와 관납료, 감면받는 방법까지 한눈에', enH: 'Fees', enT: 'Attorney and official fees at each step, and reductions', href: '/price' }
+    ];
+    const clients = en ? ['Samsung Electronics','SAIT','Cheil Industries','Hyosung','KAIST','GIST','Sogang Univ.'] : ['삼성전자','삼성종합기술원','제일모직','효성화학','KAIST','광주과학기술원','서강대'];
 %>
+<link rel="stylesheet" href="/css/home-mobile.css?v=20261211">
 
+<!-- ══ 모바일 전용 메인 (720px 이하) ══ -->
+<div class="m-home">
+    <section class="m-hero">
+        <div class="bg"></div>
+        <div class="tag">UNIC PATENT OFFICE · CHEONGNA</div>
+        <% if (en) { %>
+        <div class="title"><span class="ln"><span>Technology and brands,</span></span><span class="ln"><span><em>turned into rights.</em></span></span></div>
+        <p>Patent attorney Junhyeok Lee, with 20 years of experience, handles everything from consultation to registration.</p>
+        <% } else { %>
+        <div class="title"><span class="ln"><span>기술과 브랜드를</span></span><span class="ln"><span><em>사업의 권리로.</em></span></span></div>
+        <p>20년 경력 이준혁 대표 변리사가<br>상담부터 등록까지 직접 맡습니다.</p>
+        <% } %>
+        <div class="rot"><ul><% (en ? ['Patents · Utility models','Trademarks · Brands','Design registration','IP disputes · Warning letters','Patents · Utility models'] : ['특허 · 실용신안 출원','상표 · 브랜드 보호','디자인 등록','IP 분쟁 · 경고장 대응','특허 · 실용신안 출원']).forEach(t => { %><li><%= t %></li><% }) %></ul></div>
+        <div class="m-scroll"><i></i>SCROLL</div>
+    </section>
+
+    <section class="m-sec m-dark">
+        <div class="m-eye m-rv">Why Unic</div>
+        <h2 class="m-h2 m-rv m-d1"><%- en ? 'One attorney,<br>from start to finish.' : '한 사람의 변리사가<br>처음부터 끝까지.' %></h2>
+        <div class="m-nums m-rv m-d2">
+            <div><b data-count="20">20<sup><%= en ? 'yrs' : '년' %></sup></b><span><%= en ? 'Lead attorney experience' : '대표 변리사 경력' %></span></div>
+            <div><b data-count="24">24<sup><%= en ? 'h' : '시간' %></sup></b><span><%= en ? 'Email reply time' : '메일 문의 답변' %></span></div>
+            <div><b data-count="1">1<sup>:1</sup></b><span><%= en ? 'Advice from the lead attorney' : '대표 변리사 직접 상담' %></span></div>
+            <div><b>0<sup><%= en ? 'KRW' : '원' %></sup></b><span><%= en ? 'First consultation' : '첫 상담 비용' %></span></div>
+        </div>
+        <div class="m-marq m-rv" aria-hidden="true"><div><% clients.concat(clients).forEach(n => { %><span><%= n %></span><% }) %></div></div>
+        <p class="m-marq-cap m-rv"><%= en ? 'Companies and institutes we have filed for' : '출원을 맡아 온 기업 · 기관' %>: <%= clients.join(', ') %></p>
+    </section>
+
+    <section class="m-sec">
+        <div class="m-svc-head">
+            <div><div class="m-eye m-rv">IP Services</div><h2 class="m-h2 m-rv m-d1"><%= en ? 'Our Services' : '업무 분야' %></h2></div>
+            <div class="m-svc-ctl m-rv"><b id="m-cur">01</b> / <%= String(mSvc.length).padStart(2, '0') %></div>
+        </div>
+        <div class="m-rail" id="m-rail">
+            <% mSvc.forEach(x => { %>
+            <a class="m-card<%= x.img ? '' : ' plain' %>" href="<%= x.href %>"><% if (x.img) { %><div class="im" style="background-image:url(/images/redesign/<%= x.img %>.webp)"></div><% } %><span class="no"><%= x.no %></span><span class="en"><%= x.en %></span><h3><%= en ? x.enH : x.ko %></h3><p><%= en ? x.enT : x.koT %></p><span class="go">→</span></a>
+            <% }) %>
+        </div>
+        <div class="m-prog"><i id="m-prog"></i></div>
+    </section>
+
+    <section class="m-att">
+        <div class="ph m-rv" role="img" aria-label="<%= en ? 'Patent attorney Junhyeok Lee' : '이준혁 대표 변리사' %>"></div>
+        <div class="tx">
+            <div class="m-eye m-rv">Patent Attorney</div>
+            <blockquote class="m-rv m-d1"><%- en ? 'To design the right scope of rights,<br>we first understand<br>your product and business.' : '제품과 사업을 먼저 이해해야<br>권리 범위를 제대로<br>설계할 수 있습니다.' %></blockquote>
+            <div class="who m-rv m-d2"><b><%= en ? 'Junhyeok Lee' : '이준혁' %></b><%= en ? 'Lead patent attorney' : '대표 변리사' %></div>
+            <ul class="m-career m-rv m-d3">
+                <% if (en) { %>
+                <li><span>Career</span>20 years of filings for large companies and research institutes</li>
+                <li><span>Startup</span>Founded a company and took part in support programs</li>
+                <li><span>Service</span>Built ipbot1.com for patent annuity lookups</li>
+                <% } else { %>
+                <li><span>경력</span>대기업·연구기관 특허 출원 20년</li>
+                <li><span>창업</span>직접 창업과 정부지원사업 경험</li>
+                <li><span>서비스</span>특허 연차료 조회 ipbot1.com 개발</li>
+                <% } %>
+            </ul>
+            <a class="m-link" href="/about"><%= en ? 'About Unique →' : '사무소 소개 보기 →' %></a>
+        </div>
+    </section>
+
+    <section class="m-sec">
+        <div class="m-eye m-rv">How we work</div>
+        <h2 class="m-h2 m-rv m-d1"><%- en ? 'How Unic<br>works' : '유니크가<br>일하는 방식' %></h2>
+        <div class="m-stack">
+            <% (en ? [
+                ['One attorney from start to finish', 'Consultation, prior-art search, drafting and examination responses are all handled by the lead attorney.'],
+                ['Registrability checked first', 'We search prior art and tell you what to strengthen before filing.'],
+                ['Plans that fit support programs', 'We time your filings to the application windows of government support programs.'],
+                ['Annuities managed after grant', 'Our own ipbot1.com reminds you before each deadline.']
+            ] : [
+                ['대표 변리사가 처음부터 끝까지', '상담, 선행조사, 명세서 작성, 심사 대응까지 한 사람이 맡습니다.'],
+                ['등록 가능성부터 확인', '선행기술을 조사해 보완할 점을 출원 전에 먼저 알려 드립니다.'],
+                ['지원사업 일정에 맞춘 계획', 'IP나래, IP디딤돌 등 신청 시기에 맞춰 출원 시점을 정합니다.'],
+                ['등록 후 연차료까지 관리', '직접 만든 ipbot1.com으로 마감 전에 미리 알려 드립니다.']
+            ]).forEach((w, i) => { %>
+            <div class="m-st<%= i === 3 ? ' hl' : '' %>"><div class="n">0<%= i + 1 %></div><h3><%= w[0] %></h3><p><%= w[1] %></p></div>
+            <% }) %>
+        </div>
+    </section>
+
+    <section class="m-sec m-ins">
+        <div class="m-eye m-rv">IP Insights</div>
+        <h2 class="m-h2 m-rv m-d1"><%- en ? 'IP insights<br>worth knowing' : '알아 두면 돈이 되는<br>특허 이야기' %></h2>
+        <div class="m-tabs m-rv m-d2" id="m-tabs">
+            <button type="button" class="on" data-t="0" data-more="/column"><%= en ? 'Columns' : '칼럼' %></button>
+            <% if (!en || govProjects.length) { %><button type="button" data-t="1" data-more="/gov-support"><%= en ? 'Support Programs' : '정부지원사업' %></button><% } %>
+            <% if (newsletters.length) { %><button type="button" data-t="2" data-more="/newsletter"><%= en ? 'Newsletter' : '뉴스레터' %></button><% } %>
+        </div>
+        <ul class="m-posts" data-p="0">
+            <% posts.slice(0, 4).forEach(post => { const link = en ? post.enInternal : true; %>
+            <li><a href="<%= link ? post.href : '/column' %>"<%- !en && !post.internal ? ' target="_blank" rel="noopener noreferrer"' : '' %>><span class="th"><%= catName(post.category) %></span><div><b><%= post.title %></b><small><%= catName(post.category) %></small></div></a></li>
+            <% }) %>
+            <% if (!posts.length) { %><li class="empty"><%= en ? 'Columns will appear here soon.' : '곧 새 칼럼이 올라옵니다.' %></li><% } %>
+        </ul>
+        <ul class="m-posts" data-p="1" hidden>
+            <% govProjects.slice(0, 4).forEach(project => { %>
+            <li><a href="<%= project.url %>" target="_blank" rel="noopener noreferrer"><span class="th"><%- en ? 'Support' : '지원<br>사업' %></span><div><b><%= project.title %></b><small><%= en ? 'Application period' : '신청기간' %> <%= project.period %></small></div></a></li>
+            <% }) %>
+            <% if (!govProjects.length) { %><li class="empty">지금 모집 중인 사업을 정리하고 있습니다.</li><% } %>
+        </ul>
+        <ul class="m-posts" data-p="2" hidden>
+            <% newsletters.slice(0, 4).forEach(item => { %>
+            <li><a href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><span class="th">NEWS<br>LETTER</span><div><b><%= item.title %></b><small><%= item.date %></small></div></a></li>
+            <% }) %>
+        </ul>
+        <a class="m-more" id="m-more" href="/column"><%= en ? 'See all →' : '전체 보기 →' %></a>
+    </section>
+
+    <section class="m-sec m-dark m-ipbot">
+        <div class="glow"></div>
+        <div class="m-eye m-rv">ipbot1.com</div>
+        <h2 class="m-h2 m-rv m-d1"><%- en ? 'Your patent annuities,<br>no sign-up needed.' : '내 특허 연차료,<br>회원가입 없이 바로.' %></h2>
+        <p class="m-lead m-rv m-d2"><%= en ? 'Enter your business registration number or applicant code to see whether annuities are paid and when they are due, using the latest KIPO data.' : '사업자번호나 특허고객번호만 넣으면 연차료 납부 여부와 마감일을 특허청 최신 데이터로 확인합니다.' %></p>
+        <div class="m-look m-rv m-d3">
+            <div class="box"><%= en ? 'Business no. / Applicant code' : '사업자번호 / 특허고객번호' %></div>
+            <a href="https://www.ipbot1.com" target="_blank" rel="noopener"><%= en ? 'Look up ↗' : '조회하러 가기 ↗' %></a>
+            <div class="m-chips"><span><%= en ? 'Annuity paid · due date' : '연차료 납부·마감일' %></span><span><%= en ? 'Application status' : '출원 진행 상태' %></span><span><%= en ? 'Full-text PDF' : '전문 PDF' %></span></div>
+        </div>
+    </section>
+</div>
+
+<!-- ══ PC 메인 (모바일에서는 숨김) ══ -->
+<div class="pc-home">
 <!-- 첫 화면 -->
 <section class="u-hero">
     <div class="u-wrap">
@@ -140,6 +276,8 @@
         </div>
     </div>
 </section>
+</div>
+<!-- ══ PC 메인 끝 — 아래 FAQ·상담 신청은 PC·모바일 공통 ══ -->
 
 <!-- 인천 특허사무소 자주 묻는 질문 -->
 <%
@@ -240,5 +378,65 @@ Purpose: Processing consultation requests · Items: Name, phone, email · Retent
         </div>
     </div>
 </section>
+
+<!-- 모바일 하단 고정 상담바 (첫 화면을 지나면 올라옴) -->
+<nav class="m-dock" id="m-dock" aria-label="<%= en ? 'Quick contact' : '빠른 상담' %>">
+    <a class="kakao" href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3C1E1E" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.78 1.86 5.21 4.66 6.59l-.95 3.47c-.08.3.26.54.52.37l4.13-2.73c.54.07 1.09.11 1.64.11 5.52 0 10-3.48 10-7.81S17.52 3 12 3z"/></svg><%= en ? 'Kakao' : '카톡상담' %></a>
+    <a href="tel:032-288-7960"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><%= en ? 'Call' : '전화상담' %></a>
+    <a class="main" href="#contact"><%= en ? 'Free consultation' : '무료 상담 신청' %></a>
+</nav>
+<script>
+(function () {
+    var mq = window.matchMedia('(max-width:720px)');
+    var head = document.querySelector('.u-head'), mnav = document.getElementById('u-mnav'), dock = document.getElementById('m-dock');
+    function onScroll() {
+        if (!mq.matches) return;
+        var past = window.scrollY > window.innerHeight * 0.5;
+        head.classList.toggle('solid', past || !mnav.hasAttribute('hidden'));
+        dock.classList.toggle('show', past);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    document.querySelector('.u-menu-btn').addEventListener('click', function () { setTimeout(onScroll, 0); });
+    onScroll();
+
+    // 화면에 들어오면 나타나기 + 숫자 올라가기
+    function count(el) {
+        var t = +el.dataset.count, sup = el.querySelector('sup').outerHTML, s = null;
+        function step(ts) { s = s || ts; var p = Math.min((ts - s) / 1400, 1); el.innerHTML = Math.round(t * (1 - Math.pow(1 - p, 3))) + sup; if (p < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+    }
+    var els = document.querySelectorAll('.m-rv');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); }
+    else {
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('in');
+                e.target.querySelectorAll('[data-count]').forEach(count);
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.15 });
+        els.forEach(function (el) { io.observe(el); });
+    }
+
+    // 업무 카드 넘김 표시
+    var rail = document.getElementById('m-rail'), cur = document.getElementById('m-cur'), prog = document.getElementById('m-prog');
+    rail.addEventListener('scroll', function () {
+        var max = rail.scrollWidth - rail.clientWidth, p = max ? rail.scrollLeft / max : 0, n = rail.children.length;
+        prog.style.width = (12 + p * 88) + '%';
+        cur.textContent = String(Math.min(n - 1, Math.round(p * (n - 1))) + 1).padStart(2, '0');
+    }, { passive: true });
+
+    // 칼럼 · 지원사업 · 뉴스레터 탭
+    var more = document.getElementById('m-more');
+    document.querySelectorAll('#m-tabs button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('#m-tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+            document.querySelectorAll('.m-posts').forEach(function (p) { p.hidden = p.dataset.p !== b.dataset.t; });
+            more.href = b.dataset.more;
+        });
+    });
+})();
+</script>
 
 <%- include('partials/footer') %>
