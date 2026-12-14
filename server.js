@@ -80,10 +80,8 @@ const NO_PAGE_CACHE_RE = /^\/(admin|api|unsubscribe|set-lang|nl)(\/|$)/;
 function tagPageCache(res) {
     try {
         Promise.resolve(addCacheTag(PAGE_CACHE_TAG)).catch(err => console.error('Page cache tag error:', err && err.message));
-        res.setHeader('X-Page-Tag', 'ok');
     } catch (err) {
         console.error('Page cache tag error:', err && err.message);
-        res.setHeader('X-Page-Tag', 'failed: ' + String(err && err.message).replace(/[^\x20-\x7e]/g, '').slice(0, 120));
     }
 }
 app.use((req, res, next) => {
@@ -103,7 +101,9 @@ app.use((req, res, next) => {
 // 관리자 화면·예약 작업에서 내용을 바꾸면(GET 이외 요청 성공, 예약 작업 실행) CDN에 보관한 페이지를 지움
 function purgePages(req, res, next) {
     res.on('finish', () => {
-        const changed = req.baseUrl === '/api/cron' || req.method !== 'GET';
+        // 관리자 화면은 로그인한 상태의 저장만 (아무나 로그인 화면에 POST해서 보관분을 지우지 못하게)
+        const changed = req.baseUrl === '/api/cron'
+            || (req.method !== 'GET' && !!(req.signedCookies && req.signedCookies.sb_access_token));
         if (changed && res.statusCode < 400) {
             try {
                 waitUntil(Promise.resolve(dangerouslyDeleteByTag(PAGE_CACHE_TAG)).catch(err => console.error('Page cache purge error:', err && err.message)));
