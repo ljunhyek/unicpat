@@ -98,7 +98,8 @@ router.get('/', async (req, res) => {
         posts = withColumnLinks(posts);
         // 뉴스레터·정부지원사업 목록: 영어 화면은 제목만 번역 (본문 페이지는 한국어)
         let homeNewsletters = viewableNewsletters(newsletters).slice(0, 4);
-        let homeProjects = currentByDeadline(projRes.data || []).slice(0, 4);
+        let homeProjects = currentByDeadline(projRes.data || []).slice(0, 4)
+            .map(p => ({ ...p, daysLeft: daysLeft(p.period) })); // PC 메인의 마감 D-day 표시
         if (lang === 'en') [homeNewsletters, homeProjects] = await Promise.all([translatePostTitles(homeNewsletters), translatePostTitles(homeProjects)]);
 
         res.render('index', {
