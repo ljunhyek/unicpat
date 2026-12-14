@@ -12,7 +12,8 @@ const pageRoutes = require('./routes/pages');
 const adminRoutes = require('./routes/admin');
 const cronRoutes = require('./routes/cron');
 const webhookRoutes = require('./routes/webhooks');
-const { trackPageView } = require('./lib/analytics');
+const { recordPageView } = require('./lib/analytics');
+const { addCacheTag, dangerouslyDeleteByTag, waitUntil } = require('@vercel/functions');
 const { hasEnPage, enPath, localizeLinks } = require('./lib/i18n');
 
 const app = express();
@@ -64,6 +65,41 @@ app.use((req, res, next) => {
     next();
 });
 
+// 공개 페이지 HTML을 Vercel CDN에 보관 → 같은 페이지를 다시 요청해도 서버 함수가 다시 만들지 않음
+// (Fast Origin Transfer·함수 실행 횟수 절약. 로봇이 같은 페이지를 반복해 가져가도 CDN에서 나감)
+// - 관리자 화면에서 무엇이든 저장하면(아래 purgePages) 보관분을 지우므로 바로 반영됨
+// - 그 밖의 변경(직접 DB 수정 등)은 늦어도 PAGE_CACHE_SECONDS 뒤 반영
+// - 정상(200)·없는 페이지(404) 응답만 보관. 라우트가 직접 Cache-Control을 정했거나 쿠키를 심는 응답은 그대로 둠
+// - 방문 통계는 페이지 대신 /js/pv.js → /api/pv 로 기록 (lib/analytics.js)
+const PAGE_CACHE_SECONDS = 3600;
+const PAGE_CACHE = `public, max-age=0, s-maxage=${PAGE_CACHE_SECONDS}, stale-while-revalidate=86400`;
+const PAGE_CACHE_TAG = 'pages';
+const NO_PAGE_CACHE_RE = /^\/(admin|api|unsubscribe|set-lang|nl)(\/|$)/;
+app.use((req, res, next) => {
+    if ((req.method !== 'GET' && req.method !== 'HEAD') || NO_PAGE_CACHE_RE.test(req.originalUrl)) return next();
+    const writeHead = res.writeHead;
+    res.writeHead = function (...args) {
+        const status = typeof args[0] === 'number' ? args[0] : res.statusCode;
+        if ((status === 200 || status === 404) && !res.getHeader('Cache-Control') && !res.getHeader('Set-Cookie')) {
+            res.setHeader('Cache-Control', PAGE_CACHE);
+            addCacheTag(PAGE_CACHE_TAG).catch(() => {});
+        }
+        return writeHead.apply(this, args);
+    };
+    next();
+});
+
+// 관리자 화면·예약 작업에서 내용을 바꾸면(GET 이외 요청 성공, 예약 작업 실행) CDN에 보관한 페이지를 지움
+function purgePages(req, res, next) {
+    res.on('finish', () => {
+        const changed = req.baseUrl === '/api/cron' || req.method !== 'GET';
+        if (changed && res.statusCode < 400) {
+            waitUntil(dangerouslyDeleteByTag(PAGE_CACHE_TAG).catch(err => console.error('Page cache purge error:', err.message)));
+        }
+    });
+    next();
+}
+
 // 정적 파일 (CSS, JS, 이미지)을 제공하기 위한 미들웨어
 // redirect: false — public/newsletter 폴더가 있어도 /newsletter 주소가 /newsletter/ 로 돌지 않고 바로 페이지로 가도록
 // Cache-Control — Vercel CDN이 파일을 30일 보관(s-maxage)해서, 같은 이미지를 요청마다 서버 함수에서 다시 내보내지 않음
@@ -87,18 +123,21 @@ app.use(cookieParser(process.env.COOKIE_SECRET || 'default-cookie-secret'));
 
 
 // 예약 작업 (Vercel Cron) — 방문 통계에 잡히지 않도록 먼저 연결
-app.use('/api/cron', cronRoutes);
+app.use('/api/cron', purgePages, cronRoutes);
 
-// 방문 통계 기록 (관리자 페이지 '방문 통계' 탭에서 확인)
-app.use(trackPageView);
+// 방문 통계 기록 (페이지의 /js/pv.js가 호출. 관리자 페이지 '방문 통계' 탭에서 확인)
+app.post('/api/pv', recordPageView);
 
 // 페이지 라우트 사용
 app.use('/', pageRoutes);
 // 관리자 라우트 사용
-app.use('/admin', adminRoutes);
+app.use('/admin', purgePages, adminRoutes);
 
 // 404 에러 처리
+// /wp-login.php, /.env 같은 해킹 시도·없는 파일 요청에는 짧은 글자만 보냄 (페이지 전체를 보내지 않아 전송량 절약)
+const FILE_LIKE_RE = /\.[a-z0-9]{1,5}$|^\/(\.|wp-|cgi-bin)/i;
 app.use((req, res) => {
+    if (FILE_LIKE_RE.test(req.path)) return res.status(404).type('text').send('Not Found');
     res.status(404).render('404', { title: '페이지를 찾을 수 없습니다' });
 });
 

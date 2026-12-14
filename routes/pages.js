@@ -73,6 +73,9 @@ function sendNewsletterHtml(res, subject, html) {
         .replace(/<title>[\s\S]*?<\/title>/gi, '')
         // 지난 뉴스레터 본문의 큰 이미지는 홈페이지에서 볼 때 WebP로 (Vercel 전송량 절약)
         .replace(/\/(?:newsletter|images)\/[^"'\s)]+\.(?:png|jpe?g)/gi, src => OPTIMIZED_IMAGES[src] || src);
+    // 방문 통계 스크립트 (/js/pv.js)
+    const pv = '<script src="/js/pv.js" defer></script>';
+    body = /<\/body>/i.test(body) ? body.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${pv}</body>`) : body + pv;
     if (/<html[\s>]/i.test(body)) {
         body = /<\/head>/i.test(body) ? body.replace(/<\/head>/i, `${head}</head>`) : body.replace(/<html[^>]*>/i, m => `${m}<head>${head}</head>`);
         return res.type('html').send(body);
@@ -317,7 +320,7 @@ router.get('/newsletter/:id/img/:n(\\d+)', async (req, res, next) => {
     const { data } = await supabase.from('newsletters').select('html').eq('id', req.params.id).maybeSingle();
     const image = data && dataImages(data.html)[Number(req.params.n)];
     if (!image) return next();
-    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.set('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable');
     res.type(image.mime).send(Buffer.from(image.base64, 'base64'));
 });
 
