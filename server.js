@@ -75,6 +75,14 @@ const PAGE_CACHE_SECONDS = 3600;
 const PAGE_CACHE = `public, max-age=0, s-maxage=${PAGE_CACHE_SECONDS}, stale-while-revalidate=86400`;
 const PAGE_CACHE_TAG = 'pages';
 const NO_PAGE_CACHE_RE = /^\/(admin|api|unsubscribe|set-lang|nl)(\/|$)/;
+// 보관한 페이지에 'pages' 꼬리표를 붙임 (관리자 저장 때 한꺼번에 지우기 위함). 실패해도 페이지는 그대로 보냄
+function tagPageCache() {
+    try {
+        Promise.resolve(addCacheTag(PAGE_CACHE_TAG)).catch(err => console.error('Page cache tag error:', err && err.message));
+    } catch (err) {
+        console.error('Page cache tag error:', err && err.message);
+    }
+}
 app.use((req, res, next) => {
     if ((req.method !== 'GET' && req.method !== 'HEAD') || NO_PAGE_CACHE_RE.test(req.originalUrl)) return next();
     const writeHead = res.writeHead;
@@ -82,7 +90,7 @@ app.use((req, res, next) => {
         const status = typeof args[0] === 'number' ? args[0] : res.statusCode;
         if ((status === 200 || status === 404) && !res.getHeader('Cache-Control') && !res.getHeader('Set-Cookie')) {
             res.setHeader('Cache-Control', PAGE_CACHE);
-            addCacheTag(PAGE_CACHE_TAG).catch(() => {});
+            tagPageCache();
         }
         return writeHead.apply(this, args);
     };
@@ -94,7 +102,11 @@ function purgePages(req, res, next) {
     res.on('finish', () => {
         const changed = req.baseUrl === '/api/cron' || req.method !== 'GET';
         if (changed && res.statusCode < 400) {
-            waitUntil(dangerouslyDeleteByTag(PAGE_CACHE_TAG).catch(err => console.error('Page cache purge error:', err.message)));
+            try {
+                waitUntil(Promise.resolve(dangerouslyDeleteByTag(PAGE_CACHE_TAG)).catch(err => console.error('Page cache purge error:', err && err.message)));
+            } catch (err) {
+                console.error('Page cache purge error:', err && err.message);
+            }
         }
     });
     next();
