@@ -2,11 +2,12 @@
   등록 사례 카드 + 고객 후기 (메인 화면과 /cases 가 함께 씀). 데이터: lib/cases.js
   넘겨받는 값: cases(배열), reviews(배열), showMore(메인이면 true)
 %>
+<% const cEn = typeof lang !== 'undefined' && lang === 'en'; %>
 <section class="b-sec" id="cases">
     <div class="b-wrap">
         <div class="b-head">
-            <div><p class="b-eye">등록 사례</p><% const hTag = showMore ? "h2" : "h1"; %><<%= hTag %> class="b-h">“될까?” 하던 발명과 상표가 등록되기까지</<%= hTag %>><p class="b-lead">특허·상표·디자인, 무엇이 문제였고 어떻게 풀었고 결과가 어땠는지 보여 드립니다.</p></div>
-            <% if (showMore) { %><a class="b-more" href="/cases">사례 전체 보기 →</a><% } %>
+            <div><p class="b-eye"><%= cEn ? 'Registered Cases' : '등록 사례' %></p><% const hTag = showMore ? "h2" : "h1"; %><<%= hTag %> class="b-h"><%= cEn ? 'From “Will this work?” to a registered right' : '“될까?” 하던 발명과 상표가 등록되기까지' %></<%= hTag %>><p class="b-lead"><%= cEn ? 'Patents, trademarks and designs: what the problem was, how we solved it and how it turned out.' : '특허·상표·디자인, 무엇이 문제였고 어떻게 풀었고 결과가 어땠는지 보여 드립니다.' %></p></div>
+            <% if (showMore) { %><a class="b-more" href="/cases"><%= cEn ? 'See all cases →' : '사례 전체 보기 →' %></a><% } %>
         </div>
         <div class="b-grid b-cases">
             <% cases.forEach(c => { %>
@@ -14,11 +15,11 @@
                 <div class="b-case-tags"><span class="b-pill b-pill-ink"><%= c.kind %></span><span class="b-pill"><%= c.field %></span></div>
                 <h3><%= c.title %></h3>
                 <dl>
-                    <dt>문제</dt><dd><%= c.problem %></dd>
-                    <dt>해결</dt><dd><%= c.solve %></dd>
-                    <dt class="b-res">결과</dt><dd class="b-res"><%= c.result %><% if (c.regNo) { %> · 등록번호 <%= c.regNo %><% } %><% if (c.period) { %> · <%= c.period %><% } %></dd>
+                    <dt><%= cEn ? 'Problem' : '문제' %></dt><dd><%= c.problem %></dd>
+                    <dt><%= cEn ? 'Solution' : '해결' %></dt><dd><%= c.solve %></dd>
+                    <dt class="b-res"><%= cEn ? 'Result' : '결과' %></dt><dd class="b-res"><%= c.result %><% if (c.regNo) { %> · 등록번호 <%= c.regNo %><% } %><% if (c.period) { %> · <%= c.period %><% } %></dd>
                 </dl>
-                <% const href = c.slug ? "/cases/" + c.slug : c.link; if (href) { %><a class="b-case-link" href="<%= href %>"<%- href.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : "" %>>자세히 보기 →</a><% } %>
+                <% const href = c.slug ? "/cases/" + c.slug : c.link; if (href) { %><a class="b-case-link" href="<%= href %>"<%- href.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : "" %>><%= cEn ? 'Read the case →' : '자세히 보기 →' %></a><% } %>
             </article>
             <% }) %>
         </div>
@@ -27,13 +28,13 @@
 
 <section class="b-reviews" id="reviews">
     <div class="b-wrap">
-        <p class="b-eye" style="color:var(--accent-2)">고객 후기</p>
-        <h2>맡겨 본 대표님들의 이야기</h2>
+        <p class="b-eye" style="color:var(--accent-2)"><%= cEn ? 'Client Reviews' : '고객 후기' %></p>
+        <h2><%= cEn ? 'In our clients’ words' : '맡겨 본 대표님들의 이야기' %></h2>
         <div class="b-grid b-grid-3" style="margin-top:32px">
             <% reviews.forEach(r => { %>
             <figure class="b-review"><blockquote>“<%= r.quote %>”</blockquote><figcaption><%= r.who %></figcaption></figure>
             <% }) %>
         </div>
-        <p class="b-review-more"><a href="https://map.naver.com/p/entry/place/35886703" target="_blank" rel="noopener">네이버 플레이스 후기 보기 →</a></p>
+        <% if (!cEn) { %><p class="b-review-more"><a href="https://map.naver.com/p/entry/place/35886703" target="_blank" rel="noopener">네이버 플레이스 후기 보기 →</a></p><% } %>
     </div>
 </section>

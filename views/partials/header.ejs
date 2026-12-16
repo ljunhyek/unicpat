@@ -20,7 +20,7 @@
     <% if (googleVerification) { %><meta name="google-site-verification" content="<%= googleVerification %>"><% } %>
     <% if (naverVerification) { %><meta name="naver-site-verification" content="<%= naverVerification %>"><% } %>
     <meta property="og:type" content="<%= typeof ogType !== 'undefined' && ogType ? ogType : 'website' %>">
-    <meta property="og:site_name" content="유니크 특허사무소">
+    <meta property="og:site_name" content="<%= lang === 'en' ? 'Unic Patent Firm' : '유니크 특허사무소' %>">
     <% if (lang === 'en') { %>
     <meta property="og:title" content="<%= typeof titleEn !== 'undefined' ? titleEn : title %> - Unic Patent Firm">
     <% } else { %>
@@ -141,7 +141,7 @@
             <% } %>
             <% }) %>
             <div class="u-mnav-foot">
-                <a href="<%= langUrls.ko %>" class="<%= !isEn ? 'on' : '' %>">한국어</a>
+                <a href="<%= langUrls.ko %>" hreflang="ko" lang="ko" class="<%= !isEn ? 'on' : '' %>">한국어</a>
                 <a href="<%= langUrls.en || '/en' %>" class="<%= isEn ? 'on' : '' %>">English</a>
                 <a href="tel:032-288-7960" class="u-mnav-tel">032-288-7960</a>
             </div>

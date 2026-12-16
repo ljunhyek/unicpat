@@ -4,7 +4,7 @@ const { createAnonClient } = require('../lib/supabase');
 const { translatePostTitles } = require('../lib/translate');
 const { sortByDateDesc, currentByDeadline, daysLeft } = require('../lib/sort');
 const { UUID_RE, TEST_TOKEN, archiveHtml, sendSignupNotice } = require('../lib/newsletter-mailer');
-const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, parseFaq, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
+const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, koOnlyColumn, parseFaq, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
 const { dataImages } = require('../lib/newsletter-import');
 const { EN_PAGES, hasEnPage, enPath } = require('../lib/i18n');
 // 큰 PNG/JPG → 같은 해상도의 가벼운 WebP (원본 주소 → WebP 주소). 원본 파일은 이미 보낸 메일이 쓰므로 그대로 둠
@@ -87,15 +87,16 @@ function sendNewsletterHtml(res, subject, html) {
 router.get('/', async (req, res) => {
     try {
         const [colRes, newsletters, projRes] = await Promise.all([
-            supabase.from('columns').select(COLUMN_LIST_FIELDS).order('sort_order').limit(5),
+            supabase.from('columns').select(COLUMN_LIST_FIELDS).order('sort_order').limit(12),
             loadNewsletters(),
             supabase.from('gov_projects').select('*')
         ]);
 
         const lang = res.locals.lang;
         let posts = colRes.data || [];
-        if (lang === 'en') posts = await translatePostTitles(posts);
-        posts = withColumnLinks(posts);
+        // 영어 메인은 영어 글이 있는 칼럼만 (블로그로 나가는 링크 없이)
+        if (lang === 'en') posts = await translatePostTitles(withColumnLinks(posts).filter(p => p.enInternal).slice(0, 5));
+        posts = withColumnLinks(posts).slice(0, 5);
         // 뉴스레터·정부지원사업 목록: 영어 화면은 제목만 번역 (본문 페이지는 한국어)
         let homeNewsletters = viewableNewsletters(newsletters).slice(0, 4);
         let homeProjects = currentByDeadline(projRes.data || []).slice(0, 4)
@@ -105,14 +106,14 @@ router.get('/', async (req, res) => {
         res.render('index', {
             title: '유니크 특허사무소',
             titleEn: 'Patent & Trademark Attorney in Incheon, Korea',
-            descriptionEn: 'Unic Patent Firm in Cheongna, Incheon, Korea. A patent attorney with 20 years of experience handles patent, trademark and design filings and support programs.',
+            descriptionEn: 'Unic Patent Firm in Cheongna, Incheon, Korea. A patent attorney with 20 years of experience handles patent, trademark and design filings and IP disputes.',
             description: '인천 청라 유니크 특허사무소. 20년 경력 이준혁 변리사가 인천 서구·청라·송도·검단 기업과 스타트업의 특허·상표·디자인 출원부터 정부지원사업 연계, 아이디어 사업화까지 처음부터 끝까지 직접 상담합니다.',
             posts,
             categories: COLUMN_CATEGORIES,
             newsletters: homeNewsletters,
             govProjects: homeProjects,
-            caseList: require('../lib/cases').CASES.filter(c => !c.hideOnHome),
-            reviewList: require('../lib/cases').REVIEWS
+            caseList: require('../lib/cases').CASES.filter(c => !c.hideOnHome).map(c => lang === 'en' ? require('../lib/en').caseEn(c) : c),
+            reviewList: lang === 'en' ? require('../lib/en').reviewsEn(require('../lib/cases').REVIEWS) : require('../lib/cases').REVIEWS
         });
     } catch (err) {
         console.error('Homepage error:', err);
@@ -148,7 +149,8 @@ async function loadColumnPosts(lang) {
     const { data, error } = await supabase.from('columns').select(COLUMN_LIST_FIELDS).order('sort_order');
     if (error) throw error;
     let posts = data || [];
-    if (lang === 'en') posts = await translatePostTitles(posts);
+    // 영어 목록에서는 한국어 전용 글(정부지원사업 안내)을 뺌
+    if (lang === 'en') posts = await translatePostTitles(posts.filter(p => !koOnlyColumn(p)));
     return withColumnLinks(posts);
 }
 
@@ -214,7 +216,7 @@ router.get('/column/:no(\\d+)', async (req, res, next) => {
     if (error) console.error('Column post error:', error.message);
     if (!post) return next();
     // 영어 글이 없으면 영어 주소(/en/column/글번호)는 한국어 주소로 보내고, 한국어 화면에 영어 짝을 표시하지 않음
-    if (!(post.body_html_en || post.summary_en)) {
+    if (!(post.body_html_en || post.summary_en) || koOnlyColumn(post)) {
         if (res.locals.lang === 'en') return res.redirect(302, `/column/${req.params.no}`);
         res.locals.langUrls = { ...res.locals.langUrls, en: null };
     }
@@ -387,6 +389,14 @@ router.get('/price', (req, res) => {
 // 등록 사례 · 고객 후기 (한국어만, 데이터는 lib/cases.js)
 router.get('/cases', (req, res) => {
     const { CASES, REVIEWS } = require('../lib/cases');
+    if (res.locals.lang === 'en') {
+        const en = require('../lib/en');
+        return res.render('cases', {
+            title: 'Registered Cases & Client Reviews',
+            descriptionEn: 'Patents, trademarks and designs registered by Unic Patent Firm in Incheon, Korea: what the problem was, how we solved it and what the result was, plus reviews from our clients.',
+            cases: CASES.map(en.caseEn), reviews: en.reviewsEn(REVIEWS)
+        });
+    }
     res.render('cases', {
         title: '등록 사례 · 고객 후기 | 특허·상표 등록 성공 사례',
         description: '다른 곳에서 불가능하다던 발명의 특허 등록, 출원 1건으로 받은 특허·실용신안, 브랜드를 지킨 상표, 모양을 지킨 디자인까지. 인천 청라 유니크 특허사무소의 등록 사례와 고객 후기입니다.',
@@ -396,12 +406,23 @@ router.get('/cases', (req, res) => {
 
 // 등록 사례 상세 글 (데이터는 lib/case-details.js, 카드 요약은 lib/cases.js)
 router.get('/cases/:slug', (req, res, next) => {
-    if (res.locals.lang === 'en') return next();
     const { CASES } = require('../lib/cases');
     const { DETAILS } = require('../lib/case-details');
     const item = CASES.find(c => c.slug === req.params.slug);
     const detail = item && DETAILS[item.slug];
     if (!detail) return next();
+    if (res.locals.lang === 'en') {
+        const en = require('../lib/en');
+        const dEn = en.detailEn(item.slug, detail);
+        if (!dEn) return res.redirect(302, '/cases/' + item.slug);
+        return res.render('case-detail', {
+            title: dEn.title + ' | Cases',
+            description: dEn.description, descriptionEn: dEn.description,
+            ogType: 'article',
+            item: en.caseEn(item), detail: dEn,
+            otherCases: CASES.filter(c => c !== item && c.slug).slice(0, 4).map(en.caseEn)
+        });
+    }
     res.render('case-detail', {
         title: detail.title + ' | 등록 사례',
         description: detail.description,
@@ -411,9 +432,17 @@ router.get('/cases/:slug', (req, res, next) => {
     });
 });
 
-// 상황별 안내 (한국어만)
+// 상황별 안내 (영어판은 lib/en/situation-guides.json)
 router.get('/situations', (req, res) => {
     const { GROUPS, GUIDES } = require('../lib/situation-guides');
+    if (res.locals.lang === 'en') {
+        const en = require('../lib/en');
+        return res.render('situations', {
+            guideGroups: en.groupsEn(GROUPS), guides: GUIDES.map(en.guideEn).filter(Boolean),
+            title: 'Your Situation | Before Filing, Examination, After Registration, Disputes, Funding',
+            descriptionEn: 'Filing before a product launch, products already on sale, office actions, annuity fees, trademark warning letters and funding with patents. What you need to know in each situation, from Unic Patent Firm in Incheon, Korea.'
+        });
+    }
     res.render('situations', {
         guideGroups: GROUPS, guides: GUIDES,
         title: '상황별 안내 | 출원 전·심사 중·등록 후·분쟁·자금',
@@ -423,10 +452,19 @@ router.get('/situations', (req, res) => {
 
 // 상황별 안내 글 (홈페이지에서 직접 보여 주는 글, 데이터는 lib/situation-guides.js)
 router.get('/situations/:slug', (req, res, next) => {
-    if (res.locals.lang === 'en') return next();
     const { GUIDES, bySlug, renderBody } = require('../lib/situation-guides');
     const guide = bySlug(req.params.slug);
     if (!guide) return next();
+    if (res.locals.lang === 'en') {
+        const en = require('../lib/en');
+        const g = en.guideEn(guide);
+        if (!g) return res.redirect(302, '/situations/' + guide.slug);
+        const others = [...GUIDES.filter(x => x !== guide && x.group === guide.group), ...GUIDES.filter(x => x.group !== guide.group)].map(en.guideEn).filter(Boolean).slice(0, 4);
+        return res.render('situation-post', {
+            title: g.title, description: g.description, descriptionEn: g.description, ogType: 'article',
+            guide: g, bodyHtml: renderBody(g.body), otherGuides: others
+        });
+    }
     res.render('situation-post', {
         title: guide.title,
         description: guide.description,
@@ -488,7 +526,7 @@ router.get('/startup', (req, res) => {
     res.render('startup', {
         title: '인천 스타트업 특허 | 창업 특허 전략과 정부지원사업 연계',
         titleEn: 'Startup IP Services',
-        descriptionEn: 'A patent attorney who has founded a startup helps founders with patent strategy, IP portfolios and government support programs. Unic Patent Firm, Incheon.',
+        descriptionEn: 'A patent attorney who has founded a startup helps founders with patent strategy, IP portfolios and funding. Unic Patent Firm, Incheon.',
         description: '직접 창업해 본 변리사가 인천 지역 스타트업과 예비창업자의 특허 전략, IP 포트폴리오, 정부지원사업 연계를 도와드립니다. 인천 청라 유니크 특허사무소.'
     });
 });
@@ -626,7 +664,7 @@ router.get('/sitemap.xml', async (req, res) => {
     const urls = [
         ...SITEMAP_PAGES.map(([loc, freq, priority]) => url(loc, `<changefreq>${freq}</changefreq><priority>${priority}</priority>`)),
         // 영어 페이지 (/en/...) — 영어 검색에 따로 색인되도록
-        ...SITEMAP_PAGES.filter(([loc]) => EN_PAGES.has(loc))
+        ...SITEMAP_PAGES.filter(([loc]) => EN_PAGES.has(loc) || require('../lib/en').hasEnArticle(loc))
             .map(([loc, freq]) => url(enPath(loc), `<changefreq>${freq}</changefreq><priority>0.5</priority>`)),
         ...columns.map(c => {
             const edited = c.updated_at ? kstDate(c.updated_at).replace(/\./g, '-') : '';

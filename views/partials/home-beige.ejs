@@ -1,9 +1,21 @@
 <%#
-  한국어 메인 화면 (2026-12 베이지 리디자인). 영어 메인은 기존 home-pc / m-home 을 그대로 씀.
+  메인 화면 (2026-12 베이지 리디자인). 한국어·영어 공통 (2026-12-16부터 영어도 이 화면).
+  영어 화면에서는 정부지원사업·뉴스레터·인천 상담·블로그 안내를 보여 주지 않음.
   넘겨받는 값: posts, catName, newsletters, govProjects
 %>
 <%
-    const bSituations = [
+    const en = typeof lang !== 'undefined' && lang === 'en';
+    const bSituationsEn = [
+        { tag: 'Before launch', q: 'What should I file before launching my product?', a: 'Function goes to a patent, appearance to a design. We first decide whether you need both.', t: 'before' },
+        { tag: 'Already selling', q: 'I am already selling it. Can I still register it?', a: 'Within one year of disclosure, you can still file by claiming the grace period.', t: 'before' },
+        { tag: 'Dispute', q: 'I received a trademark infringement warning letter', a: 'If it is not use as a trademark, it is not infringement. Check before you reply.', t: 'dispute' },
+        { tag: 'People', q: 'A former employee filed our company’s invention', a: 'A filing by a non-entitled person can be invalidated, and there are ways to take the right back.', t: 'dispute' },
+        { tag: 'Examination', q: 'I received an office action', a: 'We argue inventive step through the difficulty of the structure and unexpected effects.', t: 'exam' },
+        { tag: 'After registration', q: 'I forgot to pay the annuity fee', a: 'Within the late payment or restoration period, the patent can still be saved.', t: 'after' },
+        { tag: 'Funding', q: 'I want to get funding or investment with my patents', a: 'We prepare your patents for technology guarantee evaluations.', t: 'money' },
+        { tag: 'Fast registration', q: 'I need registration fast, before investment', a: 'Accelerated examination can greatly shorten the examination period.', t: 'exam' }
+    ];
+    const bSituations = en ? bSituationsEn : [
         { tag: '출시 전', q: '제품 출시 전에 무엇부터 출원할까요?', a: '기능은 특허, 모양은 디자인. 둘 다 필요한지부터 정합니다.', t: 'before' },
         { tag: '이미 판매 중', q: '벌써 팔고 있는데 아직 등록할 수 있나요?', a: '공개 후 1년 안이면 공지예외 주장으로 출원할 수 있습니다.', t: 'before' },
         { tag: '분쟁', q: '상표권 침해 경고장을 받았어요', a: '상표적 사용이 아니면 침해도 아닙니다. 답장 전에 확인하세요.', t: 'dispute' },
@@ -13,25 +25,50 @@
         { tag: '자금', q: '특허로 정책자금·투자를 받고 싶어요', a: '기술보증기금 평가와 지원사업 가점에 맞춰 준비합니다.', t: 'money' },
         { tag: '빠른 등록', q: '투자 전에 빨리 등록받아야 해요', a: '우선심사로 심사 기간을 크게 줄일 수 있습니다.', t: 'exam' }
     ];
-    const bHistory = [
+    const bHistoryEn = [
+        ['2004', 'Passed the 42nd Korean patent attorney exam'],
+        ['2006–2014', 'Drafted patents for SAIT (Samsung Advanced Institute of Technology), KAIST and others at a patent law firm'],
+        ['2014', 'Founded Unic Patent Firm'],
+        ['2019', 'Founded an eco-friendly coffee capsule company and carried out national R&D projects'],
+        ['Today', 'Consulting in Cheongna, Incheon, and running ipbot1.com, a patent annuity lookup service']
+    ];
+    const bHistory = en ? bHistoryEn : [
         ['2004', '제42회 변리사 시험 합격'],
         ['2006–2014', '특허법률사무소에서 삼성종합기술원·KAIST 등의 특허 출원'],
         ['2014', '유니크 특허사무소 개업'],
         ['2019', '친환경 캡슐커피 회사 창업, 국가 R&D 과제 수행'],
         ['현재', '인천 청라에서 상담 · 특허 연차료 조회 서비스 ipbot1.com 운영']
     ];
-    const bFields = [
+    const bFieldsEn = [
+        ['Chemistry · Materials · Bio', 'We have handled chemical and materials patents for SAIT, Cheil Industries and Hyosung.'],
+        ['AI · Software · Business Methods', 'We turn ICT inventions such as generative AI, data processing and security authentication into claims.'],
+        ['Consumer Goods · Food · Design', 'Having run a coffee capsule company, we look at both product structure and appearance.'],
+        ['Startups', 'We plan your filings around your launch, investment and funding schedule.']
+    ];
+    const bFields = en ? bFieldsEn : [
         ['화학 · 소재 · 바이오', '삼성종합기술원·제일모직·효성의 화학소재 특허를 맡아 왔습니다.'],
         ['AI · 소프트웨어 · BM', '생성형 AI, 데이터 처리, 보안 인증 같은 ICT 발명을 청구항으로 풀어냅니다.'],
         ['생활용품 · 식품 · 디자인', '캡슐커피 창업 경험으로 제품 구조와 외관을 함께 봅니다.'],
         ['스타트업 · 정부지원', 'IP나래·IP디딤돌·인천지식재산센터 사업 일정에 맞춰 출원합니다.']
     ];
-    const bPrices = [
+    const bPricesEn = [
+        { name: 'Patent · Utility Model', total: 'KRW 2.2–2.8 million', note: 'From filing to registration (if registered without an office action)', items: ['Filing KRW 1.4–1.8 million (incl. request for examination)', 'Registration KRW 1–1.3 million', 'Office action response KRW 300,000–500,000', 'We also apply for official fee reductions'] },
+        { name: 'Trademark (1 class)', total: 'KRW 400,000', note: 'Filing 200,000 + registration 200,000', items: ['Search for similar marks and an opinion on registrability', 'Selection of designated goods', 'Official fees: filing KRW 56,000, registration KRW 220,120'] },
+        { name: 'Design (1 application)', total: 'KRW 600,000', note: 'Filing 300,000 + registration 300,000', items: ['Choice of full, partial or secret design', 'Drawing review', 'Official fee: filing KRW 25,200'] }
+    ];
+    const bPrices = en ? bPricesEn : [
         { name: '특허 · 실용신안', total: '220만~280만 원', note: '출원부터 등록까지 (의견서 없이 등록 시)', items: ['출원 140만~180만 원 (심사청구 포함)', '등록 100만~130만 원', '거절이유 대응 시 의견서·보정서 30만~50만 원', '관납료 감면 신청까지 챙겨 드립니다'] },
         { name: '상표 (1상품류)', total: '40만 원', note: '출원 20만 + 등록 20만', items: ['유사 상표 검색과 등록 가능성 의견', '지정상품 선정', '관납료: 출원 56,000원, 등록 220,120원'] },
         { name: '디자인 (1건)', total: '60만 원', note: '출원 30만 + 등록 30만', items: ['전체·부분·비밀디자인 중 방식 결정', '도면 검토', '관납료: 출원 25,200원'] }
     ];
-    const bSteps = [
+    const bStepsEn = [
+        ['01', 'Free consultation', 'Our lead patent attorney listens and gives you a first opinion'],
+        ['02', 'Prior-art search', 'We tell you the chances of registration and what to improve before filing'],
+        ['03', 'Drafting', 'Usually 2–4 weeks, and we review the draft together'],
+        ['04', 'Filing · Examination', 'If an office action arrives, we respond with arguments and amendments'],
+        ['05', 'Registration · Annuities', 'ipbot1.com reminds you before each deadline']
+    ];
+    const bSteps = en ? bStepsEn : [
         ['01', '무료 상담', '대표 변리사가 직접 듣고 1차 의견을 드립니다'],
         ['02', '선행기술조사', '등록 가능성과 보완할 점을 출원 전에 알려 드립니다'],
         ['03', '명세서 작성', '보통 2~4주, 초안을 함께 검토합니다'],
@@ -44,8 +81,9 @@
     const homeCases = allCases.filter(c => (kindCount[c.kind] = (kindCount[c.kind] || 0) + 1) <= 2).slice(0, 6);
     allCases.forEach(c => { if (homeCases.length < 6 && !homeCases.includes(c)) homeCases.push(c); });
     const homeReviews = typeof reviewList !== 'undefined' ? reviewList : [];
-    const bClients = ['삼성종합기술원', '제일모직', '효성화학', 'KAIST', '광주과학기술원', '서강대'];
-    const bUrgent = govProjects.find(g => typeof g.daysLeft === 'number' && g.daysLeft >= 0) || govProjects[0];
+    const bClients = en ? ['SAIT', 'Cheil Industries', 'Hyosung Chemical', 'KAIST', 'GIST', 'Sogang Univ.'] : ['삼성종합기술원', '제일모직', '효성화학', 'KAIST', '광주과학기술원', '서강대'];
+    const bUrgent = en ? null : govProjects.find(g => typeof g.daysLeft === 'number' && g.daysLeft >= 0) || govProjects[0];
+    const T = (ko, e) => en ? e : ko;
 %>
 <div class="b-home">
 
@@ -53,6 +91,21 @@
 <section class="b-hero">
     <div class="b-wrap b-hero-in">
         <div class="b-hero-tx">
+            <% if (en) { %>
+            <p class="b-eye">A patent attorney with 20 years of experience who has run a business</p>
+            <h1>Your rights, designed by <br>someone who has built a business <br>on patents, not just written them.</h1>
+            <p class="b-lead">After drafting patents for SAIT and KAIST, our lead patent attorney founded an eco-friendly coffee capsule company and carried out national R&amp;D projects. So before the certificate, we ask: will this right protect your business?</p>
+            <div class="b-btns">
+                <a class="b-btn b-btn-ink" href="#b-check">Check your idea’s chances</a>
+                <a class="b-btn b-btn-line" href="/price">See our fees first</a>
+            </div>
+            <dl class="b-stats">
+                <div><dt>2004</dt><dd>Passed the patent attorney exam</dd></div>
+                <div><dt>90%+</dt><dd>Patent grant rate, last 3 years</dd></div>
+                <div><dt>24h</dt><dd>Email reply time</dd></div>
+                <div><dt>Free</dt><dd>First consultation</dd></div>
+            </dl>
+            <% } else { %>
             <p class="b-eye">직접 창업해 본 20년 차 변리사</p>
             <h1>특허를 써 본 사람이 아니라, <br>특허로 사업을 해 본 사람이 <br>대표님의 권리를 설계합니다.</h1>
             <p class="b-lead">삼성종합기술원·KAIST의 특허를 쓰던 변리사가 친환경 캡슐커피 회사를 직접 창업해 국가 R&amp;D 과제까지 수행했습니다. 그래서 등록증보다 “이 권리가 사업을 지켜 주는가”를 먼저 봅니다.</p>
@@ -66,48 +119,49 @@
                 <div><dt>24h</dt><dd>메일 문의 답변</dd></div>
                 <div><dt>0원</dt><dd>첫 상담 비용</dd></div>
             </dl>
+            <% } %>
         </div>
 
         <div class="b-check" id="b-check">
             <div class="b-check-top">
                 <img src="/images/unique-mark.png" alt="" width="56" height="56">
-                <div><b>이준혁 대표 변리사가 직접 봅니다</b><small>두 가지만 고르면 1차 의견과 예상 비용을 알려 드려요</small></div>
+                <div><b><%= T('이준혁 대표 변리사가 직접 봅니다', 'Reviewed by lead patent attorney Junhyeok Lee') %></b><small><%= T('두 가지만 고르면 1차 의견과 예상 비용을 알려 드려요', 'Choose two things to see a first opinion and estimated cost') %></small></div>
             </div>
-            <div class="b-q">1. 무엇을 보호하고 싶으세요?</div>
-            <div class="b-chips" role="group" aria-label="보호하고 싶은 것" data-k="kind">
-                <button type="button" class="b-chip" aria-pressed="true" data-v="patent">특허·실용신안</button>
-                <button type="button" class="b-chip" aria-pressed="false" data-v="tm">상표</button>
-                <button type="button" class="b-chip" aria-pressed="false" data-v="design">디자인</button>
+            <div class="b-q"><%= T('1. 무엇을 보호하고 싶으세요?', '1. What do you want to protect?') %></div>
+            <div class="b-chips" role="group" aria-label="<%= T('보호하고 싶은 것', 'What to protect') %>" data-k="kind">
+                <button type="button" class="b-chip" aria-pressed="true" data-v="patent"><%= T('특허·실용신안', 'Patent · Utility model') %></button>
+                <button type="button" class="b-chip" aria-pressed="false" data-v="tm"><%= T('상표', 'Trademark') %></button>
+                <button type="button" class="b-chip" aria-pressed="false" data-v="design"><%= T('디자인', 'Design') %></button>
             </div>
-            <div class="b-q">2. 지금 어느 단계인가요?</div>
-            <div class="b-chips" role="group" aria-label="지금 단계" data-k="stage">
-                <button type="button" class="b-chip" aria-pressed="true" data-v="idea">아이디어 단계</button>
-                <button type="button" class="b-chip" aria-pressed="false" data-v="proto">시제품 있음</button>
-                <button type="button" class="b-chip" aria-pressed="false" data-v="selling">이미 판매 중</button>
-                <button type="button" class="b-chip" aria-pressed="false" data-v="warning">경고장 받음</button>
+            <div class="b-q"><%= T('2. 지금 어느 단계인가요?', '2. Where are you now?') %></div>
+            <div class="b-chips" role="group" aria-label="<%= T('지금 단계', 'Current stage') %>" data-k="stage">
+                <button type="button" class="b-chip" aria-pressed="true" data-v="idea"><%= T('아이디어 단계', 'Idea stage') %></button>
+                <button type="button" class="b-chip" aria-pressed="false" data-v="proto"><%= T('시제품 있음', 'Have a prototype') %></button>
+                <button type="button" class="b-chip" aria-pressed="false" data-v="selling"><%= T('이미 판매 중', 'Already selling') %></button>
+                <button type="button" class="b-chip" aria-pressed="false" data-v="warning"><%= T('경고장 받음', 'Got a warning letter') %></button>
             </div>
             <div class="b-advice" aria-live="polite">
-                <span>유니크의 1차 의견</span>
+                <span><%= T('유니크의 1차 의견', 'Our first opinion') %></span>
                 <p id="b-adv"></p>
                 <small id="b-cost"></small>
             </div>
-            <a class="b-btn b-btn-accent b-full" href="/contact">이 내용으로 무료 상담 신청</a>
-            <p class="b-note">평일 기준 24시간 안에 변리사가 직접 연락드립니다.</p>
+            <a class="b-btn b-btn-accent b-full" href="/contact"><%= T('이 내용으로 무료 상담 신청', 'Request a free consultation') %></a>
+            <p class="b-note"><%= T('평일 기준 24시간 안에 변리사가 직접 연락드립니다.', 'A patent attorney contacts you personally within 24 hours on weekdays.') %></p>
         </div>
     </div>
 </section>
 
 <!-- 출원 경험 -->
-<section class="b-clients" aria-label="대표 변리사 출원 경험">
-    <div class="b-wrap"><b>대표 변리사 출원 경험</b><% bClients.forEach(c => { %><span><%= c %></span><% }) %></div>
+<section class="b-clients" aria-label="<%= T('대표 변리사 출원 경험', 'Filing experience of our lead attorney') %>">
+    <div class="b-wrap"><b><%= T('대표 변리사 출원 경험', 'Our lead attorney has filed for') %></b><% bClients.forEach(c => { %><span><%= c %></span><% }) %></div>
 </section>
 
 <!-- 상황별 안내 -->
 <section class="b-sec">
     <div class="b-wrap">
         <div class="b-head">
-            <div><p class="b-eye">상황별 안내</p><h2>지금 어떤 상황이신가요?</h2><p class="b-lead">블로그에 써 온 글 가운데 상담에서 가장 많이 나오는 상황만 골랐습니다.</p></div>
-            <a class="b-more" href="/situations">상황별 안내 전체 보기 →</a>
+            <div><p class="b-eye"><%= T('상황별 안내', 'Your Situation') %></p><h2><%= T('지금 어떤 상황이신가요?', 'What situation are you in?') %></h2><p class="b-lead"><%= T('블로그에 써 온 글 가운데 상담에서 가장 많이 나오는 상황만 골랐습니다.', 'We picked the situations that come up most often in our consultations.') %></p></div>
+            <a class="b-more" href="/situations"><%= T('상황별 안내 전체 보기 →', 'See all situations →') %></a>
         </div>
         <div class="b-grid b-grid-4">
             <% bSituations.forEach(s => { %>
@@ -122,15 +176,15 @@
 <!-- 창업해 본 변리사 -->
 <section class="b-sec b-white">
     <div class="b-wrap b-story">
-        <div class="b-story-ph" role="img" aria-label="이준혁 대표 변리사"></div>
+        <div class="b-story-ph" role="img" aria-label="<%= T('이준혁 대표 변리사', 'Lead patent attorney Junhyeok Lee') %>"></div>
         <div>
-            <p class="b-eye">대표 변리사 이준혁</p>
-            <h2>특허 한 건이 사업에서<br>어떻게 쓰이는지 직접 겪었습니다.</h2>
-            <p class="b-lead">“좋은 기술이 있다고 해서 저절로 권리가 만들어지는 것은 아닙니다. 기업의 상황과 전략에 맞게, 제대로 된 권리를 만들어 드리는 것이 제 일입니다.”</p>
+            <p class="b-eye"><%= T('대표 변리사 이준혁', 'Junhyeok Lee, Lead Patent Attorney') %></p>
+            <h2><%- T('특허 한 건이 사업에서<br>어떻게 쓰이는지 직접 겪었습니다.', 'I have seen first-hand<br>how one patent works in a business.') %></h2>
+            <p class="b-lead"><%= T('“좋은 기술이 있다고 해서 저절로 권리가 만들어지는 것은 아닙니다. 기업의 상황과 전략에 맞게, 제대로 된 권리를 만들어 드리는 것이 제 일입니다.”', '“A good technology does not turn into a right by itself. My job is to build the right protection for your company’s situation and strategy.”') %></p>
             <ol class="b-timeline">
                 <% bHistory.forEach(h => { %><li><b><%= h[0] %></b> · <%= h[1] %></li><% }) %>
             </ol>
-            <a class="b-more" href="/about">변리사 소개 · 구성원 보기 →</a>
+            <a class="b-more" href="/about"><%= T('변리사 소개 · 구성원 보기 →', 'About us and our team →') %></a>
         </div>
     </div>
 </section>
@@ -138,13 +192,13 @@
 <!-- 기술 분야 -->
 <section class="b-sec">
     <div class="b-wrap">
-        <p class="b-eye">기술 분야</p>
-        <h2>대표님 기술을 이해하는 변리사인지 먼저 확인하세요</h2>
+        <p class="b-eye"><%= T('기술 분야', 'Technical Fields') %></p>
+        <h2><%= T('대표님 기술을 이해하는 변리사인지 먼저 확인하세요', 'First, check that your attorney understands your technology') %></h2>
         <div class="b-grid b-grid-4" style="margin-top:32px">
             <% bFields.forEach(f => { %><div class="b-card"><h3><%= f[0] %></h3><p><%= f[1] %></p></div><% }) %>
         </div>
         <div class="b-svc">
-            <a href="/patent">특허·실용신안</a><a href="/trademark">상표</a><a href="/design">디자인</a><a href="/startup">창업·스타트업</a><a href="/dispute-transfer">IP 분쟁 대응</a><a href="/incheon">인천 지역 상담</a>
+            <% if (en) { %><a href="/patent">Patent · Utility Model</a><a href="/trademark">Trademark</a><a href="/design">Design</a><a href="/startup">Startups</a><a href="/dispute-transfer">IP Disputes</a><% } else { %><a href="/patent">특허·실용신안</a><a href="/trademark">상표</a><a href="/design">디자인</a><a href="/startup">창업·스타트업</a><a href="/dispute-transfer">IP 분쟁 대응</a><a href="/incheon">인천 지역 상담</a><% } %>
         </div>
     </div>
 </section>
@@ -153,8 +207,8 @@
 <section class="b-sec b-white">
     <div class="b-wrap">
         <div class="b-head">
-            <div><p class="b-eye">비용</p><h2>진행 전에 전부 알려 드립니다</h2><p class="b-lead">대리인 수수료 기준, 부가세·특허청 관납료 별도. 개인·중소기업은 관납료 감면을 받을 수 있고, 감면 신청까지 챙겨 드립니다.</p></div>
-            <a class="b-more" href="/price">비용 자세히 보기 →</a>
+            <div><p class="b-eye"><%= T('비용', 'Fees') %></p><h2><%= T('진행 전에 전부 알려 드립니다', 'You know every cost before we start') %></h2><p class="b-lead"><%= T('대리인 수수료 기준, 부가세·지식재산처 관납료 별도. 개인·중소기업은 관납료 감면을 받을 수 있고, 감면 신청까지 챙겨 드립니다.', 'Attorney fees shown; VAT and official fees are separate. Individuals and SMEs can get official fee reductions, and we apply for them for you.') %></p></div>
+            <a class="b-more" href="/price"><%= T('비용 자세히 보기 →', 'See fee details →') %></a>
         </div>
         <div class="b-grid b-grid-3">
             <% bPrices.forEach(p => { %>
@@ -167,7 +221,7 @@
 <!-- 일하는 방식 -->
 <section class="b-sec b-sand">
     <div class="b-wrap">
-        <h2>상담부터 연차료까지, 한 사람이 끝까지</h2>
+        <h2><%= T('상담부터 연차료까지, 한 사람이 끝까지', 'From consultation to annuities, one attorney all the way') %></h2>
         <ol class="b-steps">
             <% bSteps.forEach(s => { %><li><span><%= s[0] %></span><b><%= s[1] %></b><p><%= s[2] %></p></li><% }) %>
         </ol>
@@ -175,14 +229,14 @@
 </section>
 
 <!-- 실시간 특허관리 배너 (ipbot1.com) -->
-<section class="b-ipbar" aria-label="실시간 특허관리">
+<section class="b-ipbar" aria-label="<%= T('실시간 특허관리', 'Live patent management') %>">
     <div class="b-wrap b-ipbar-in">
         <div class="b-ipbar-tx">
-            <span>실시간 특허관리 · 유니크가 직접 만든 서비스</span>
-            <b>내 특허 연차료, 지금 바로 조회하세요</b>
-            <p>회원가입 없이 사업자번호나 특허고객번호만 넣으면 등록특허의 연차료 납부 여부와 마감일, 출원 현황을 바로 확인할 수 있습니다.</p>
+            <span><%= T('실시간 특허관리 · 유니크가 직접 만든 서비스', 'Live patent management · built by Unic') %></span>
+            <b><%= T('내 특허 연차료, 지금 바로 조회하세요', 'Check your patent annuities now') %></b>
+            <p><%= T('회원가입 없이 사업자번호나 특허고객번호만 넣으면 등록특허의 연차료 납부 여부와 마감일, 출원 현황을 바로 확인할 수 있습니다.', 'Without signing up, enter a Korean business registration number or applicant code to see whether annuities are paid, when they are due and the status of your applications.') %></p>
         </div>
-        <a class="b-btn b-btn-accent" href="https://www.ipbot1.com" target="_blank" rel="noopener">ipbot1.com 바로가기 →</a>
+        <a class="b-btn b-btn-accent" href="https://www.ipbot1.com" target="_blank" rel="noopener"><%= T('ipbot1.com 바로가기 →', 'Go to ipbot1.com →') %></a>
     </div>
 </section>
 
@@ -190,14 +244,14 @@
 <section class="b-sec">
     <div class="b-wrap b-ins">
         <div>
-            <div class="b-head"><h2>새로 올라온 칼럼</h2><a class="b-more" href="/column">칼럼 전체 보기 →</a></div>
+            <div class="b-head"><h2><%= T('새로 올라온 칼럼', 'Latest columns') %></h2><a class="b-more" href="/column"><%= T('칼럼 전체 보기 →', 'See all columns →') %></a></div>
             <ul class="b-cols">
                 <% posts.slice(0, 5).forEach(p => { %>
                 <li><a class="c-<%= p.category %>" href="<%= p.href %>"<%- !p.internal ? ' target="_blank" rel="noopener noreferrer"' : '' %>><i><span><%= catName(p.category) %></span><% if (p.published_on) { %><time datetime="<%= p.published_on %>"><%= String(p.published_on).replace(/-/g, '.') %></time><% } %></i><b><%= p.title %></b></a></li>
                 <% }) %>
-                <% if (!posts.length) { %><li class="b-empty">곧 새 칼럼이 올라옵니다.</li><% } %>
+                <% if (!posts.length) { %><li class="b-empty"><%= T('곧 새 칼럼이 올라옵니다.', 'New columns are coming soon.') %></li><% } %>
             </ul>
-            <% if (newsletters.length) { %>
+            <% if (!en && newsletters.length) { %>
             <div class="b-head" style="margin-top:40px"><h2 class="b-h3">유니크 뉴스레터</h2><a class="b-more" href="/newsletter">지난 호 · 구독 신청 →</a></div>
             <ul class="b-list">
                 <% newsletters.slice(0, 3).forEach(n => { %><li><a href="<%= n.link %>" target="_blank" rel="noopener noreferrer"><span><%= n.date %></span><b><%= n.title %></b></a></li><% }) %>
@@ -213,9 +267,9 @@
             </a>
             <% } %>
             <a class="b-card b-visit" href="/location">
-                <span class="b-tag">오시는 길</span>
-                <b>인천 청라 · 청라썬앤빌더테라스 103동 279호</b>
-                <small>건물 지하주차장 이용 · 방문 상담은 예약제</small>
+                <span class="b-tag"><%= T('오시는 길', 'Visit us') %></span>
+                <b><%= T('인천 청라 · 청라썬앤빌더테라스 103동 279호', 'Cheongna, Incheon · Room 279, Bldg. 103, Cheongna Sun & Builder Terrace') %></b>
+                <small><%= T('건물 지하주차장 이용 · 방문 상담은 예약제', 'Underground parking in the building · visits by appointment') %></small>
             </a>
         </aside>
     </div>
@@ -224,6 +278,18 @@
 </div>
 <script>
 (function () {
+    var EN = <%= en ? 'true' : 'false' %>;
+    var advEn = {
+        idea: 'Now, before you disclose it, is the best time to file. We start by checking registrability with a prior-art search.',
+        proto: 'Before an exhibition or investor pitch, you can secure a filing date first with a provisional specification.',
+        selling: 'Within one year of the first sale, you can still file by claiming the grace period. Check the date first.',
+        warning: 'Do not reply right away. First review the scope of their right and whether it can be invalidated.'
+    };
+    var costEn = {
+        patent: 'Patent attorney fees from filing to registration: KRW 2.2–2.8 million (if registered without an office action; VAT and official fees separate)',
+        tm: 'Trademark attorney fees for 1 class, filing to registration: KRW 400,000 (VAT and official fees separate)',
+        design: 'Design attorney fees for 1 application, filing to registration: KRW 600,000 (VAT and official fees separate)'
+    };
     var adv = {
         idea: '공개하기 전 지금이 출원하기 가장 좋은 때입니다. 선행기술조사로 등록 가능성부터 확인해 드립니다.',
         proto: '전시회·투자 발표 전이라면 임시명세서로 출원일부터 먼저 확보할 수 있습니다.',
@@ -235,10 +301,11 @@
         tm: '상표 1상품류 출원~등록 대리인 수수료 40만 원 (VAT·관납료 별도)',
         design: '디자인 1건 출원~등록 대리인 수수료 60만 원 (VAT·관납료 별도)'
     };
+    if (EN) { adv = advEn; cost = costEn; }
     var sel = { kind: 'patent', stage: 'idea' };
     function draw() {
         document.getElementById('b-adv').textContent = adv[sel.stage];
-        document.getElementById('b-cost').textContent = sel.stage === 'warning' ? '경고장 검토 비용은 상담에서 먼저 안내합니다.' : cost[sel.kind];
+        document.getElementById('b-cost').textContent = sel.stage === 'warning' ? (EN ? 'We tell you the cost of reviewing a warning letter at the consultation.' : '경고장 검토 비용은 상담에서 먼저 안내합니다.') : cost[sel.kind];
     }
     document.querySelectorAll('.b-chips').forEach(function (g) {
         g.addEventListener('click', function (e) {

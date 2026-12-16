@@ -19,7 +19,7 @@
                     <% } %>
                     <p>T. <a href="tel:032-288-7960">032-288-7960</a> · E. <a href="mailto:ljunhyek@naver.com">ljunhyek@naver.com</a></p>
                     <div class="u-foot-sns">
-                        <a href="https://blog.naver.com/unicpat" target="_blank" rel="noopener"><%= isEn ? 'Naver Blog' : '네이버 블로그' %></a>
+                        <% if (!isEn) { %><a href="https://blog.naver.com/unicpat" target="_blank" rel="noopener">네이버 블로그</a><% } %>
                         <a href="https://www.youtube.com/channel/UCL54RRPri0hOAINC61MT6RA" target="_blank" rel="noopener">YouTube</a>
                         <a href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener"><%= isEn ? 'KakaoTalk' : '카카오톡 상담' %></a>
                     </div>

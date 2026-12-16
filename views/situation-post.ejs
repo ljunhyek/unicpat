@@ -1,23 +1,24 @@
 <%- include('partials/header') %>
 <%
+    const en = lang === 'en';
     // 검색엔진용 구조화 데이터: 글 정보, 이동 경로(홈 › 상황별 안내 › 글), 자주 묻는 질문
     const ld = [{
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: guide.title,
         description: description,
-        inLanguage: 'ko',
+        inLanguage: en ? 'en' : 'ko',
         datePublished: guide.date,
         dateModified: guide.updated || guide.date,
-        author: { '@type': 'Person', name: '이준혁', jobTitle: '변리사', url: siteUrl + '/about' },
-        publisher: { '@type': 'Organization', name: '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        author: { '@type': 'Person', name: en ? 'Junhyeok Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + (en ? '/en/about' : '/about') },
+        publisher: { '@type': 'Organization', name: en ? 'Unic Patent Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
         mainEntityOfPage: canonicalUrl
     }, {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '홈', item: siteUrl + '/' },
-            { '@type': 'ListItem', position: 2, name: '상황별 안내', item: siteUrl + '/situations' },
+            { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: siteUrl + (en ? '/en' : '/') },
+            { '@type': 'ListItem', position: 2, name: en ? 'Your Situation' : '상황별 안내', item: siteUrl + (en ? '/en/situations' : '/situations') },
             { '@type': 'ListItem', position: 3, name: guide.title, item: canonicalUrl }
         ]
     }];
@@ -88,9 +89,9 @@
     @media (max-width:720px){.sg{padding:28px 18px 72px}.sg-body{font-size:16px}.sg-body p.lead{font-size:17px;padding:14px 16px}}
 </style>
 <article class="sg">
-    <div class="sg-crumb"><a href="/situations">상황별 안내</a> › <a href="/situations#<%= guide.group %>"><%= guide.groupName %></a></div>
+    <div class="sg-crumb"><a href="/situations"><%= en ? 'Your Situation' : '상황별 안내' %></a> › <a href="/situations#<%= guide.group %>"><%= guide.groupName %></a></div>
     <h1><%= guide.title %></h1>
-    <p class="sg-by">유니크 특허사무소 이준혁 변리사 · <%= guide.date.replace(/-/g, '.') %><% if (guide.blogUrl) { %><a class="sg-orig-top" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">원래 블로그 글 보기 ↗</a><% } %></p>
+    <p class="sg-by"><%= en ? 'Patent Attorney Junhyeok Lee, Unic Patent Firm' : '유니크 특허사무소 이준혁 변리사' %> · <%= guide.date.replace(/-/g, '.') %><% if (guide.blogUrl) { %><a class="sg-orig-top" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">원래 블로그 글 보기 ↗</a><% } %></p>
 
     <div class="sg-body"><%- bodyHtml %></div>
 
@@ -104,7 +105,7 @@
 
     <% if (guide.faqs.length) { %>
     <section class="sg-sec sg-faq">
-        <h2>자주 묻는 질문</h2>
+        <h2><%= en ? 'Frequently asked questions' : '자주 묻는 질문' %></h2>
         <% guide.faqs.forEach((f, i) => { %>
         <details<%= i === 0 ? ' open' : '' %>>
             <summary><b>Q</b><span><%= f.q %></span></summary>
@@ -115,35 +116,41 @@
     <% } %>
 
     <section class="sg-sec sg-author">
-        <img src="/images/redesign/attorney-face.webp" alt="이준혁 변리사" loading="lazy">
+        <img src="/images/redesign/attorney-face.webp" alt="<%= en ? 'Patent Attorney Junhyeok Lee' : '이준혁 변리사' %>" loading="lazy">
         <div>
+            <% if (en) { %>
+            <p style="font-size:13px;font-weight:800;color:var(--teal)">About the author</p>
+            <p style="font-weight:800;color:var(--navy)">Junhyeok Lee <span style="font-weight:400;font-size:14px;color:var(--muted)">· Patent Attorney, Founder of Unic Patent Firm</span></p>
+            <p style="font-size:15px;margin-top:4px">Junhyeok Lee passed the Korean patent attorney exam in 2004 and has handled patents and trademarks for large companies, research institutes and SMEs for 20 years. He meets clients in Cheongna, Incheon, and consults by phone or video from anywhere.</p>
+            <% } else { %>
             <p style="font-size:13px;font-weight:800;color:var(--teal)">이 글을 쓴 사람</p>
             <p style="font-weight:800;color:var(--navy)">이준혁 변리사 <span style="font-weight:400;font-size:14px;color:var(--muted)">· 유니크 특허사무소 대표</span></p>
             <p style="font-size:15px;margin-top:4px">2004년 변리사 시험에 합격해 20년 동안 대기업·연구기관·중소기업의 특허와 상표를 맡아 왔습니다. 인천 청라에서 직접 상담하고, 전국 어디든 전화·화상으로 상담합니다.</p>
+            <% } %>
             <div class="sg-chips">
                 <% guide.services.forEach(([href, label]) => { %><a href="<%= href %>"><%= label %> →</a><% }) %>
-                <a href="/about">변리사 소개</a>
+                <a href="/about"><%= en ? 'About the attorney' : '변리사 소개' %></a>
             </div>
         </div>
     </section>
 
     <section class="sg-sec sg-cta">
-        <h2>이런 분은 상담을 권해드립니다</h2>
+        <h2><%= en ? 'We recommend a consultation if you' : '이런 분은 상담을 권해드립니다' %></h2>
         <ul><% guide.recommend.forEach(r => { %><li><%= r %></li><% }) %></ul>
         <div class="btns">
-            <a class="p" href="/contact">무료 상담 신청</a>
-            <a class="o" href="tel:032-288-7960">032-288-7960</a>
+            <a class="p" href="/contact"><%= en ? 'Request a free consultation' : '무료 상담 신청' %></a>
+            <a class="o" href="tel:<%= en ? '+82-32-288-7960' : '032-288-7960' %>"><%= en ? '+82-32-288-7960' : '032-288-7960' %></a>
         </div>
     </section>
 
     <% if (otherGuides.length || (guide.related || []).length) { %>
     <section class="sg-sec sg-rel">
-        <h2>함께 읽으면 좋은 글</h2>
-        <% otherGuides.forEach(o => { %><a href="/situations/<%= o.slug %>"><span>상황별 안내 · <%= o.groupName %></span><%= o.title %></a><% }) %>
+        <h2><%= en ? 'Related guides' : '함께 읽으면 좋은 글' %></h2>
+        <% otherGuides.forEach(o => { %><a href="/situations/<%= o.slug %>"><span><%= en ? 'Your Situation' : '상황별 안내' %> · <%= o.groupName %></span><%= o.title %></a><% }) %>
         <% (guide.related || []).forEach(r => { %><a href="<%= r.href %>" target="_blank" rel="noopener"><span>블로그 ↗</span><%= r.title %></a><% }) %>
     </section>
     <% } %>
 
-    <p class="sg-note">이 글은 일반적인 정보 제공을 위한 것이며, 구체적인 사안은 사실관계에 따라 판단이 달라질 수 있습니다.</p>
+    <p class="sg-note"><%= en ? 'This guide is general information about Korean IP law and practice. The outcome of a specific case can differ depending on its facts.' : '이 글은 일반적인 정보 제공을 위한 것이며, 구체적인 사안은 사실관계에 따라 판단이 달라질 수 있습니다.' %></p>
 </article>
 <%- include('partials/footer') %>

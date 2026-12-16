@@ -1,23 +1,24 @@
 <%- include('partials/header') %>
 <%
+    const en = lang === 'en';
     // 권리 종류에 따라 강조색을 바꿉니다 (칼럼 분류 색과 같은 계열)
     const kindColor = { '특허': ['#4C6B55', '#E0EAE2'], '상표': ['#7D5868', '#EEE2E6'], '디자인': ['#4A6285', '#E6EBF2'] };
-    const [cc, cbg] = kindColor[item.kind] || ['#8A5A2B', '#F1E6D8'];
+    const [cc, cbg] = kindColor[item.kindKo || item.kind] || ['#8A5A2B', '#F1E6D8'];
     const ld = [{
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: detail.title,
         description: description,
-        inLanguage: 'ko',
-        author: { '@type': 'Person', name: '이준혁', jobTitle: '변리사', url: siteUrl + '/about' },
-        publisher: { '@type': 'Organization', name: '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        inLanguage: en ? 'en' : 'ko',
+        author: { '@type': 'Person', name: en ? 'Junhyeok Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + (en ? '/en/about' : '/about') },
+        publisher: { '@type': 'Organization', name: en ? 'Unic Patent Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
         mainEntityOfPage: canonicalUrl
     }, {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: '홈', item: siteUrl + '/' },
-            { '@type': 'ListItem', position: 2, name: '등록 사례', item: siteUrl + '/cases' },
+            { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: siteUrl + (en ? '/en' : '/') },
+            { '@type': 'ListItem', position: 2, name: en ? 'Cases' : '등록 사례', item: siteUrl + (en ? '/en/cases' : '/cases') },
             { '@type': 'ListItem', position: 3, name: detail.title, item: canonicalUrl }
         ]
     }];
@@ -101,7 +102,7 @@
     }
 </style>
 <article class="cd">
-    <div class="cd-crumb"><a href="/cases">등록 사례</a> › <%= item.field %></div>
+    <div class="cd-crumb"><a href="/cases"><%= en ? 'Cases' : '등록 사례' %></a> › <%= item.field %></div>
 
     <header class="cd-hero">
         <div class="cd-tags"><span class="k"><%= item.kind %></span><span><%= item.field %></span></div>
@@ -113,7 +114,7 @@
     </header>
 
     <section class="cd-sec">
-        <h2>진행 경과</h2>
+        <h2><%= en ? 'Timeline' : '진행 경과' %></h2>
         <ol class="cd-time">
             <% detail.timeline.forEach(([d, t]) => { %><li><b><%= d %></b><span><%= t %></span></li><% }) %>
         </ol>
@@ -137,11 +138,11 @@
     <% }) %>
 
     <% if (detail.quote) { %>
-    <figure class="cd-quote">“<%= detail.quote %>”<figcaption>의뢰하신 대표님의 후기</figcaption></figure>
+    <figure class="cd-quote">“<%= detail.quote %>”<figcaption><%= en ? 'From the client’s review' : '의뢰하신 대표님의 후기' %></figcaption></figure>
     <% } %>
 
     <section class="cd-sec cd-lessons">
-        <h2>이 사례에서 얻을 수 있는 팁</h2>
+        <h2><%= en ? 'Takeaways from this case' : '이 사례에서 얻을 수 있는 팁' %></h2>
         <ul><% detail.lessons.forEach(l => { %><li><%= l %></li><% }) %></ul>
     </section>
 
@@ -153,24 +154,24 @@
     <% } %>
 
     <section class="cd-sec cd-cta">
-        <h2>비슷한 고민이 있으신가요?</h2>
-        <p>첫 상담은 무료입니다. 대표 변리사가 직접 듣고 등록 가능성과 비용을 먼저 말씀드립니다.</p>
+        <h2><%= en ? 'Facing something similar?' : '비슷한 고민이 있으신가요?' %></h2>
+        <p><%= en ? 'Your first consultation is free. Our lead patent attorney listens to you directly and tells you the chances of registration and the cost up front.' : '첫 상담은 무료입니다. 대표 변리사가 직접 듣고 등록 가능성과 비용을 먼저 말씀드립니다.' %></p>
         <div class="btns">
-            <a class="p" href="/contact">무료 상담 신청</a>
-            <a class="o" href="tel:032-288-7960">032-288-7960</a>
+            <a class="p" href="/contact"><%= en ? 'Request a free consultation' : '무료 상담 신청' %></a>
+            <a class="o" href="tel:<%= en ? '+82-32-288-7960' : '032-288-7960' %>"><%= en ? '+82-32-288-7960' : '032-288-7960' %></a>
         </div>
         <div class="cd-chips"><% detail.services.forEach(([href, label]) => { %><a href="<%= href %>"><%= label %> →</a><% }) %></div>
     </section>
 
     <% if (otherCases.length) { %>
     <section class="cd-sec">
-        <h2>다른 등록 사례</h2>
+        <h2><%= en ? 'More cases' : '다른 등록 사례' %></h2>
         <div class="cd-others">
             <% otherCases.forEach(o => { %><a href="/cases/<%= o.slug %>"><span><%= o.kind %> · <%= o.field %></span><%= o.title %></a><% }) %>
         </div>
     </section>
     <% } %>
 
-    <p class="cd-note">의뢰인 보호를 위해 출원인·권리자 이름과 출원·등록 번호는 싣지 않았고, 날짜는 월까지만 적었습니다. 등록 정보는 지식재산처 KIPRIS 기록을 바탕으로 했습니다.</p>
+    <p class="cd-note"><%= en ? 'To protect our clients, we do not show applicant or right-holder names or application and registration numbers, and dates are given to the month only. Registration details are based on KIPRIS records of Korea’s Ministry of Intellectual Property.' : '의뢰인 보호를 위해 출원인·권리자 이름과 출원·등록 번호는 싣지 않았고, 날짜는 월까지만 적었습니다. 등록 정보는 지식재산처 KIPRIS 기록을 바탕으로 했습니다.' %></p>
 </article>
 <%- include('partials/footer') %>
