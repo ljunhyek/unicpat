@@ -110,7 +110,9 @@ router.get('/', async (req, res) => {
             posts,
             categories: COLUMN_CATEGORIES,
             newsletters: homeNewsletters,
-            govProjects: homeProjects
+            govProjects: homeProjects,
+            caseList: require('../lib/cases').CASES,
+            reviewList: require('../lib/cases').REVIEWS
         });
     } catch (err) {
         console.error('Homepage error:', err);
@@ -374,6 +376,16 @@ router.get('/price', (req, res) => {
 });
 
 // 찾아오시는 길
+// 등록 사례 · 고객 후기 (한국어만, 데이터는 lib/cases.js)
+router.get('/cases', (req, res) => {
+    const { CASES, REVIEWS } = require('../lib/cases');
+    res.render('cases', {
+        title: '등록 사례 · 고객 후기 | 특허·상표 등록 성공 사례',
+        description: '다른 곳에서 불가능하다던 발명의 특허 등록, 흔한 이름을 넘어선 상표 등록, 대표자 명의 특허의 법인 이전까지. 인천 청라 유니크 특허사무소의 등록 사례와 고객 후기입니다.',
+        cases: CASES, reviews: REVIEWS
+    });
+});
+
 // 상황별 안내 (한국어만)
 router.get('/situations', (req, res) => {
     res.render('situations', {
@@ -547,7 +559,7 @@ const SITEMAP_PAGES = [
     ['/', 'weekly', '1.0'], ['/incheon', 'monthly', '0.9'], ['/about', 'monthly', '0.8'], ['/column', 'weekly', '0.9'],
     ['/column/strategy', 'weekly', '0.7'], ['/column/patent', 'weekly', '0.7'], ['/column/trademark', 'weekly', '0.7'],
     ['/newsletter', 'weekly', '0.8'], ['/gov-support', 'weekly', '0.9'], ['/contact', 'monthly', '0.7'], ['/location', 'monthly', '0.7'],
-    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
+    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ['/cases', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
     ['/startup', 'monthly', '0.8'], ['/dispute-transfer', 'monthly', '0.8'], ['/subscribe', 'monthly', '0.5']
 ];
 

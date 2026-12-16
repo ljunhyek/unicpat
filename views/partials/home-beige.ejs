@@ -38,6 +38,8 @@
         ['04', '출원 · 심사 대응', '거절이유가 오면 의견서·보정서로 대응합니다'],
         ['05', '등록 · 연차료 관리', 'ipbot1.com으로 마감 전에 미리 알려 드립니다']
     ];
+    const homeCases = (typeof caseList !== 'undefined' ? caseList : []).slice(0, 3);
+    const homeReviews = typeof reviewList !== 'undefined' ? reviewList : [];
     const bClients = ['삼성종합기술원', '제일모직', '효성화학', 'KAIST', '광주과학기술원', '서강대'];
     const bUrgent = govProjects.find(g => typeof g.daysLeft === 'number' && g.daysLeft >= 0) || govProjects[0];
 %>
@@ -110,6 +112,8 @@
         </div>
     </div>
 </section>
+
+<% if (homeCases.length) { %><%- include('cases-reviews', { cases: homeCases, reviews: homeReviews, showMore: true }) %><% } %>
 
 <!-- 창업해 본 변리사 -->
 <section class="b-sec b-white">

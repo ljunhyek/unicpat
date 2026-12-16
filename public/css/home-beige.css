@@ -121,3 +121,26 @@ a.b-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(21,35,63,.08)
 }
 @media (prefers-reduced-motion:reduce){.b-home *{transition:none!important}}
 @media (max-width:720px){.u-home-ko .quick-fab{display:none}}
+
+/* 등록 사례 · 고객 후기 (views/partials/cases-reviews.ejs) */
+.b-cases{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.b-case{display:flex;flex-direction:column;gap:14px;padding:28px}
+.b-case h3{margin:0;font-size:21px}
+.b-case-tags{display:flex;flex-wrap:wrap;gap:8px}
+.b-pill{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--body)}
+.b-pill-ink{background:var(--ink);color:var(--paper);font-weight:700}
+.b-case dl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
+.b-case dt{font-weight:700;color:var(--muted)}
+.b-case dd{margin:0;color:var(--body)}
+.b-case .b-res{color:var(--accent);font-weight:700}
+.b-case dd.b-res{color:var(--ink)}
+.b-case-link{margin-top:auto;font-size:14px;font-weight:700}
+.b-case-link:hover{color:var(--accent)}
+.b-reviews{background:var(--ink);color:var(--paper);padding:88px 0}
+.b-home .b-reviews h2{color:var(--paper)}
+.b-review{margin:0;background:#1F3156;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.b-review blockquote{margin:0;font-size:17px;line-height:1.75}
+.b-review figcaption{font-size:14px;color:#C9D1E3}
+.b-review-more{margin:28px 0 0}
+.b-review-more a{font-weight:700;border-bottom:1px solid currentColor}
+@media (max-width:720px){.b-cases{grid-template-columns:1fr}.b-reviews{padding:56px 0}.b-case{padding:22px}}
