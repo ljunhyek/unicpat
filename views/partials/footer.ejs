@@ -24,10 +24,10 @@
                         <a href="https://pf.kakao.com/_riutxj/chat" target="_blank" rel="noopener"><%= isEn ? 'KakaoTalk' : '카카오톡 상담' %></a>
                     </div>
                 </div>
-                <% menuShown.filter(m => m.key !== 'gov').forEach(m => { %>
+                <% menuShown.filter(m => m.key !== 'gov' && m.key !== 'situations').forEach(m => { %>
                 <div>
                     <h4><%= label(m) %></h4>
-                    <ul><% itemsOf(m).forEach(i => { %><li><a href="<%= i.href %>"><%= label(i) %></a></li><% }) %><% if (m.key === 'newsletter') { %><li><a href="/gov-support">정부지원사업</a></li><% } %></ul>
+                    <ul><% itemsOf(m).forEach(i => { %><li><a href="<%= i.href %>"><%= label(i) %></a></li><% }) %><% if (m.key === 'service' && !isEn) { %><li><a href="/situations">상황별 안내</a></li><% } %><% if (m.key === 'column' && !isEn) { %><li><a href="/gov-support">정부지원사업</a></li><% } %></ul>
                 </div>
                 <% }) %>
             </div>
