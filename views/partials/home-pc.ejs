@@ -4,10 +4,6 @@
 %>
 <%
     const pcSvc = services.filter(x => x.href !== '/price').slice(0, 6);
-    const thumbOf = p => {
-        const m = String(p.url || '').match(/blog\.naver\.com\/unicpat\/(\d+)/);
-        return m && p.internal ? `/column/${m[1]}/thumbnail.jpg?v=5` : null;
-    };
     const colLink = p => (en ? (p.enInternal ? p.href : '/column') : p.href);
     const colTarget = p => (!en && !p.internal ? ' target="_blank" rel="noopener noreferrer"' : '');
     const lead = posts[0];
@@ -126,20 +122,14 @@
         </div>
 
         <div class="p-panel" data-p="col">
-            <% if (lead) { const lt = thumbOf(lead); %>
+            <% if (lead) { %>
             <div class="p-cols">
-                <a class="p-col-lead p-zoom" href="<%= colLink(lead) %>"<%- colTarget(lead) %>>
-                    <div class="im"><% if (lt) { %><img src="<%= lt %>" alt="" loading="lazy"><% } else { %><i class="ph"></i><% } %></div>
-                    <div class="tx"><span class="tag">NEW · <%= catName(lead.category) %></span><b><%= en && lead.title_en ? lead.title_en : lead.title %></b></div>
+                <% [lead, ...rest].forEach(p => { %>
+                <a class="p-colc c-<%= p.category %>" href="<%= colLink(p) %>"<%- colTarget(p) %>>
+                    <i><span><%= catName(p.category) %></span><% if (p.published_on) { %><time datetime="<%= p.published_on %>"><%= String(p.published_on).replace(/-/g, '.') %></time><% } %></i>
+                    <b><%= en && p.title_en ? p.title_en : p.title %></b>
                 </a>
-                <div class="p-col-list">
-                    <% rest.forEach(p => { const t = thumbOf(p); %>
-                    <a class="p-col-item p-zoom" href="<%= colLink(p) %>"<%- colTarget(p) %>>
-                        <div class="im"><% if (t) { %><img src="<%= t %>" alt="" loading="lazy"><% } else { %><i class="ph"></i><% } %></div>
-                        <div class="tx"><span><%= catName(p.category) %></span><b><%= en && p.title_en ? p.title_en : p.title %></b></div>
-                    </a>
-                    <% }) %>
-                </div>
+                <% }) %>
             </div>
             <% } else { %><p class="u-lead"><%= en ? 'Columns will appear here soon.' : '곧 새 칼럼이 올라옵니다.' %></p><% } %>
             <div class="p-more"><a class="u-more" href="/column"><%= en ? 'All columns' : '칼럼 전체 보기' %></a></div>

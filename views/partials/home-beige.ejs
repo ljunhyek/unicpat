@@ -187,9 +187,9 @@
     <div class="b-wrap b-ins">
         <div>
             <div class="b-head"><h2>새로 올라온 칼럼</h2><a class="b-more" href="/column">칼럼 전체 보기 →</a></div>
-            <ul class="b-list">
+            <ul class="b-cols">
                 <% posts.slice(0, 5).forEach(p => { %>
-                <li><a href="<%= p.href %>"<%- !p.internal ? ' target="_blank" rel="noopener noreferrer"' : '' %>><span><%= catName(p.category) %></span><b><%= p.title %></b></a></li>
+                <li><a class="c-<%= p.category %>" href="<%= p.href %>"<%- !p.internal ? ' target="_blank" rel="noopener noreferrer"' : '' %>><i><span><%= catName(p.category) %></span><% if (p.published_on) { %><time datetime="<%= p.published_on %>"><%= String(p.published_on).replace(/-/g, '.') %></time><% } %></i><b><%= p.title %></b></a></li>
                 <% }) %>
                 <% if (!posts.length) { %><li class="b-empty">곧 새 칼럼이 올라옵니다.</li><% } %>
             </ul>
