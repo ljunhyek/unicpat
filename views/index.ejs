@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="/css/home-mobile.css?v=20261211">
 <link rel="stylesheet" href="/css/home-pc.css?v=20261214">
 
+<% if (en) { %>
 <!-- ══ 모바일 전용 메인 (720px 이하) ══ -->
 <div class="m-home">
     <section class="m-hero">
@@ -150,6 +151,10 @@
 
 <!-- ══ PC 메인 (모바일에서는 숨김) — views/partials/home-pc.ejs ══ -->
 <%- include('partials/home-pc', { en, catName, services, clients }) %>
+<% } else { %>
+<link rel="stylesheet" href="/css/home-beige.css?v=20261216b">
+<%- include('partials/home-beige', { posts, catName, newsletters, govProjects }) %>
+<% } %>
 <!-- ══ PC 메인 끝 — 아래 FAQ·상담 신청은 PC·모바일 공통 ══ -->
 
 <!-- 인천 특허사무소 자주 묻는 질문 -->
@@ -294,7 +299,7 @@ Purpose: Processing consultation requests · Items: Name, phone, email · Retent
 
     // 업무 카드 넘김 표시
     var rail = document.getElementById('m-rail'), cur = document.getElementById('m-cur'), prog = document.getElementById('m-prog');
-    rail.addEventListener('scroll', function () {
+    if (rail) rail.addEventListener('scroll', function () {
         var max = rail.scrollWidth - rail.clientWidth, p = max ? rail.scrollLeft / max : 0, n = rail.children.length;
         prog.style.width = (12 + p * 88) + '%';
         cur.textContent = String(Math.min(n - 1, Math.round(p * (n - 1))) + 1).padStart(2, '0');

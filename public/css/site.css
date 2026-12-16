@@ -237,3 +237,24 @@ body.u-site{margin:0;padding-top:0!important;font-family:var(--sans);color:var(-
 /* 소개 블록 안의 상담 버튼 (예전 초록 배경용 흰 버튼) */
 .u-intro a.bg-white[href="/contact"]{background:var(--navy)!important;color:#fff!important;border-radius:2px!important;font-size:15px!important;padding:14px 26px!important;margin-top:24px!important}
 .u-intro a.bg-white[href="/contact"]:hover{background:var(--teal)!important}
+
+/* ── 2026-12-16 베이지 테마: 남색 글자 + 베이지 바탕 + 주황 강조 (위 색 이름을 그대로 덮어씀) ── */
+:root{
+  --navy:#15233F; --navy-2:#1F3156; --teal:#C2410C; --teal-2:#9A3412; --aqua:#F4A57A;
+  --paper:#F6F4EF; --line:#E2DED5; --text:#15233F; --muted:#4B5563;
+  --serif:'Noto Serif KR',serif;
+}
+body.u-site{background:var(--paper)}
+.u-site h1,.u-site h2,.u-h2,.u-pt-title span,.u-intro h1{font-family:var(--serif)!important;letter-spacing:-.02em}
+.u-head{background:var(--paper)}
+.u-pt-title span{background:var(--paper)}
+.u-btn{border-radius:8px}
+.u-btn-navy:hover{background:var(--teal)}
+.u-foot{background:var(--navy);color:#C9D1E3}
+.u-site .bg-green-50{background:#FBF1EA!important}
+.u-site .border-green-500,.u-site .border-green-200{border-color:#E8C9B6!important}
+.u-util{background:var(--navy);color:#F6F4EF;font-size:13px}
+.u-util .u-wrap{display:flex;justify-content:flex-end;align-items:center;gap:20px;height:34px}
+.u-util a{color:#F6F4EF}.u-util a:hover{color:var(--aqua)}
+.u-util b{font-weight:700}
+@media (max-width:720px){.u-util{display:none}}

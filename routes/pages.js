@@ -374,6 +374,14 @@ router.get('/price', (req, res) => {
 });
 
 // 찾아오시는 길
+// 상황별 안내 (한국어만)
+router.get('/situations', (req, res) => {
+    res.render('situations', {
+        title: '상황별 안내 | 출원 전·심사 중·등록 후·분쟁·자금',
+        description: '제품 출시 전 출원, 이미 판매 중인 제품, 거절이유통지, 연차료, 상표권 침해 경고장, 무권리자 출원, 특허로 정책자금 받기까지. 인천 청라 유니크 특허사무소가 상황별로 꼭 알아야 할 것을 정리했습니다.'
+    });
+});
+
 router.get('/location', (req, res) => {
     res.render('location', {
         title: '찾아오시는 길 | 인천 청라 특허사무소 위치·주차 안내',
@@ -539,7 +547,7 @@ const SITEMAP_PAGES = [
     ['/', 'weekly', '1.0'], ['/incheon', 'monthly', '0.9'], ['/about', 'monthly', '0.8'], ['/column', 'weekly', '0.9'],
     ['/column/strategy', 'weekly', '0.7'], ['/column/patent', 'weekly', '0.7'], ['/column/trademark', 'weekly', '0.7'],
     ['/newsletter', 'weekly', '0.8'], ['/gov-support', 'weekly', '0.9'], ['/contact', 'monthly', '0.7'], ['/location', 'monthly', '0.7'],
-    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
+    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
     ['/startup', 'monthly', '0.8'], ['/dispute-transfer', 'monthly', '0.8'], ['/subscribe', 'monthly', '0.5']
 ];
 
