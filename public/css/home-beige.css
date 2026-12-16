@@ -62,7 +62,7 @@ a.b-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(21,35,63,.08)
 /* 대표 변리사 */
 .b-story{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .b-story>div:last-child{flex:999 1 480px;min-width:0}
-.b-story-ph{flex:1 1 340px;max-width:420px;aspect-ratio:4/5;border-radius:16px;background:var(--sand) url('/images/redesign/about.webp') center/cover}
+.b-story-ph{flex:0 0 auto;width:min(380px,80vw);aspect-ratio:1;border-radius:50%;background:#E9E4D8 url('/images/redesign/attorney-face.webp') center/cover no-repeat;box-shadow:0 0 0 8px #fff,0 18px 40px rgba(21,35,63,.14);margin:0 auto}
 .b-timeline{list-style:none;margin:28px 0 20px;padding:0;border-left:2px solid var(--line)}
 .b-timeline li{position:relative;padding:0 0 16px 24px;font-size:15px;color:var(--body)}
 .b-timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
@@ -116,7 +116,7 @@ a.b-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(21,35,63,.08)
   .b-stats dt{font-size:24px}
   .b-check{padding:20px}
   .b-story{gap:28px}
-  .b-story-ph{max-width:none;aspect-ratio:4/3}
+  .b-story-ph{width:min(260px,70vw)}
   .b-head{margin-bottom:20px}
 }
 @media (prefers-reduced-motion:reduce){.b-home *{transition:none!important}}
