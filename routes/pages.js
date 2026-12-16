@@ -388,7 +388,9 @@ router.get('/cases', (req, res) => {
 
 // 상황별 안내 (한국어만)
 router.get('/situations', (req, res) => {
+    const { GROUPS, GUIDES } = require('../lib/situation-guides');
     res.render('situations', {
+        guideGroups: GROUPS, guides: GUIDES,
         title: '상황별 안내 | 출원 전·심사 중·등록 후·분쟁·자금',
         description: '제품 출시 전 출원, 이미 판매 중인 제품, 거절이유통지, 연차료, 상표권 침해 경고장, 무권리자 출원, 특허로 정책자금 받기까지. 인천 청라 유니크 특허사무소가 상황별로 꼭 알아야 할 것을 정리했습니다.'
     });
@@ -406,7 +408,8 @@ router.get('/situations/:slug', (req, res, next) => {
         ogType: 'article',
         guide,
         bodyHtml: renderBody(guide.body),
-        otherGuides: GUIDES.filter(g => g !== guide)
+        // 같은 단계 글을 먼저, 모자라면 다른 단계 글로 4개까지
+        otherGuides: [...GUIDES.filter(g => g !== guide && g.group === guide.group), ...GUIDES.filter(g => g.group !== guide.group)].slice(0, 4)
     });
 });
 

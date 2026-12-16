@@ -78,15 +78,29 @@
     .sg-cta a.o{border:1px solid #8A97B3;color:var(--paper)}
     .sg-rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;font-weight:700;color:var(--navy)}
     .sg-rel a span{display:block;font-size:12px;font-weight:700;color:var(--teal);margin-bottom:2px}
+    .sg-orig-top{margin-left:10px;padding-left:10px;border-left:1px solid #CFC9BC;color:var(--teal);font-weight:700}
+    .sg-orig{display:block;margin-top:40px;background:#fff;border:1px dashed #CFC9BC;border-radius:14px;padding:18px 20px;line-height:1.6}
+    .sg-orig span{display:block;font-size:14px;color:var(--muted)}
+    .sg-orig b{display:block;margin:6px 0;color:var(--navy);font-size:16px}
+    .sg-orig em{font-style:normal;font-weight:800;color:var(--teal);font-size:15px}
+    .sg-orig:hover{border-color:var(--teal)}
     .sg-note{font-size:13px;color:#9CA3AF;margin-top:28px;line-height:1.7}
     @media (max-width:720px){.sg{padding:28px 18px 72px}.sg-body{font-size:16px}.sg-body p.lead{font-size:17px;padding:14px 16px}}
 </style>
 <article class="sg">
     <div class="sg-crumb"><a href="/situations">상황별 안내</a> › <a href="/situations#<%= guide.group %>"><%= guide.groupName %></a></div>
     <h1><%= guide.title %></h1>
-    <p class="sg-by">유니크 특허사무소 이준혁 변리사 · <%= guide.date.replace(/-/g, '.') %></p>
+    <p class="sg-by">유니크 특허사무소 이준혁 변리사 · <%= guide.date.replace(/-/g, '.') %><% if (guide.blogUrl) { %><a class="sg-orig-top" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">원래 블로그 글 보기 ↗</a><% } %></p>
 
     <div class="sg-body"><%- bodyHtml %></div>
+
+    <% if (guide.blogUrl) { %>
+    <a class="sg-orig" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">
+        <span>이 글은 네이버 블로그 글을 다시 정리했습니다. 원문에는 사진과 도표가 더 있습니다.</span>
+        <b><%= guide.blogTitle %></b>
+        <em>원래 블로그 글 보러 가기 ↗</em>
+    </a>
+    <% } %>
 
     <% if (guide.faqs.length) { %>
     <section class="sg-sec sg-faq">
@@ -122,11 +136,11 @@
         </div>
     </section>
 
-    <% if (otherGuides.length || guide.related.length) { %>
+    <% if (otherGuides.length || (guide.related || []).length) { %>
     <section class="sg-sec sg-rel">
         <h2>함께 읽으면 좋은 글</h2>
         <% otherGuides.forEach(o => { %><a href="/situations/<%= o.slug %>"><span>상황별 안내 · <%= o.groupName %></span><%= o.title %></a><% }) %>
-        <% guide.related.forEach(r => { %><a href="<%= r.href %>" target="_blank" rel="noopener"><span>블로그 ↗</span><%= r.title %></a><% }) %>
+        <% (guide.related || []).forEach(r => { %><a href="<%= r.href %>" target="_blank" rel="noopener"><span>블로그 ↗</span><%= r.title %></a><% }) %>
     </section>
     <% } %>
 
