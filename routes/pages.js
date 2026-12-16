@@ -111,7 +111,7 @@ router.get('/', async (req, res) => {
             categories: COLUMN_CATEGORIES,
             newsletters: homeNewsletters,
             govProjects: homeProjects,
-            caseList: require('../lib/cases').CASES,
+            caseList: require('../lib/cases').CASES.filter(c => !c.hideOnHome),
             reviewList: require('../lib/cases').REVIEWS
         });
     } catch (err) {
