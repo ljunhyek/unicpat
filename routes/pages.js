@@ -257,13 +257,21 @@ router.get('/column/:no(\\d+)/:file(thumbnail|thumbnail-en).jpg', async (req, re
 // 영어 화면(lang=en)이고 영어 글(영문 긴 글 또는 예전 영어 요약)이 있으면 영어로, 아니면 한국어로 보여줌
 // 긴 글 본문(body_html / body_html_en)이 있으면 그것만 보여주고, 없을 때만 예전 요약·핵심 정리를 보여줌
 // thumbUrls: 본문의 {{thumbnail}} 자리에 넣을 썸네일 주소 { ko, en } (공개 페이지와 관리자 미리보기가 다름)
+// 본문의 썸네일 그림({{thumbnail}}을 쓰는 figure 또는 img)을 뺌
+function stripBodyThumb(html) {
+    return String(html)
+        .replace(/<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*?\{\{\s*thumbnail\s*\}\}[\s\S]*?<\/figure>\s*/g, '')
+        .replace(/<img\b[^>]*\{\{\s*thumbnail\s*\}\}[^>]*>\s*/g, '');
+}
+
 function columnPostLocals(post, related, lang, thumbUrls = {}) {
     const en = lang === 'en' && !!(post.body_html_en || post.summary_en);
     const pick = field => (en ? post[`${field}_en`] : post[field]) || '';
     const title = pick('title') || post.title;
     const rawBody = pick('body_html');
     const thumbUrl = (en ? thumbUrls.en : thumbUrls.ko) || '';
-    const bodyHtml = rawBody ? renderBodyHtml(rawBody, thumbUrl) : '';
+    // 본문 맨 위 썸네일 그림은 화면에 넣지 않음(2026-12-16). 썸네일은 공유 미리보기(ogImage)로만 씀
+    const bodyHtml = rawBody ? renderBodyHtml(stripBodyThumb(rawBody), thumbUrl) : '';
     const hasThumb = !!bodyHtml && /\{\{\s*thumbnail\s*\}\}/.test(rawBody);
     const paragraphs = bodyHtml ? [] : pick('summary').split(/\n\s*\n/).map(t => t.trim()).filter(Boolean);
     return {
