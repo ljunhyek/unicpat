@@ -198,6 +198,21 @@ async function renderColumnList(req, res, next, category) {
 
 router.get('/column', (req, res, next) => renderColumnList(req, res, next, null));
 
+// 칼럼 목록 디자인 비교 샘플 (분야별 최신 글 1개씩, 검색엔진 제외) — 디자인을 정하면 지울 것
+router.get('/column/style-sample', async (req, res, next) => {
+    if (res.locals.lang === 'en') return next();
+    try {
+        const all = await loadColumnPosts('ko');
+        const { data: withThumb } = await supabase.from('columns').select('id').not('thumbnail', 'is', null);
+        const has = new Set((withThumb || []).map(r => r.id));
+        const samples = ['strategy', 'patent', 'trademark']
+            .map(id => all.find(p => p.category === id && p.internal && has.has(p.id)))
+            .filter(Boolean);
+        res.set('X-Robots-Tag', 'noindex, nofollow');
+        res.render('column-style-sample', { title: '칼럼 목록 디자인 샘플', description: '칼럼 목록 디자인 비교 샘플', samples });
+    } catch (err) { next(err); }
+});
+
 // 분류별 전체 칼럼 목록
 router.get('/column/:cat(strategy|patent|trademark)', (req, res, next) =>
     renderColumnList(req, res, next, COLUMN_CATEGORIES.find(c => c.id === req.params.cat)));
