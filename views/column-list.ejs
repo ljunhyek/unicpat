@@ -37,6 +37,11 @@ a.cl-post:hover .cl-thumb img{transform:scale(1.04)}
 /* 썸네일이 없는 글: 글자형 썸네일과 같은 연한 남청 바탕에 남색 제목 */
 .cl-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 28px;text-align:center;color:var(--navy)}
 .cl-ph small{font-size:11.5px;letter-spacing:.16em;font-weight:700;color:#4A6285}
+/* 분류별 바탕 (scripts/thumb/make.js 글자형 썸네일과 같은 색) */
+.cl-t-patent{background:linear-gradient(160deg,#E7EFE8 0%,#D3E1D6 100%)}
+.cl-t-patent .cl-ph small{color:#4C6B55}
+.cl-t-trademark{background:linear-gradient(160deg,#F1E7EA 0%,#E3D1D8 100%)}
+.cl-t-trademark .cl-ph small{color:#7D5868}
 .cl-ph strong{font-size:19px;font-weight:800;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
 .cl-cat{display:block;margin-top:18px;font-size:13px;font-weight:700;color:var(--teal)}
 .cl-post b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:18px;line-height:1.5;color:var(--navy);font-weight:700;word-break:keep-all}
@@ -79,11 +84,11 @@ a.cl-post:hover b{color:var(--teal)}
         <% posts.forEach(post => {
             const linked = en ? post.enInternal : true;
             const no = post.internal ? noOf(post.url) : null;
-            const thumb = no ? `/column/${no}/thumbnail${en ? '-en' : ''}.jpg?v=4` : null;
-            const fallback = no && en ? `/column/${no}/thumbnail.jpg?v=4` : '';
+            const thumb = no ? `/column/${no}/thumbnail${en ? '-en' : ''}.jpg?v=5` : null;
+            const fallback = no && en ? `/column/${no}/thumbnail.jpg?v=5` : '';
         %>
         <<%= linked ? 'a' : 'div' %> class="cl-post"<% if (linked) { %> href="<%= post.href %>"<%- post.internal ? '' : ' target="_blank" rel="noopener noreferrer"' %><% } %>>
-            <div class="cl-thumb">
+            <div class="cl-thumb cl-t-<%= post.category %>">
                 <div class="cl-ph" aria-hidden="true"><small>UNIC COLUMN</small><strong><%= post.title %></strong></div>
                 <% if (thumb) { %><img src="<%= thumb %>" alt="" loading="lazy"<% if (fallback) { %> data-fb="<%= fallback %>"<% } %> onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else{this.remove()}"><% } %>
             </div>
