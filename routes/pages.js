@@ -394,6 +394,22 @@ router.get('/situations', (req, res) => {
     });
 });
 
+// 상황별 안내 글 (홈페이지에서 직접 보여 주는 글, 데이터는 lib/situation-guides.js)
+router.get('/situations/:slug', (req, res, next) => {
+    if (res.locals.lang === 'en') return next();
+    const { GUIDES, bySlug, renderBody } = require('../lib/situation-guides');
+    const guide = bySlug(req.params.slug);
+    if (!guide) return next();
+    res.render('situation-post', {
+        title: guide.title,
+        description: guide.description,
+        ogType: 'article',
+        guide,
+        bodyHtml: renderBody(guide.body),
+        otherGuides: GUIDES.filter(g => g !== guide)
+    });
+});
+
 router.get('/location', (req, res) => {
     res.render('location', {
         title: '찾아오시는 길 | 인천 청라 특허사무소 위치·주차 안내',
@@ -559,7 +575,7 @@ const SITEMAP_PAGES = [
     ['/', 'weekly', '1.0'], ['/incheon', 'monthly', '0.9'], ['/about', 'monthly', '0.8'], ['/column', 'weekly', '0.9'],
     ['/column/strategy', 'weekly', '0.7'], ['/column/patent', 'weekly', '0.7'], ['/column/trademark', 'weekly', '0.7'],
     ['/newsletter', 'weekly', '0.8'], ['/gov-support', 'weekly', '0.9'], ['/contact', 'monthly', '0.7'], ['/location', 'monthly', '0.7'],
-    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ['/cases', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
+    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ...require('../lib/situation-guides').GUIDES.map(g => [`/situations/${g.slug}`, 'monthly', '0.7']), ['/cases', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
     ['/startup', 'monthly', '0.8'], ['/dispute-transfer', 'monthly', '0.8'], ['/subscribe', 'monthly', '0.5']
 ];
 
