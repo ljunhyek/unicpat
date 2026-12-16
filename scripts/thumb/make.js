@@ -1,6 +1,7 @@
 // 칼럼 썸네일 생성 (1200x630). 사용: node 초안/thumb/make.js <spec.json>
 // spec: { "no": "글번호", "ko": {...}, "en": {...} }
 //   각 언어: { tag, title(줄바꿈 \n, 강조 *단어*), sub, steps: ["상자1","상자2",...] (2~4개), footRight }
+// 디자인: 홈페이지 베이지 테마(2026-12-16) — 크림 바탕, 남색 명조 제목, 주황 강조, 둥근 상자
 // 결과: spec 파일과 같은 폴더(보통 초안/thumb/)에 <no>.jpg, <no>_en.jpg
 const fs = require('fs');
 const path = require('path');
@@ -18,26 +19,29 @@ function html(s, en) {
   const boxes = steps.map((st, i) => `<div class="box${i === steps.length - 1 ? ' last' : ''}">${esc(st)}</div>`)
     .join('<div class="arr">→</div>');
   return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#fff;position:relative;background:#0E2236}
-.bg{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#1B6E8A 0,transparent 45%),linear-gradient(135deg,#0E2236 0%,#173450 60%,#1D4466 100%)}
-.wrap{position:absolute;left:70px;right:70px;top:54px}
-.tag{display:inline-block;background:#4FB3C4;color:#0E2236;font-weight:700;font-size:22px;padding:8px 18px;border-radius:999px}
-h1{margin-top:24px;font-size:${s.size || (en ? 58 : 58)}px;font-weight:900;line-height:1.2;letter-spacing:${en ? '-1.2px' : '-1.8px'}}
-h1 em{font-style:normal;color:#8FDCE6}
-.sub{margin-top:14px;font-size:25px;color:#C2D3DF;font-weight:500}
-.flow{position:absolute;left:70px;right:70px;bottom:120px;display:flex;align-items:center;gap:14px}
-.box{flex:1;min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:12px;
-  background:rgba(255,255,255,.08);border:2px solid #4FB3C4;font-size:${en ? 20 : 22}px;font-weight:700;line-height:1.3;word-break:keep-all}
-.box.last{background:#fff;color:#0E2236;border-color:#fff}
-.arr{color:#8FDCE6;font-size:30px;font-weight:900}
-.foot{position:absolute;left:70px;right:70px;bottom:40px;display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#C2D3DF}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff;font-size:24px}
-.brand img{height:40px;background:#fff;border-radius:8px;padding:4px}
-</style></head><body><div class="bg"></div>
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;color:#15233F;position:relative;background:#F6F4EF}
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg::before{content:'';position:absolute;right:-140px;top:-170px;width:520px;height:520px;border-radius:50%;background:#EDE8DC}
+.bg::after{content:'';position:absolute;right:120px;top:70px;width:120px;height:120px;border-radius:50%;background:#F4A57A;opacity:.35}
+.card{position:absolute;inset:22px;border:2px solid #E2DED5;border-radius:28px}
+.wrap{position:absolute;left:70px;right:70px;top:58px}
+.tag{display:inline-block;background:#15233F;color:#F6F4EF;font-weight:700;font-size:21px;padding:8px 20px;border-radius:999px}
+h1{margin-top:22px;font-family:'Noto Serif KR',serif;font-size:${s.size || 56}px;font-weight:900;line-height:1.24;letter-spacing:${en ? '-1px' : '-1.6px'};color:#15233F}
+h1 em{font-style:normal;color:#C2410C}
+.sub{margin-top:14px;font-size:24px;color:#5D6B78;font-weight:500}
+.flow{position:absolute;left:70px;right:70px;bottom:118px;display:flex;align-items:center;gap:14px}
+.box{flex:1;min-height:74px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 14px;border-radius:18px;
+  background:#fff;border:2px solid #E2DED5;color:#15233F;font-size:${en ? 20 : 22}px;font-weight:700;line-height:1.3;word-break:keep-all;box-shadow:0 6px 16px rgba(21,35,63,.06)}
+.box.last{background:#15233F;color:#F6F4EF;border-color:#15233F}
+.arr{color:#C2410C;font-size:28px;font-weight:900}
+.foot{position:absolute;left:70px;right:70px;bottom:44px;display:flex;align-items:center;justify-content:space-between;font-size:21px;color:#5D6B78}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;color:#15233F;font-size:23px}
+.brand img{height:38px;background:#fff;border-radius:10px;padding:4px;border:1px solid #E2DED5}
+</style></head><body><div class="bg"></div><div class="card"></div>
 <div class="wrap"><span class="tag">${esc(s.tag)}</span><h1>${fmtTitle(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div>
 <div class="flow">${boxes}</div>
 <div class="foot"><div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent Firm' : '유니크 특허사무소'}</div>

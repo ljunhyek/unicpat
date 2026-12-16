@@ -101,7 +101,7 @@
 .p-panel{margin-top:44px;animation:pUp .5s ease both}
 .p-panel[hidden]{display:none}
 .p-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.p-col-lead,.p-col-item{background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.p-col-lead,.p-col-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .p-col-lead:hover,.p-col-item:hover,.p-nl a:hover,.p-gov a:hover{transform:translateY(-5px);box-shadow:0 28px 48px -26px rgba(14,34,54,.45)}
 .p-col-lead .im{overflow:hidden;height:340px;background:var(--paper)}
 .p-col-lead img,.p-col-item img{display:block;width:100%;height:100%;object-fit:cover}
