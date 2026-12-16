@@ -2,6 +2,7 @@
 // spec: { "no": "글번호", "ko": {...}, "en": {...} }
 //   각 언어: { tag, title(줄바꿈 \n, 강조 *단어*), sub, steps: ["상자1","상자2",...] (2~4개), footRight }
 // 디자인: 홈페이지 베이지 테마(2026-12-16) — 크림 바탕, 남색 명조 제목, 주황 강조, 둥근 상자
+// --text: 글자만 넣는 단순형(연한 남청 바탕, 키워드 + 제목 두 줄, 강조색 없음) — 지식재산 전략 칼럼에 사용
 // 결과: spec 파일과 같은 폴더(보통 초안/thumb/)에 <no>.jpg, <no>_en.jpg
 const fs = require('fs');
 const path = require('path');
@@ -49,11 +50,31 @@ h1 em{font-style:normal;color:#C2410C}
 </body></html>`;
 }
 
+const TEXT = process.argv.includes('--text');
+function textHtml(s, en) {
+  const title = esc(s.title).replace(/\*(.+?)\*/g, '$1').replace(/\n/g, '<br>');
+  return `<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:linear-gradient(160deg,#EEF2F7 0%,#DFE6EF 100%);color:#15233F;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 90px}
+.brand{position:absolute;top:46px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:700;color:#15233F;opacity:.75}
+.brand img{height:30px;background:#fff;border-radius:8px;padding:3px}
+.tag{font-size:${en ? 30 : 34}px;font-weight:700;color:#4A6285;letter-spacing:${en ? '0' : '-.5px'}}
+h1{margin-top:18px;font-size:${s.size ? s.size + 6 : (en ? 60 : 66)}px;font-weight:900;line-height:1.28;letter-spacing:${en ? '-1px' : '-2px'};color:#15233F;word-break:keep-all}
+</style></head><body>
+<div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent Firm' : '유니크 특허사무소'}</div>
+<p class="tag">${esc(s.tag)}</p><h1>${title}</h1>
+</body></html>`;
+}
+
 for (const [lang, sfx] of [['ko', ''], ['en', '_en']]) {
   const s = spec[lang];
   if (!s) continue;
   const base = path.join(DIR, `${spec.no}${sfx}`);
-  fs.writeFileSync(`${base}.html`, html(s, lang === 'en'));
+  fs.writeFileSync(`${base}.html`, (TEXT ? textHtml : html)(s, lang === 'en'));
   execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630',
     '--virtual-time-budget=5000', `--screenshot=${base}.png`, 'file:///' + `${base}.html`.replace(/\\/g, '/')], { stdio: 'ignore' });
   execFileSync('python', ['-c', `from PIL import Image; Image.open(r'${base}.png').convert('RGB').save(r'${base}.jpg',quality=86,optimize=True,progressive=True)`]);

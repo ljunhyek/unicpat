@@ -234,8 +234,8 @@ router.get('/column/:no(\\d+)', async (req, res, next) => {
         if (!related.some(r => r.id === p.id)) related.push(p);
     }
     res.render('column-post', columnPostLocals(post, withColumnLinks(related), res.locals.lang, {
-        ko: `/column/${req.params.no}/thumbnail.jpg?v=3`,
-        en: `/column/${req.params.no}/thumbnail-en.jpg?v=3`
+        ko: `/column/${req.params.no}/thumbnail.jpg?v=4`,
+        en: `/column/${req.params.no}/thumbnail-en.jpg?v=4`
     }));
 });
 

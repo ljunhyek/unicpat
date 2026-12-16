@@ -6,7 +6,7 @@
     const pcSvc = services.filter(x => x.href !== '/price').slice(0, 6);
     const thumbOf = p => {
         const m = String(p.url || '').match(/blog\.naver\.com\/unicpat\/(\d+)/);
-        return m && p.internal ? `/column/${m[1]}/thumbnail.jpg?v=3` : null;
+        return m && p.internal ? `/column/${m[1]}/thumbnail.jpg?v=4` : null;
     };
     const colLink = p => (en ? (p.enInternal ? p.href : '/column') : p.href);
     const colTarget = p => (!en && !p.internal ? ' target="_blank" rel="noopener noreferrer"' : '');
