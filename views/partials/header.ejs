@@ -112,7 +112,7 @@
                         <a href="<%= items[0].href.split('#')[0] %>"><%= label(m) %><% if (items.length > 1) { %><svg class="u-caret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><% } %></a>
                         <% if (items.length > 1) { %>
                         <div class="u-drop">
-                            <% items.forEach(i => { %><a href="<%= i.href %>"><%= label(i) %></a><% }) %>
+                            <% items.forEach(i => { %><a href="<%= i.href %>"<%- i.external ? ' target="_blank" rel="noopener"' : '' %>><%= label(i) %></a><% }) %>
                         </div>
                         <% } %>
                     </li>
@@ -135,7 +135,7 @@
         <nav class="u-mnav" id="u-mnav" hidden>
             <% menuShown.forEach(m => { const items = itemsOf(m); %>
             <% if (items.length > 1) { %>
-            <details<%= curSection === m.key ? ' open' : '' %>><summary><%= label(m) %></summary><% items.forEach(i => { %><a href="<%= i.href %>"><%= label(i) %></a><% }) %></details>
+            <details<%= curSection === m.key ? ' open' : '' %>><summary><%= label(m) %></summary><% items.forEach(i => { %><a href="<%= i.href %>"<%- i.external ? ' target="_blank" rel="noopener"' : '' %>><%= label(i) %></a><% }) %></details>
             <% } else { %>
             <a class="u-mnav-top" href="<%= items[0].href %>"><%= label(m) %></a>
             <% } %>

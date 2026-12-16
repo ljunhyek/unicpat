@@ -18,7 +18,7 @@
                     <dt>해결</dt><dd><%= c.solve %></dd>
                     <dt class="b-res">결과</dt><dd class="b-res"><%= c.result %><% if (c.regNo) { %> · 등록번호 <%= c.regNo %><% } %><% if (c.period) { %> · <%= c.period %><% } %></dd>
                 </dl>
-                <% if (c.link) { %><a class="b-case-link" href="<%= c.link %>"<%- c.link.startsWith('http') ? ' target="_blank" rel="noopener"' : '' %>>자세히 보기 →</a><% } %>
+                <% const href = c.slug ? "/cases/" + c.slug : c.link; if (href) { %><a class="b-case-link" href="<%= href %>"<%- href.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : "" %>>자세히 보기 →</a><% } %>
             </article>
             <% }) %>
         </div>

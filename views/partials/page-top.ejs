@@ -18,7 +18,7 @@
     <div class="u-pt-bar">
         <% if (ptItems.length > 1) { %>
         <nav class="u-pt-tabs" aria-label="<%= ptLabel(ptMenu) %>">
-            <% ptItems.forEach(i => { %><a href="<%= i.href %>" class="<%= i === ptCur ? 'on' : '' %>"<%- i === ptCur ? ' aria-current="page"' : '' %>><%= ptLabel(i) %></a><% }) %>
+            <% ptItems.forEach(i => { %><a href="<%= i.href %>"<%- i.external ? ' target="_blank" rel="noopener"' : '' %> class="<%= i === ptCur ? 'on' : '' %>"<%- i === ptCur ? ' aria-current="page"' : '' %>><%= ptLabel(i) %></a><% }) %>
         </nav>
         <% } else { %><div></div><% } %>
         <div class="u-crumb"><a href="/"><%= ptEn ? 'Home' : '홈' %></a><i>›</i><a href="<%= ptItems[0].href %>"><%= ptLabel(ptMenu) %></a><% if (ptItems.length > 1) { %><i>›</i><b><%= ptLabel(ptCur) %></b><% } %></div>

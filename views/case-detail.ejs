@@ -1,0 +1,176 @@
+<%- include('partials/header') %>
+<%
+    // 권리 종류에 따라 강조색을 바꿉니다 (칼럼 분류 색과 같은 계열)
+    const kindColor = { '특허': ['#4C6B55', '#E0EAE2'], '상표': ['#7D5868', '#EEE2E6'], '디자인': ['#4A6285', '#E6EBF2'] };
+    const [cc, cbg] = kindColor[item.kind] || ['#8A5A2B', '#F1E6D8'];
+    const ld = [{
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: detail.title,
+        description: description,
+        inLanguage: 'ko',
+        author: { '@type': 'Person', name: '이준혁', jobTitle: '변리사', url: siteUrl + '/about' },
+        publisher: { '@type': 'Organization', name: '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        mainEntityOfPage: canonicalUrl
+    }, {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: '홈', item: siteUrl + '/' },
+            { '@type': 'ListItem', position: 2, name: '등록 사례', item: siteUrl + '/cases' },
+            { '@type': 'ListItem', position: 3, name: detail.title, item: canonicalUrl }
+        ]
+    }];
+%>
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+<%- include('partials/page-top', { key: 'cases' }) %>
+<style>
+    .cd{--c:<%= cc %>;--c-bg:<%= cbg %>;max-width:820px;margin:0 auto;padding:36px 24px 96px;color:#2F3B40;word-break:keep-all}
+    .cd-crumb{font-size:14px;color:var(--muted)}
+    .cd-crumb a{color:var(--c);font-weight:700}
+    .cd-hero{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 32px;position:relative;overflow:hidden}
+    .cd-hero::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+    .cd-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .cd-tags span{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;background:var(--c-bg);color:var(--c)}
+    .cd-tags span.k{background:var(--c);color:#fff}
+    .cd h1{font-size:clamp(25px,3.2vw,34px);line-height:1.38;color:var(--navy);margin:14px 0 12px}
+    .cd-lead{font-size:18px;line-height:1.75;margin:0}
+    .cd-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+    .cd-fact{background:var(--c-bg);border-radius:14px;padding:14px 16px}
+    .cd-fact dt{font-size:12px;font-weight:800;color:var(--c);letter-spacing:.02em}
+    .cd-fact dd{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--navy);line-height:1.5}
+    .cd-sec{margin-top:52px}
+    .cd-sec h2{font-size:clamp(21px,2.4vw,25px);color:var(--navy);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+    .cd-sec h2::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+    .cd-sec p{font-size:17px;line-height:1.9;margin:0 0 1rem}
+    .cd-time{list-style:none;margin:0;padding:0;position:relative}
+    .cd-time::before{content:'';position:absolute;left:83px;top:8px;bottom:8px;width:2px;background:#DCD6CA}
+    .cd-time li{display:grid;grid-template-columns:72px 1fr;gap:26px;padding:9px 0;position:relative;font-size:16px;line-height:1.6}
+    .cd-time li::after{content:'';position:absolute;left:78px;top:16px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+    .cd-time li:last-child::after{background:var(--c)}
+    .cd-time b{font-size:14px;font-weight:800;color:var(--c);padding-top:1px}
+    .cd-time li:last-child span{font-weight:800;color:var(--navy)}
+    .cd-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+    .cd-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+    .cd-card h3{font-family:inherit;font-size:17px;color:var(--navy);margin:0 0 8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .cd-card h3 i{font-style:normal;flex:none;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--c-bg);color:var(--c)}
+    .cd-card p{font-size:15px;line-height:1.75;margin:0}
+    .cd-steps{list-style:none;margin:6px 0 0;padding:0;counter-reset:s}
+    .cd-steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+    .cd-steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .cd-steps b{display:block;color:var(--navy);font-size:16px;margin-bottom:4px}
+    .cd-steps span{font-size:15px;line-height:1.75}
+    .cd-quote{margin:40px 0 0;background:var(--navy);color:var(--paper);border-radius:18px;padding:26px 28px;font-size:17px;line-height:1.8}
+    .cd-quote figcaption{margin-top:10px;font-size:14px;color:#C9D1E3}
+    .cd-lessons{background:var(--c-bg);border-radius:18px;padding:24px 26px}
+    .cd-lessons h2{margin-bottom:12px}
+    .cd-lessons ul{list-style:none;margin:0;padding:0}
+    .cd-lessons li{position:relative;padding-left:28px;margin-bottom:10px;font-size:16px;line-height:1.75}
+    .cd-lessons li::before{content:'✔';position:absolute;left:0;color:var(--c);font-weight:800}
+    .cd-rel a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px;font-weight:700;color:var(--navy)}
+    .cd-rel a span{display:block;font-size:12px;font-weight:800;color:var(--c);margin-bottom:2px}
+    .cd-rel a:hover{border-color:var(--c)}
+    .cd-cta{background:var(--navy);color:var(--paper);border-radius:18px;padding:28px}
+    .cd-cta h2{color:var(--paper);margin:0 0 8px;font-size:22px}
+    .cd-cta h2::before{display:none}
+    .cd-cta p{color:#DCE2EE;font-size:16px;margin:0 0 18px}
+    .cd-cta .btns{display:flex;flex-wrap:wrap;gap:10px}
+    .cd-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800}
+    .cd-cta a.p{background:var(--teal);color:#fff}
+    .cd-cta a.o{border:1px solid #8A97B3;color:var(--paper)}
+    .cd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .cd-chips a{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #DCD6CA;color:var(--navy)}
+    .cd-others{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .cd-others a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:700;color:var(--navy);line-height:1.5}
+    .cd-others a span{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:2px}
+    .cd-note{font-size:13px;color:#9CA3AF;margin-top:28px;line-height:1.7}
+    @media (max-width:720px){
+        .cd{padding:24px 16px 72px}
+        .cd-hero{padding:22px 20px 22px 24px}
+        .cd-lead{font-size:16px}
+        .cd-facts{grid-template-columns:1fr 1fr;gap:8px}
+        .cd-fact{padding:12px}
+        .cd-fact dd{font-size:14px}
+        .cd-sec{margin-top:40px}
+        .cd-sec p{font-size:16px}
+        .cd-cards,.cd-others{grid-template-columns:1fr}
+        .cd-time::before{left:63px}
+        .cd-time li{grid-template-columns:56px 1fr;gap:22px;font-size:15px}
+        .cd-time li::after{left:58px}
+        .cd-quote{padding:20px;font-size:16px}
+    }
+</style>
+<article class="cd">
+    <div class="cd-crumb"><a href="/cases">등록 사례</a> › <%= item.field %></div>
+
+    <header class="cd-hero">
+        <div class="cd-tags"><span class="k"><%= item.kind %></span><span><%= item.field %></span></div>
+        <h1><%= detail.title %></h1>
+        <p class="cd-lead"><%= detail.lead %></p>
+        <dl class="cd-facts">
+            <% detail.facts.forEach(([k, v]) => { %><div class="cd-fact"><dt><%= k %></dt><dd><%= v %></dd></div><% }) %>
+        </dl>
+    </header>
+
+    <section class="cd-sec">
+        <h2>진행 경과</h2>
+        <ol class="cd-time">
+            <% detail.timeline.forEach(([d, t]) => { %><li><b><%= d %></b><span><%= t %></span></li><% }) %>
+        </ol>
+    </section>
+
+    <% detail.blocks.forEach(b => { %>
+    <section class="cd-sec">
+        <h2><%= b.h %></h2>
+        <% (b.p || []).forEach(p => { %><p><%= p %></p><% }) %>
+        <% if (b.cards) { %>
+        <div class="cd-cards">
+            <% b.cards.forEach(([h, t, tag]) => { %><div class="cd-card"><h3><span><%= h %></span><% if (tag) { %><i><%= tag %></i><% } %></h3><p><%= t %></p></div><% }) %>
+        </div>
+        <% } %>
+        <% if (b.steps) { %>
+        <ol class="cd-steps">
+            <% b.steps.forEach(([h, t]) => { %><li><div><b><%= h %></b><span><%= t %></span></div></li><% }) %>
+        </ol>
+        <% } %>
+    </section>
+    <% }) %>
+
+    <% if (detail.quote) { %>
+    <figure class="cd-quote">“<%= detail.quote %>”<figcaption>의뢰하신 대표님의 후기</figcaption></figure>
+    <% } %>
+
+    <section class="cd-sec cd-lessons">
+        <h2>이 사례에서 얻을 수 있는 팁</h2>
+        <ul><% detail.lessons.forEach(l => { %><li><%= l %></li><% }) %></ul>
+    </section>
+
+    <% if (detail.related.length) { %>
+    <section class="cd-sec cd-rel">
+        <h2>더 알아보기</h2>
+        <% detail.related.forEach(r => { %><a href="<%= r.href %>"<%- r.blog ? ' target="_blank" rel="noopener"' : '' %>><span><%= r.blog ? '유니크 블로그 ↗' : '유니크 특허사무소' %></span><%= r.title %></a><% }) %>
+    </section>
+    <% } %>
+
+    <section class="cd-sec cd-cta">
+        <h2>비슷한 고민이 있으신가요?</h2>
+        <p>첫 상담은 무료입니다. 대표 변리사가 직접 듣고 등록 가능성과 비용을 먼저 말씀드립니다.</p>
+        <div class="btns">
+            <a class="p" href="/contact">무료 상담 신청</a>
+            <a class="o" href="tel:032-288-7960">032-288-7960</a>
+        </div>
+        <div class="cd-chips"><% detail.services.forEach(([href, label]) => { %><a href="<%= href %>"><%= label %> →</a><% }) %></div>
+    </section>
+
+    <% if (otherCases.length) { %>
+    <section class="cd-sec">
+        <h2>다른 등록 사례</h2>
+        <div class="cd-others">
+            <% otherCases.forEach(o => { %><a href="/cases/<%= o.slug %>"><span><%= o.kind %> · <%= o.field %></span><%= o.title %></a><% }) %>
+        </div>
+    </section>
+    <% } %>
+
+    <p class="cd-note">의뢰인 보호를 위해 출원인·권리자 이름과 출원·등록 번호는 싣지 않았고, 날짜는 월까지만 적었습니다. 등록 정보는 지식재산처 KIPRIS 기록을 바탕으로 했습니다.</p>
+</article>
+<%- include('partials/footer') %>

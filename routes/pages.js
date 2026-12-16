@@ -389,8 +389,25 @@ router.get('/cases', (req, res) => {
     const { CASES, REVIEWS } = require('../lib/cases');
     res.render('cases', {
         title: '등록 사례 · 고객 후기 | 특허·상표 등록 성공 사례',
-        description: '다른 곳에서 불가능하다던 발명의 특허 등록, 흔한 이름을 넘어선 상표 등록, 대표자 명의 특허의 법인 이전까지. 인천 청라 유니크 특허사무소의 등록 사례와 고객 후기입니다.',
+        description: '다른 곳에서 불가능하다던 발명의 특허 등록, 출원 1건으로 받은 특허·실용신안, 브랜드를 지킨 상표, 모양을 지킨 디자인까지. 인천 청라 유니크 특허사무소의 등록 사례와 고객 후기입니다.',
         cases: CASES, reviews: REVIEWS
+    });
+});
+
+// 등록 사례 상세 글 (데이터는 lib/case-details.js, 카드 요약은 lib/cases.js)
+router.get('/cases/:slug', (req, res, next) => {
+    if (res.locals.lang === 'en') return next();
+    const { CASES } = require('../lib/cases');
+    const { DETAILS } = require('../lib/case-details');
+    const item = CASES.find(c => c.slug === req.params.slug);
+    const detail = item && DETAILS[item.slug];
+    if (!detail) return next();
+    res.render('case-detail', {
+        title: detail.title + ' | 등록 사례',
+        description: detail.description,
+        ogType: 'article',
+        item, detail,
+        otherCases: CASES.filter(c => c !== item && c.slug).slice(0, 4)
     });
 });
 
@@ -586,7 +603,7 @@ const SITEMAP_PAGES = [
     ['/', 'weekly', '1.0'], ['/incheon', 'monthly', '0.9'], ['/about', 'monthly', '0.8'], ['/column', 'weekly', '0.9'],
     ['/column/strategy', 'weekly', '0.7'], ['/column/patent', 'weekly', '0.7'], ['/column/trademark', 'weekly', '0.7'],
     ['/newsletter', 'weekly', '0.8'], ['/gov-support', 'weekly', '0.9'], ['/contact', 'monthly', '0.7'], ['/location', 'monthly', '0.7'],
-    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ...require('../lib/situation-guides').GUIDES.map(g => [`/situations/${g.slug}`, 'monthly', '0.7']), ['/cases', 'monthly', '0.7'], ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
+    ['/patent', 'monthly', '0.8'], ['/price', 'monthly', '0.8'], ['/situations', 'monthly', '0.7'], ...require('../lib/situation-guides').GUIDES.map(g => [`/situations/${g.slug}`, 'monthly', '0.7']), ['/cases', 'monthly', '0.7'], ...require('../lib/cases').CASES.filter(c => c.slug).map(c => [`/cases/${c.slug}`, 'monthly', '0.6']), ['/trademark', 'monthly', '0.8'], ['/design', 'monthly', '0.8'],
     ['/startup', 'monthly', '0.8'], ['/dispute-transfer', 'monthly', '0.8'], ['/subscribe', 'monthly', '0.5']
 ];
 
