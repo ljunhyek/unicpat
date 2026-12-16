@@ -1,6 +1,12 @@
 <%- include('partials/header') %>
 <%- include('partials/page-top', { key: 'cases' }) %>
-<link rel="stylesheet" href="/css/home-beige.css?v=20261216f">
+<link rel="stylesheet" href="/css/home-beige.css?v=20261217a">
+<script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '유니크 특허사무소 등록 사례',
+    itemListElement: cases.filter(c => c.slug).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: siteUrl + '/cases/' + c.slug, name: c.title }))
+}).replace(/</g, '\\u003c') %></script>
 <div class="b-home">
 <%- include('partials/cases-reviews', { cases, reviews, showMore: false }) %>
 <section class="b-sec">
