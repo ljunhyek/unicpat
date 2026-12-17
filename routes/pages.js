@@ -682,6 +682,51 @@ ${urls.join('\n')}
 </urlset>`);
 });
 
+// RSS 피드: 새 칼럼·상황별 안내·등록 사례를 검색엔진(네이버·다음)에 알림 (한국어 글만)
+const xmlEsc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rssDate = d => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(`${d}T09:00:00+09:00`).toUTCString() : '');
+
+router.get('/rss.xml', async (req, res) => {
+    const { data, error } = await supabase.from('columns').select('title, url, published_on, summary, summary_ready')
+        .eq('summary_ready', true).order('published_on', { ascending: false }).limit(30);
+    if (error) console.error('RSS columns error:', error.message);
+    const site = res.locals.siteUrl;
+    const columns = withColumnLinks((data || []).filter(c => c.title)).filter(c => c.internal);
+    const { GUIDES } = require('../lib/situation-guides');
+    const { CASES } = require('../lib/cases');
+    const { DETAILS } = require('../lib/case-details');
+    const items = [
+        ...columns.map(c => ({ title: c.title, link: c.href, date: c.published_on, desc: c.summary, cat: '칼럼' })),
+        ...GUIDES.map(g => ({ title: g.title, link: `/situations/${g.slug}`, date: g.date, desc: g.description, cat: '상황별 안내' })),
+        ...CASES.filter(c => c.slug).map(c => ({ title: c.title, link: `/cases/${c.slug}`, date: '', desc: (DETAILS[c.slug] || {}).description || c.problem, cat: '등록 사례' }))
+    ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const newest = items.find(i => i.date);
+    const body = items.map(i => {
+        const link = site + i.link;
+        const pub = rssDate(i.date);
+        return `    <item>
+      <title>${xmlEsc(i.title)}</title>
+      <link>${xmlEsc(link)}</link>
+      <guid isPermaLink="true">${xmlEsc(link)}</guid>
+      <category>${i.cat}</category>${pub ? `
+      <pubDate>${pub}</pubDate>` : ''}
+      <description>${xmlEsc(String(i.desc || '').replace(/\s+/g, ' ').trim().slice(0, 300))}</description>
+    </item>`;
+    }).join('\n');
+    res.type('application/rss+xml; charset=utf-8').send(`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>유니크 특허사무소</title>
+    <link>${site}/</link>
+    <description>인천 청라 유니크 특허사무소의 특허·상표·디자인 칼럼, 상황별 안내, 등록 사례</description>
+    <language>ko</language>
+    <atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml" />${newest ? `
+    <lastBuildDate>${rssDate(newest.date)}</lastBuildDate>` : ''}
+${body}
+  </channel>
+</rss>`);
+});
+
 // 언어 전환
 // 예전 언어 전환 주소(/set-lang?lang=en) — 이제 언어는 주소(/en/...)로 나뉘므로, 보던 페이지의 해당 언어 주소로 보냄
 router.get('/set-lang', (req, res) => {
