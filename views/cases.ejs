@@ -4,7 +4,7 @@
 <script type="application/ld+json"><%- JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: lang === 'en' ? 'Unic Patent Firm registered cases' : '유니크 특허사무소 등록 사례',
+    name: lang === 'en' ? 'Unic Patent & Law Firm registered cases' : '유니크 특허사무소 등록 사례',
     itemListElement: cases.filter(c => c.slug).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: siteUrl + '/cases/' + c.slug, name: c.title }))
 }).replace(/</g, '\\u003c') %></script>
 <div class="b-home">

@@ -13,7 +13,7 @@
         datePublished: guide.date,
         dateModified: guide.updated || guide.date,
         author: { '@type': 'Person', name: en ? 'Junhyeok Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + (en ? '/en/about' : '/about') },
-        publisher: { '@type': 'Organization', name: en ? 'Unic Patent Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        publisher: { '@type': 'Organization', name: en ? 'Unic Patent & Law Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
         mainEntityOfPage: canonicalUrl,
         ...(sources.length ? { citation: sources.map(c => ({ '@type': c.type, name: en ? c.en : c.ko, url: c.url })) } : {})
     }, {
@@ -99,7 +99,7 @@
 <article class="sg">
     <div class="sg-crumb"><a href="/situations"><%= en ? 'Your Situation' : '상황별 안내' %></a> › <a href="/situations#<%= guide.group %>"><%= guide.groupName %></a></div>
     <h1><%= guide.title %></h1>
-    <p class="sg-by"><%= en ? 'Patent Attorney Junhyeok Lee, Unic Patent Firm' : '유니크 특허사무소 이준혁 변리사' %> · <%= guide.date.replace(/-/g, '.') %><% if (guide.blogUrl) { %><a class="sg-orig-top" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">원래 블로그 글 보기 ↗</a><% } %></p>
+    <p class="sg-by"><%= en ? 'Patent Attorney Junhyeok Lee, Unic Patent & Law Firm' : '유니크 특허사무소 이준혁 변리사' %> · <%= guide.date.replace(/-/g, '.') %><% if (guide.blogUrl) { %><a class="sg-orig-top" href="<%= guide.blogUrl %>" target="_blank" rel="noopener">원래 블로그 글 보기 ↗</a><% } %></p>
 
     <div class="sg-body"><%- bodyHtml %></div>
 
@@ -139,7 +139,7 @@
         <div>
             <% if (en) { %>
             <p style="font-size:13px;font-weight:800;color:var(--teal)">About the author</p>
-            <p style="font-weight:800;color:var(--navy)">Junhyeok Lee <span style="font-weight:400;font-size:14px;color:var(--muted)">· Patent Attorney, Founder of Unic Patent Firm</span></p>
+            <p style="font-weight:800;color:var(--navy)">Junhyeok Lee <span style="font-weight:400;font-size:14px;color:var(--muted)">· Patent Attorney, Founder of Unic Patent & Law Firm</span></p>
             <p style="font-size:15px;margin-top:4px">Junhyeok Lee passed the Korean patent attorney exam in 2004 and has handled patents and trademarks for large companies, research institutes and SMEs for 20 years. He meets clients in Cheongna, Incheon, and consults by phone or video from anywhere.</p>
             <% } else { %>
             <p style="font-size:13px;font-weight:800;color:var(--teal)">이 글을 쓴 사람</p>

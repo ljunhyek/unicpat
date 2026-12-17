@@ -106,7 +106,7 @@ router.get('/', async (req, res) => {
         res.render('index', {
             title: '유니크 특허사무소',
             titleEn: 'Patent & Trademark Attorney in Incheon, Korea',
-            descriptionEn: 'Unic Patent Firm in Cheongna, Incheon, Korea. A patent attorney with 20 years of experience handles patent, trademark and design filings and IP disputes.',
+            descriptionEn: 'Unic Patent & Law Firm in Cheongna, Incheon, Korea. A patent attorney with 20 years of experience handles patent, trademark and design filings and IP disputes.',
             description: '인천 청라 유니크 특허사무소. 20년 경력 이준혁 변리사가 인천 서구·청라·송도·검단 기업과 스타트업의 특허·상표·디자인 출원부터 정부지원사업 연계, 아이디어 사업화까지 처음부터 끝까지 직접 상담합니다.',
             posts,
             categories: COLUMN_CATEGORIES,
@@ -129,8 +129,8 @@ router.get('/', async (req, res) => {
 router.get('/about', (req, res) => {
     res.render('about', {
         title: '유니크 소개 | 인천 청라 20년 경력 변리사 이준혁',
-        titleEn: 'About Unique Patent Firm in Incheon, Korea',
-        descriptionEn: 'Differentiated services built on 20 years of expertise and real-world startup experience. Meet the team at Unic Patent Firm and see what sets us apart.',
+        titleEn: 'About Unic Patent & Law Firm in Incheon, Korea',
+        descriptionEn: 'Differentiated services built on 20 years of expertise and real-world startup experience. Meet the team at Unic Patent & Law Firm and see what sets us apart.',
         description: '2014년 개업한 인천 청라 유니크 특허사무소를 소개합니다. 20년 경력 이준혁 변리사의 경력과 실전 창업 경험, 인천 지역 기업을 위한 특허·상표·디자인 서비스와 함께하는 구성원을 만나 보세요.',
     });
 });
@@ -185,7 +185,7 @@ async function renderColumnList(req, res, next, category) {
         descriptionEn: category ? undefined : 'Practical, expert articles on intellectual property in Korea: patents, trademarks and designs, AI patents, overseas filing and more.',
         description: category
             ? (en
-                ? `All Unique Column posts on ${name}, newest first: practical articles on Korean IP by a patent attorney at Unic Patent Firm, Incheon.`
+                ? `All Unique Column posts on ${name}, newest first: practical articles on Korean IP by a patent attorney at Unic Patent & Law Firm, Incheon.`
                 : `유니크 특허사무소 이준혁 변리사의 '${name}' 칼럼 전체 목록입니다. 인천 청라 유니크 특허사무소 변리사가 인천 지역 기업과 창업자에게 필요한 실무 정보를 최신 글부터 차례로 정리했습니다.`)
             : '이준혁 변리사가 쓰는 유니크 칼럼. 특허 출원, 상표·디자인 등록, 지식재산 전략, AI 특허, 해외 출원, 정부지원사업까지 인천 지역 기업과 창업자에게 필요한 지식재산 실무 정보를 쉽게 정리합니다.',
         category,
@@ -370,7 +370,7 @@ router.get('/contact', (req, res) => {
     res.render('contact', {
         title: '상담 신청 | 인천 변리사 특허·상표 무료 상담',
         titleEn: 'Contact a Patent Attorney in Incheon, Korea',
-        descriptionEn: 'Contact Unic Patent Firm in Cheongna, Incheon, Korea by phone, email or form. A patent attorney replies personally, and your first consultation is free.',
+        descriptionEn: 'Contact Unic Patent & Law Firm in Cheongna, Incheon, Korea by phone, email or form. A patent attorney replies personally, and your first consultation is free.',
         description: '인천 청라 유니크 특허사무소 상담 신청. 전화 032-288-7960, 메일, 상담 신청 폼으로 문의하시면 변리사가 직접 답변드립니다. 첫 상담은 무료이며, 예약 후 청라 사무실에서 방문 상담도 가능합니다.'
     });
 });
@@ -380,7 +380,7 @@ router.get('/price', (req, res) => {
     res.render('price', {
         title: '비용 안내 | 인천 특허출원·상표등록·디자인등록 비용',
         titleEn: 'Patent, Trademark & Design Fees in Korea',
-        descriptionEn: 'Patent, trademark and design filing fees in Korea at Unic Patent Firm, Incheon: attorney fees, official KIPO fees and ways to cut costs with fee reductions.',
+        descriptionEn: 'Patent, trademark and design filing fees in Korea at Unic Patent & Law Firm, Incheon: attorney fees, official KIPO fees and ways to cut costs with fee reductions.',
         description: '인천 청라 유니크 특허사무소의 특허·실용신안, 상표, 디자인 출원 비용 안내. 출원부터 등록까지 대리인 수수료와 특허청 관납료, 관납료 감면과 정부지원사업으로 비용을 줄이는 방법까지 한곳에 정리했습니다.'
     });
 });
@@ -393,7 +393,7 @@ router.get('/cases', (req, res) => {
         const en = require('../lib/en');
         return res.render('cases', {
             title: 'Registered Cases & Client Reviews',
-            descriptionEn: 'Patents, trademarks and designs registered by Unic Patent Firm in Incheon, Korea: what the problem was, how we solved it and what the result was, plus reviews from our clients.',
+            descriptionEn: 'Patents, trademarks and designs registered by Unic Patent & Law Firm in Incheon, Korea: what the problem was, how we solved it and what the result was, plus reviews from our clients.',
             cases: CASES.map(en.caseEn), reviews: en.reviewsEn(REVIEWS)
         });
     }
@@ -440,7 +440,7 @@ router.get('/situations', (req, res) => {
         return res.render('situations', {
             guideGroups: en.groupsEn(GROUPS), guides: GUIDES.map(en.guideEn).filter(Boolean),
             title: 'Your Situation | Before Filing, Examination, After Registration, Disputes, Funding',
-            descriptionEn: 'Filing before a product launch, products already on sale, office actions, annuity fees, trademark warning letters and funding with patents. What you need to know in each situation, from Unic Patent Firm in Incheon, Korea.'
+            descriptionEn: 'Filing before a product launch, products already on sale, office actions, annuity fees, trademark warning letters and funding with patents. What you need to know in each situation, from Unic Patent & Law Firm in Incheon, Korea.'
         });
     }
     res.render('situations', {
@@ -482,7 +482,7 @@ router.get('/location', (req, res) => {
     res.render('location', {
         title: '찾아오시는 길 | 인천 청라 특허사무소 위치·주차 안내',
         titleEn: 'Location & Directions in Cheongna, Incheon',
-        descriptionEn: 'Directions to Unic Patent Firm: Bldg 103 Rm 279, Cheongna Sun & Builder Terrace, Cheongna, Incheon. Underground parking available; please book before visiting.',
+        descriptionEn: 'Directions to Unic Patent & Law Firm: Bldg 103 Rm 279, Cheongna Sun & Builder Terrace, Cheongna, Incheon. Underground parking available; please book before visiting.',
         description: '인천 청라 유니크 특허사무소 찾아오시는 길. 청라썬앤빌더테라스 103동 2층 279호, 건물 지하주차장 이용 가능, 청라센트럴에일린의뜰 정류장에서 도보 3~5분. 방문 상담은 예약 후 이용해 주세요.'
     });
 });
@@ -501,7 +501,7 @@ router.get('/patent', (req, res) => {
     res.render('patent', {
         title: '인천 특허출원·실용신안 | 특허 출원 절차와 비용',
         titleEn: 'Patent & Utility Model Applications',
-        descriptionEn: 'Patent and utility model applications in Korea with Unic Patent Firm, Incheon. A patent attorney with 20 years of experience quotes costs up front.',
+        descriptionEn: 'Patent and utility model applications in Korea with Unic Patent & Law Firm, Incheon. A patent attorney with 20 years of experience quotes costs up front.',
         description: '인천 청라 유니크 특허사무소의 특허·실용신안 출원 안내. 20년 경력 변리사가 선행기술조사로 등록 가능성을 먼저 확인하고, 출원부터 등록까지 비용을 미리 안내합니다. 인천 서구·송도·남동 중소기업·스타트업 정부지원사업 연계.',
     });
 });
@@ -510,7 +510,7 @@ router.get('/trademark', (req, res) => {
     res.render('trademark', {
         title: '인천 상표등록 | 상표출원 절차와 비용, 등록 가능성 무료 검토',
         titleEn: 'Trademark Registration',
-        descriptionEn: 'Trademark registration in Korea with Unic Patent Firm, Incheon: protect your brand name and logo, with the filing process, costs per class and fee reductions.',
+        descriptionEn: 'Trademark registration in Korea with Unic Patent & Law Firm, Incheon: protect your brand name and logo, with the filing process, costs per class and fee reductions.',
         description: '인천 청라 유니크 특허사무소의 상표등록 안내. 상호·브랜드·로고 등록 가능성 검토는 무료이며, 상표출원 절차와 비용(1상품류 기준), 관납료 감면, 10년 갱신까지 인천 변리사가 직접 챙겨 드립니다.',
     });
 });
@@ -519,7 +519,7 @@ router.get('/design', (req, res) => {
     res.render('design', {
         title: '인천 디자인등록 | 디자인 출원 절차와 비용',
         titleEn: 'Design Registration',
-        descriptionEn: 'Design registration in Korea with Unic Patent Firm, Incheon. Protect the look of your products and packaging and stop copycats: process and costs explained.',
+        descriptionEn: 'Design registration in Korea with Unic Patent & Law Firm, Incheon. Protect the look of your products and packaging and stop copycats: process and costs explained.',
         description: '인천 청라 유니크 특허사무소의 디자인등록 안내. 제품 외형과 패키지 디자인을 디자인권으로 보호해 모방 제품을 막습니다. 디자인 출원 절차와 비용, 등록 가능성 무료 검토까지 인천 변리사가 직접 상담합니다.',
     });
 });
@@ -528,7 +528,7 @@ router.get('/startup', (req, res) => {
     res.render('startup', {
         title: '인천 스타트업 특허 | 창업 특허 전략과 정부지원사업 연계',
         titleEn: 'Startup IP Services',
-        descriptionEn: 'A patent attorney who has founded a startup helps founders with patent strategy, IP portfolios and funding. Unic Patent Firm, Incheon.',
+        descriptionEn: 'A patent attorney who has founded a startup helps founders with patent strategy, IP portfolios and funding. Unic Patent & Law Firm, Incheon.',
         description: '직접 창업해 본 변리사가 인천 지역 스타트업과 예비창업자의 특허 전략, IP 포트폴리오, 정부지원사업 연계를 도와드립니다. 인천 청라 유니크 특허사무소.'
     });
 });
@@ -537,7 +537,7 @@ router.get('/dispute-transfer', (req, res) => {
     res.render('dispute-transfer', {
         title: '인천 특허 분쟁 대응 | 경고장·침해 소송·심판 전략',
         titleEn: 'IP Dispute Resolution: Warning Letters & Infringement',
-        descriptionEn: 'From warning letters to patent and trademark infringement litigation, a patent attorney at Unic Patent Firm, Incheon sets out a clear IP dispute strategy.',
+        descriptionEn: 'From warning letters to patent and trademark infringement litigation, a patent attorney at Unic Patent & Law Firm, Incheon sets out a clear IP dispute strategy.',
         description: '경고장을 받았거나 보냈을 때, 특허·상표·디자인 침해가 의심될 때. 인천 청라 유니크 특허사무소 변리사가 경고장 대응부터 침해 소송, 심판까지 IP 분쟁의 명쾌한 대응 전략을 제시합니다.'
     });
 });

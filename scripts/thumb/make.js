@@ -46,7 +46,7 @@ h1 em{font-style:normal;color:#C2410C}
 </style></head><body><div class="bg"></div><div class="card"></div>
 <div class="wrap"><span class="tag">${esc(s.tag)}</span><h1>${fmtTitle(s.title)}</h1><p class="sub">${esc(s.sub)}</p></div>
 <div class="flow">${boxes}</div>
-<div class="foot"><div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent Firm' : '유니크 특허사무소'}</div>
+<div class="foot"><div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent & Law Firm' : '유니크 특허사무소'}</div>
 <div>${esc(s.footRight || (en ? 'Patent Attorney Junhyek Lee · Incheon, Korea' : '이준혁 변리사 · 인천 청라'))}</div></div>
 </body></html>`;
 }
@@ -73,7 +73,7 @@ body{font-family:'Noto Sans KR','Malgun Gothic',sans-serif;background:${THEME.bg
 .tag{font-size:${en ? 30 : 34}px;font-weight:700;color:${THEME.tag};letter-spacing:${en ? '0' : '-.5px'}}
 h1{margin-top:18px;font-size:${s.size ? s.size + 6 : (en ? 60 : 66)}px;font-weight:900;line-height:1.28;letter-spacing:${en ? '-1px' : '-2px'};color:#15233F;word-break:keep-all}
 </style></head><body>
-<div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent Firm' : '유니크 특허사무소'}</div>
+<div class="brand"><img src="unique-mark.png">${en ? 'Unic Patent & Law Firm' : '유니크 특허사무소'}</div>
 <p class="tag">${esc(s.tag)}</p><h1>${title}</h1>
 </body></html>`;
 }

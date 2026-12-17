@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <% if (lang === 'en') { %>
-    <title><%= typeof titleEn !== 'undefined' ? titleEn : title %> - Unic Patent Firm</title>
+    <title><%= typeof titleEn !== 'undefined' ? titleEn : title %> - Unic Patent &amp; Law Firm</title>
     <meta name="description" content="<%= typeof descriptionEn !== 'undefined' ? descriptionEn : typeof description !== 'undefined' && description ? description : 'A patent attorney with 20 years of experience providing expert solutions in patent, trademark, design applications, IP disputes, and startup consulting.' %>">
     <% } else { %>
     <title><%= title === '유니크 특허사무소' ? '인천 특허사무소 | 청라 변리사 특허·상표·디자인 출원 상담 - 유니크 특허사무소' : title + ' - 유니크 특허사무소' %></title>
@@ -21,9 +21,9 @@
     <% if (googleVerification) { %><meta name="google-site-verification" content="<%= googleVerification %>"><% } %>
     <% if (naverVerification) { %><meta name="naver-site-verification" content="<%= naverVerification %>"><% } %>
     <meta property="og:type" content="<%= typeof ogType !== 'undefined' && ogType ? ogType : 'website' %>">
-    <meta property="og:site_name" content="<%= lang === 'en' ? 'Unic Patent Firm' : '유니크 특허사무소' %>">
+    <meta property="og:site_name" content="<%= lang === 'en' ? 'Unic Patent & Law Firm' : '유니크 특허사무소' %>">
     <% if (lang === 'en') { %>
-    <meta property="og:title" content="<%= typeof titleEn !== 'undefined' ? titleEn : title %> - Unic Patent Firm">
+    <meta property="og:title" content="<%= typeof titleEn !== 'undefined' ? titleEn : title %> - Unic Patent &amp; Law Firm">
     <% } else { %>
     <meta property="og:title" content="<%= title === '유니크 특허사무소' ? '유니크 특허사무소 | 인천 청라 특허·상표 출원 상담' : title + ' - 유니크 특허사무소' %>">
     <% } %>
@@ -39,7 +39,8 @@
         '@context': 'https://schema.org',
         '@type': 'LegalService',
         name: '유니크 특허사무소',
-        alternateName: 'Unic Patent Firm',
+        legalName: '유니크특허법률사무소',
+        alternateName: ['유니크특허법률사무소', 'Unic Patent & Law Firm'],
         url: siteUrl + '/',
         logo: siteUrl + '/images/unic_logo.png',
         image: siteUrl + '/images/unic_logo.png',
@@ -101,7 +102,7 @@
     </div>
     <header class="u-head">
         <div class="u-wrap u-head-in">
-            <a href="/" class="u-logo" aria-label="<%= isEn ? 'Unic Patent Firm home' : '유니크 특허사무소 홈' %>">
+            <a href="/" class="u-logo" aria-label="<%= isEn ? 'Unic Patent & Law Firm home' : '유니크 특허사무소 홈' %>">
                 <img src="/images/unique-mark.png" alt="" width="34" height="34">
                 <span><b><%= isEn ? 'Unic' : '유니크' %></b><small><%= isEn ? 'Patent Firm' : '특허사무소' %></small></span>
             </a>
