@@ -1,6 +1,8 @@
 <%- include('partials/header') %>
 <%
     const en = lang === 'en';
+    // 근거 법령·판례·공식 자료 (lib/guide-sources.js)
+    const sources = guideSources || [];
     // 검색엔진용 구조화 데이터: 글 정보, 이동 경로(홈 › 상황별 안내 › 글), 자주 묻는 질문
     const ld = [{
         '@context': 'https://schema.org',
@@ -12,7 +14,8 @@
         dateModified: guide.updated || guide.date,
         author: { '@type': 'Person', name: en ? 'Junhyeok Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + (en ? '/en/about' : '/about') },
         publisher: { '@type': 'Organization', name: en ? 'Unic Patent Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
-        mainEntityOfPage: canonicalUrl
+        mainEntityOfPage: canonicalUrl,
+        ...(sources.length ? { citation: sources.map(c => ({ '@type': c.type, name: en ? c.en : c.ko, url: c.url })) } : {})
     }, {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
@@ -59,6 +62,11 @@
     .sg-body table.sg-quote td{font-size:15px;color:#374151}
     .sg-sec{margin-top:48px}
     .sg-sec h2{font-size:22px;color:var(--navy);margin:0 0 14px}
+    .sg-src ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+    .sg-src li{padding:12px 18px;border-top:1px solid var(--line);line-height:1.6}
+    .sg-src li:first-child{border-top:0}
+    .sg-src a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .sg-src p{margin:10px 0 0;font-size:14px;color:#6B7280}
     .sg-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
     .sg-faq summary{list-style:none;cursor:pointer;display:flex;gap:12px;padding:16px 18px;font-weight:700;color:var(--navy)}
     .sg-faq summary::-webkit-details-marker{display:none}
@@ -101,6 +109,17 @@
         <b><%= guide.blogTitle %></b>
         <em>원래 블로그 글 보러 가기 ↗</em>
     </a>
+    <% } %>
+
+    <% if (sources.length) { %>
+    <section class="sg-sec sg-src">
+        <h2><%= en ? 'Legal basis and official sources' : '근거 법령·공식 자료' %></h2>
+        <ul>
+            <% sources.forEach(c => { %><li><a href="<%= c.url %>" target="_blank" rel="noopener"><%= en ? c.en : c.ko %></a></li>
+            <% }) %>
+        </ul>
+        <p><%= en ? 'Statutes link to the Korea Law Information Center (Ministry of Government Legislation). Check the current text there, as laws are amended.' : '법령과 판례는 법제처 국가법령정보센터로 연결됩니다. 법령은 개정될 수 있으니 최신 조문을 함께 확인하세요.' %></p>
+    </section>
     <% } %>
 
     <% if (guide.faqs.length) { %>

@@ -462,7 +462,8 @@ router.get('/situations/:slug', (req, res, next) => {
         const others = [...GUIDES.filter(x => x !== guide && x.group === guide.group), ...GUIDES.filter(x => x.group !== guide.group)].map(en.guideEn).filter(Boolean).slice(0, 4);
         return res.render('situation-post', {
             title: g.title, description: g.description, descriptionEn: g.description, ogType: 'article',
-            guide: g, bodyHtml: renderBody(g.body), otherGuides: others
+            guide: g, bodyHtml: renderBody(g.body), otherGuides: others,
+            guideSources: require('../lib/guide-sources').sourcesFor(guide.slug)
         });
     }
     res.render('situation-post', {
@@ -471,6 +472,7 @@ router.get('/situations/:slug', (req, res, next) => {
         ogType: 'article',
         guide,
         bodyHtml: renderBody(guide.body),
+        guideSources: require('../lib/guide-sources').sourcesFor(guide.slug),
         // 같은 단계 글을 먼저, 모자라면 다른 단계 글로 4개까지
         otherGuides: [...GUIDES.filter(g => g !== guide && g.group === guide.group), ...GUIDES.filter(g => g.group !== guide.group)].slice(0, 4)
     });

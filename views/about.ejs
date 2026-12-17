@@ -1,5 +1,37 @@
 <%- include('partials/header') %>
 <%
+    // 검색엔진·AI 검색용 변리사 정보 (이 페이지 '주요 경력'에 적힌 사실만)
+    const aboutLd = {
+        '@context': 'https://schema.org',
+        '@type': 'ProfilePage',
+        url: canonicalUrl,
+        inLanguage: lang === 'en' ? 'en' : 'ko',
+        mainEntity: {
+            '@type': 'Person',
+            name: lang === 'en' ? 'Junhyeok Lee' : '이준혁',
+            alternateName: lang === 'en' ? '이준혁' : 'Junhyeok Lee',
+            jobTitle: lang === 'en' ? 'Patent Attorney (Korea)' : '변리사',
+            description: lang === 'en'
+                ? 'Korean patent attorney who passed the 42nd Korean Patent Attorney Examination in 2004, worked at patent law firms from 2006 to 2014 handling filings for Samsung Electronics, Samsung Advanced Institute of Technology, Hyosung, KAIST and GIST, and founded Unic Patent Firm in Cheongna, Incheon in 2014.'
+                : '2004년 제42회 변리사 시험에 합격해 2006~2014년 특허법률사무소에서 삼성전자, 삼성종합기술원, 효성, 카이스트, 광주과학기술원 등의 특허 출원을 맡았고, 2014년 인천 청라에 유니크 특허사무소를 열었습니다.',
+            image: siteUrl + '/images/redesign/attorney-face.webp',
+            url: canonicalUrl,
+            worksFor: { '@type': 'LegalService', name: lang === 'en' ? 'Unic Patent Firm' : '유니크 특허사무소', url: siteUrl + (lang === 'en' ? '/en' : '/') },
+            hasCredential: {
+                '@type': 'EducationalOccupationalCredential',
+                credentialCategory: lang === 'en' ? 'Professional license' : '국가전문자격',
+                name: lang === 'en' ? 'Korean Patent Attorney (passed the 42nd Patent Attorney Examination, 2004)' : '변리사 (제42회 변리사 시험 합격, 2004)'
+            },
+            knowsAbout: lang === 'en'
+                ? ['Patent applications', 'Utility models', 'Trademark registration', 'Design registration', 'Patent invalidation trials', 'Scope of rights confirmation trials']
+                : ['특허 출원', '실용신안', '상표 등록', '디자인 등록', '특허 무효심판', '권리범위 확인 심판'],
+            workLocation: { '@type': 'Place', name: lang === 'en' ? 'Cheongna, Incheon, South Korea' : '인천 청라' },
+            sameAs: ['https://blog.naver.com/unicpat']
+        }
+    };
+%>
+<script type="application/ld+json"><%- JSON.stringify(aboutLd).replace(/</g, '\\u003c') %></script>
+<%
     const en = lang === 'en';
     const principles = en ? [
         ['Free Consultation,<br>Costs Up Front', 'Your first consultation is free. We itemize the costs of filing, examination responses and registration before any work begins.'],

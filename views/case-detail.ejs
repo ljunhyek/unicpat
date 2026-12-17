@@ -22,6 +22,18 @@
             { '@type': 'ListItem', position: 3, name: detail.title, item: canonicalUrl }
         ]
     }];
+    // 자주 묻는 질문: 새 내용을 만들지 않고, 이 사례에 이미 적힌 권리·경과·팁을 질문과 답으로 묶음
+    const join = rows => rows.map(r => Array.isArray(r) ? r.filter(Boolean).join(': ') : r).join(en ? '; ' : ' / ');
+    const caseFaqs = [
+        detail.facts && detail.facts.length && { q: en ? 'What rights were registered in this case?' : '이 사례에서는 어떤 권리를 받았나요?', a: join(detail.facts) },
+        detail.timeline && detail.timeline.length && { q: en ? 'How long did it take from filing to registration?' : '출원부터 등록까지 어떻게 진행됐나요?', a: join(detail.timeline) },
+        detail.lessons && detail.lessons.length && { q: en ? 'What should I keep in mind in a similar situation?' : '비슷한 상황이라면 무엇을 기억하면 좋을까요?', a: detail.lessons.join(' ') }
+    ].filter(Boolean);
+    if (caseFaqs.length) ld.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: caseFaqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+    });
 %>
 <script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
 <%- include('partials/page-top', { key: 'cases' }) %>
@@ -63,6 +75,12 @@
     .cd-steps span{font-size:15px;line-height:1.75}
     .cd-quote{margin:40px 0 0;background:var(--navy);color:var(--paper);border-radius:18px;padding:26px 28px;font-size:17px;line-height:1.8}
     .cd-quote figcaption{margin-top:10px;font-size:14px;color:#C9D1E3}
+    .cd-faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+    .cd-faq summary{list-style:none;cursor:pointer;display:flex;gap:12px;padding:16px 18px;font-weight:700;color:var(--navy);font-size:16px}
+    .cd-faq summary::-webkit-details-marker{display:none}
+    .cd-faq summary b{color:var(--c)}
+    .cd-faq .a{display:flex;gap:12px;padding:0 18px 18px;line-height:1.8;font-size:16px}
+    .cd-faq .a b{color:#9CA3AF}
     .cd-lessons{background:var(--c-bg);border-radius:18px;padding:24px 26px}
     .cd-lessons h2{margin-bottom:12px}
     .cd-lessons ul{list-style:none;margin:0;padding:0}
@@ -145,6 +163,15 @@
         <h2><%= en ? 'Takeaways from this case' : '이 사례에서 얻을 수 있는 팁' %></h2>
         <ul><% detail.lessons.forEach(l => { %><li><%= l %></li><% }) %></ul>
     </section>
+
+    <% if (caseFaqs.length) { %>
+    <section class="cd-sec cd-faq">
+        <h2><%= en ? 'Frequently asked questions' : '자주 묻는 질문' %></h2>
+        <% caseFaqs.forEach((f, i) => { %>
+        <details<%= i === 0 ? ' open' : '' %>><summary><b>Q</b><span><%= f.q %></span></summary><div class="a"><b>A</b><span><%= f.a %></span></div></details>
+        <% }) %>
+    </section>
+    <% } %>
 
     <% if (detail.related.length) { %>
     <section class="cd-sec cd-rel">
