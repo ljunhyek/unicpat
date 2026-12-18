@@ -78,7 +78,13 @@
 <style>
 .gv-body{max-width:1400px;margin:0 auto;padding:40px 80px 110px}
 .gv-sec{scroll-margin-top:100px}
-.gv-sec+.gv-sec{margin-top:96px}
+.gv-sec+.gv-sec{margin-top:0}
+/* 2026-12-18 흰 바탕과 연한 살구색 띠 교차 (첫 화면 시안과 맞춤) */
+.gv-body{padding-top:0;padding-bottom:0}
+.gv-sec{padding:88px 0}
+#programs{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+#programs .gv-table{background:#fff}
+@media (max-width:720px){.gv-sec{padding:60px 0}}
 .gv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .gv-head h2{margin:8px 0 0;font-size:28px;font-weight:800;color:var(--navy)}
 .gv-head p{margin:8px 0 0;color:var(--muted)}

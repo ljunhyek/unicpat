@@ -14,7 +14,12 @@
 .nl-feat .cover time{color:#B7C6D4;font-size:14px}
 .nl-feat .body{padding:48px;display:flex;flex-direction:column;justify-content:center}
 .nl-feat .body p{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.8}
-.nl-head{display:flex;justify-content:space-between;align-items:flex-end;margin-top:80px;gap:16px}
+.nl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+/* 2026-12-18 흰 바탕과 연한 살구색 띠 교차 (첫 화면 시안과 맞춤) */
+.nl-body{padding-bottom:0}
+.nl-arch{margin-top:88px;padding:80px 0;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+.nl-sub{margin-top:0!important;padding:88px 0!important;border-top:0!important}
+@media (max-width:720px){.nl-arch{margin-top:60px;padding:56px 0}.nl-sub{padding:60px 0!important}}
 .nl-head h2{margin:8px 0 0;font-size:28px;font-weight:800;color:var(--navy)}
 .nl-issues{margin-top:24px}
 .nl-issues a{display:grid;grid-template-columns:200px 1fr 120px;gap:24px;align-items:center;padding:22px 8px;border-bottom:1px solid var(--line)}
@@ -60,6 +65,7 @@
     </div>
     <% } %>
 
+    <div class="nl-arch">
     <div class="nl-head">
         <div><div class="u-eyebrow">Archive</div><h2>지난 뉴스레터</h2></div>
         <a class="u-more" href="#subscribe">뉴스레터 구독 신청</a>
@@ -69,6 +75,7 @@
         <a href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><span class="tag"><%= t.tag %></span><b><%= t.title %></b><time><%= item.date %></time></a>
         <% }) %>
         <% if (!list.length) { %><p style="padding:24px 0;color:var(--muted)">곧 첫 뉴스레터가 발행됩니다.</p><% } %>
+    </div>
     </div>
 
     <section class="nl-sub" id="subscribe">
