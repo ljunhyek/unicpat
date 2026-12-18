@@ -11,17 +11,16 @@
     const ptCur = ptItems.find(i => !i.anchor && ptPath === i.href)
         || ptItems.slice().reverse().find(i => !i.anchor && ptPath.startsWith(i.href + '/'))
         || ptItems[0];
-    const ptTabs = ptItems.filter(i => !i.hidden); // 숨긴 메뉴(특허·상표·디자인)는 탭에도 안 보임
 %>
 <div class="u-pt">
     <div class="u-pt-title"><span><%= ptLabel(ptMenu) %></span></div>
     <div class="u-pt-banner" style="background-image:url('<%= ptMenu.banner %>')" role="img" aria-label=""><span><%= ptMenu.tag %></span></div>
     <div class="u-pt-bar">
-        <% if (ptTabs.length > 1) { %>
+        <% if (ptItems.length > 1) { %>
         <nav class="u-pt-tabs" aria-label="<%= ptLabel(ptMenu) %>">
-            <% ptTabs.forEach(i => { %><a href="<%= i.href %>"<%- i.external ? ' target="_blank" rel="noopener"' : '' %> class="<%= i === ptCur ? 'on' : '' %>"<%- i === ptCur ? ' aria-current="page"' : '' %>><%= ptLabel(i) %></a><% }) %>
+            <% ptItems.forEach(i => { %><a href="<%= i.href %>"<%- i.external ? ' target="_blank" rel="noopener"' : '' %> class="<%= i === ptCur ? 'on' : '' %>"<%- i === ptCur ? ' aria-current="page"' : '' %>><%= ptLabel(i) %></a><% }) %>
         </nav>
         <% } else { %><div></div><% } %>
-        <div class="u-crumb"><a href="/"><%= ptEn ? 'Home' : '홈' %></a><i>›</i><a href="<%= ptItems[0].href %>"><%= ptLabel(ptMenu) %></a><% if (ptItems.length > 1) { %><i>›</i><b><%= ptLabel(ptCur) %></b><% } %></div>
+        <div class="u-crumb"><a href="/"><%= ptEn ? 'Home' : '홈' %></a><i>›</i><a href="<%= ptItems[0].href %>"><%= ptLabel(ptMenu) %></a><%# 현재 페이지 이름은 바로 옆 탭에 이미 있어서 빼둠 %></div>
     </div>
 </div>
