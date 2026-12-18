@@ -1,5 +1,6 @@
-/* 한국어 메인 화면 (2026-12 베이지 리디자인) — views/partials/home-beige.ejs */
-.b-home{--ink:#15233F;--paper:#F6F4EF;--sand:#EDE8DC;--line:#E2DED5;--accent:#C2410C;--accent-2:#F4A57A;--body:#374151;--muted:#4B5563;--serif:'Noto Serif KR',serif;color:var(--ink);background:var(--paper);line-height:1.6}
+/* 메인 화면 — views/partials/home-beige.ejs
+   2026-12-18 2차 시안 반영: 흰 바탕 + 로고 녹색, 제목은 굵은 Pretendard (맨 아래 '2차 시안' 블록) */
+.b-home{--ink:#15233F;--paper:#F7F8F6;--sand:#EDF5EF;--line:#E3E7EC;--accent:#377D47;--accent-d:#2B6538;--accent-2:#8FD0A0;--body:#374151;--muted:#5E6878;--serif:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.6;letter-spacing:-.02em}
 .b-home a{color:inherit;text-decoration:none}
 .b-home h1,.b-home h2,.b-home h3{font-family:var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .b-home h2,.b-home h1.b-h{font-size:clamp(26px,3vw,38px);line-height:1.3;margin:8px 0 0;font-weight:700}
@@ -165,3 +166,102 @@ a.b-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(21,35,63,.08)
 .b-ipbar-tx b{display:block;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px}
 .b-ipbar-tx p{margin:0;font-size:15px;color:#C9D1E3;max-width:640px}
 @media (max-width:720px){.b-ipbar-in{padding-top:32px;padding-bottom:32px}.b-ipbar .b-btn{flex:1 1 100%}}
+
+/* ===== 2차 시안 (2026-12-18) ===== */
+.b-home h1,.b-home h2{font-weight:800;letter-spacing:-.045em}
+.b-home h2,.b-home h1.b-h{font-size:clamp(28px,3.4vw,44px);line-height:1.28}
+.b-home h3{font-weight:700}
+.b-lead{font-size:18px;color:var(--muted)}
+.b-more{color:var(--accent);border-bottom:0}
+.b-more:hover{color:var(--accent-d)}
+.b-btn{border-radius:999px}
+.b-btn-ink:hover{background:#0B1528}
+.b-btn-line{border:1.5px solid var(--ink);background:#fff}
+.b-btn-accent:hover{background:var(--accent-d)}
+.b-white{border:0}
+.b-card{border-radius:18px}
+/* 첫 화면 */
+.b-hero{padding:96px 0 100px;background:linear-gradient(180deg,#fff 0%,var(--sand) 100%)}
+.b-hero-in{align-items:center;gap:64px}
+.b-tagline{display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.b-tagline::before{content:"";flex:none;width:22px;height:2px;background:currentColor}
+.b-hero h1{margin-top:20px;font-size:clamp(38px,5vw,64px);line-height:1.2;font-weight:800;letter-spacing:-.05em}
+.b-hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(55,125,71,.28) 62%)}
+.b-hero .b-lead{font-size:18px;line-height:1.7;max-width:560px}
+.b-stats{display:flex;flex-wrap:wrap;gap:10px 0;max-width:none;margin-top:36px}
+.b-stats div{display:flex;align-items:baseline;gap:6px;padding:0 18px;border-left:1px solid #C9D0D8}
+.b-stats div:first-child{padding-left:0;border-left:0}
+.b-stats dt{font-size:16px;font-weight:800;line-height:1.4}
+.b-stats dd{font-size:15px}
+.b-check{border-radius:24px;padding:32px;box-shadow:0 30px 70px -30px rgba(21,35,63,.28)}
+.b-check-top{padding-bottom:20px;border-bottom:1px solid var(--line)}
+.b-check-top img{background:var(--sand)}
+.b-q{font-size:15px;margin-top:4px}
+.b-chip{border:1.5px solid var(--line);font-weight:600;color:#444}
+.b-advice{background:var(--sand);border-radius:16px;padding:18px 20px}
+.b-advice p{font-size:16px;font-weight:600;line-height:1.6}
+.b-check .b-btn{min-height:54px}
+/* 출원 경험 */
+.b-clients{border-top:0}
+.b-clients .b-wrap{padding-top:28px;padding-bottom:28px;font-size:17px;font-weight:700;color:#8A93A0;gap:10px 34px}
+.b-clients b{font-size:14px;font-weight:700}
+/* 상황별 안내: 질문 목록 */
+.b-sec .b-grid-4:has(.b-sit){grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.b-sit{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:26px 44px 26px 8px;position:relative;background:none}
+.b-sit::after{content:"→";position:absolute;right:12px;top:28px;font-size:20px;color:#AAB2BD;transition:.15s}
+a.b-sit:hover{box-shadow:none;border-color:var(--line)}
+a.b-sit:hover::after{color:var(--accent);right:6px}
+a.b-sit:hover h3{color:var(--accent)}
+.b-sit:nth-child(odd){border-right:1px solid var(--line)}
+.b-sit:nth-child(even){padding-left:36px}
+.b-sit h3{font-size:20px;margin:6px 0}
+/* 대표 변리사: 남색 칸 */
+.b-navy{background:var(--ink);color:#fff}
+.b-home .b-navy h2{color:#fff}
+.b-navy .b-eye{color:var(--accent-2)}
+.b-navy .b-lead{color:#CBD3E0}
+.b-navy .b-timeline{border-left-color:rgba(255,255,255,.2)}
+.b-navy .b-timeline li{color:#DCE3EE}
+.b-navy .b-timeline b{color:#fff}
+.b-navy .b-timeline li::before{background:var(--accent-2)}
+.b-navy .b-more{color:var(--accent-2)}
+.b-story-ph{background-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+/* 고객 후기: 연한 녹색 칸 (남색 칸이 이어지지 않게) */
+.b-reviews{background:var(--sand);color:var(--ink)}
+.b-home .b-reviews h2{color:var(--ink)}
+.b-reviews .b-eye{color:var(--accent)!important}
+.b-review{background:#fff;border:1px solid var(--line)}
+.b-review figcaption{color:var(--muted)}
+.b-pill{background:var(--sand)}
+/* 비용 */
+.b-grid-3:has(.b-price){gap:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden}
+.b-price{border:0;border-radius:0;padding:32px}
+.b-price+.b-price{border-left:1px solid var(--line)}
+.b-price>b{font-size:34px;font-weight:800;letter-spacing:-.04em}
+/* 진행 순서 */
+.b-sand{background:#fff}
+.b-steps li{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.b-steps span{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:800;align-items:center;justify-content:center}
+.b-steps b{margin-top:14px;font-size:18px}
+/* ipbot 배너: 녹색 */
+.b-ipbar{background:var(--accent)}
+.b-ipbar-tx span{color:#DDEEDF}
+.b-ipbar-tx p{color:#E5F1E7}
+.b-ipbar .b-btn-accent{background:#fff;color:var(--accent-d)!important}
+.b-ipbar .b-btn-accent:hover{background:#F1F7F2}
+@media (max-width:720px){
+  .b-hero{padding:40px 0 48px}
+  .b-hero h1{font-size:34px;line-height:1.3}
+  .b-hero .b-lead{font-size:16px}
+  .b-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .b-stats div{padding:0;border:0;background:none}
+  .b-check{padding:22px 20px;border-radius:20px}
+  .b-clients .b-wrap{font-size:15px;gap:8px 18px}
+  .b-clients b{width:100%}
+  .b-sec .b-grid-4:has(.b-sit){grid-template-columns:1fr}
+  .b-sit,.b-sit:nth-child(even){padding:20px 36px 20px 0;border-right:0}
+  .b-sit h3{font-size:18px}
+  .b-grid-3:has(.b-price){grid-template-columns:1fr}
+  .b-price+.b-price{border-left:0;border-top:1px solid var(--line)}
+  .b-price{padding:24px}
+}

@@ -5,14 +5,7 @@
   .m-home{display:block}
   .u-home-page .quick-fab{display:none}
 
-  /* 머리말: 첫 화면 위에 투명하게 → 내리면 흰색 */
-  .u-home-page .u-head{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;transition:background .35s,border-color .35s}
-  .u-home-page .u-head .u-logo b,.u-home-page .u-head .u-logo small{color:#fff;transition:color .35s}
-  .u-home-page .u-head .u-menu-btn{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
-  .u-home-page .u-head.solid{background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom-color:var(--line)}
-  .u-home-page .u-head.solid .u-logo b{color:var(--navy)}
-  .u-home-page .u-head.solid .u-logo small{color:var(--muted)}
-  .u-home-page .u-head.solid .u-menu-btn{background:#fff;border-color:var(--line);color:var(--navy)}
+  /* 2026-12-18: 투명 머리말은 예전 모바일 첫 화면(.m-home, 지금은 안 씀)용이라 뺌 */
 
   .m-home{--ink:#08131F;--glow:#7FD3E0}
   .u-home-page #contact,.u-home-page #faq{scroll-margin-top:72px}
