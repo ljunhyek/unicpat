@@ -59,7 +59,7 @@ function newsletterDescription(subject, html) {
         .replace(/&quot;|&#34;/g, '"').replace(/&#39;/g, "'").replace(/&[a-z#0-9]+;/gi, ' ')
         .replace(/구독하기|웹에서 보기|수신거부|‧/g, ' ')
         .replace(/\s+/g, ' ').trim();
-    return `유니크 특허사무소 뉴스레터. ${text || subject}`.slice(0, 150);
+    return `${subject} - ${text || '유니크 특허사무소 뉴스레터'}`.slice(0, 150);
 }
 
 function sendNewsletterHtml(res, subject, html) {
@@ -73,14 +73,22 @@ function sendNewsletterHtml(res, subject, html) {
         .replace(/<title>[\s\S]*?<\/title>/gi, '')
         // 지난 뉴스레터 본문의 큰 이미지는 홈페이지에서 볼 때 WebP로 (Vercel 전송량 절약)
         .replace(/\/(?:newsletter|images)\/[^"'\s)]+\.(?:png|jpe?g)/gi, src => OPTIMIZED_IMAGES[src] || src);
+    // 메일 HTML에는 페이지 제목(H1)·이미지 설명(alt)이 없어서 보충 (첫 이미지는 제목, 나머지는 장식으로 표시)
+    let imgNo = 0;
+    body = body.replace(/<img(?![^>]*\balt=)/gi, () => `<img alt="${imgNo++ ? '' : esc(subject)}"`);
+    if (!/<h1[\s>]/i.test(body)) {
+        const h1 = `<div style="max-width:640px;margin:0 auto;padding:14px 16px 6px;font-family:sans-serif"><a href="/newsletter" style="font-size:13px;color:#666;text-decoration:none">유니크 특허사무소 뉴스레터</a><h1 style="font-size:17px;line-height:1.45;margin:4px 0 0;color:#222;font-weight:700">${esc(subject)}</h1></div>`;
+        body = /<body[^>]*>/i.test(body) ? body.replace(/<body[^>]*>/i, m => m + h1) : h1 + body;
+    }
     // 방문 통계 스크립트 (/js/pv.js)
     const pv = '<script src="/js/pv.js" defer></script>';
     body = /<\/body>/i.test(body) ? body.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${pv}</body>`) : body + pv;
     if (/<html[\s>]/i.test(body)) {
+        body = body.replace(/<html(?![^>]*\blang=)/i, '<html lang="ko"');
         body = /<\/head>/i.test(body) ? body.replace(/<\/head>/i, `${head}</head>`) : body.replace(/<html[^>]*>/i, m => `${m}<head>${head}</head>`);
         return res.type('html').send(body);
     }
-    res.type('html').send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head}${body}`);
+    res.type('html').send(`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head}${body}`);
 }
 
 // 홈페이지
@@ -179,7 +187,7 @@ async function renderColumnList(req, res, next, category) {
     const pageNote = page > 1 ? (en ? ` (Page ${page})` : ` (${page}페이지)`) : '';
     res.render('column-list', {
         title: category
-            ? `${name}${pageNote} - ${en ? 'Unique Column by a Korean Patent Attorney' : '변리사가 쓰는 유니크 칼럼'}`
+            ? `${name}${pageNote} - ${en ? 'Unique Column' : '변리사가 쓰는 유니크 칼럼'}`
             : `유니크 칼럼${pageNote} | 변리사가 쓰는 특허·상표·디자인 실무 정보`,
         titleEn: category ? undefined : `Unique Column${pageNote}: Korean Patent & Trademark Insights`,
         descriptionEn: category ? undefined : 'Practical, expert articles on intellectual property in Korea: patents, trademarks and designs, AI patents, overseas filing and more.',
@@ -416,7 +424,7 @@ router.get('/cases/:slug', (req, res, next) => {
         const dEn = en.detailEn(item.slug, detail);
         if (!dEn) return res.redirect(302, '/cases/' + item.slug);
         return res.render('case-detail', {
-            title: dEn.title + ' | Cases',
+            title: dEn.title,
             description: dEn.description, descriptionEn: dEn.description,
             ogType: 'article',
             item: en.caseEn(item), detail: dEn,
@@ -439,7 +447,7 @@ router.get('/situations', (req, res) => {
         const en = require('../lib/en');
         return res.render('situations', {
             guideGroups: en.groupsEn(GROUPS), guides: GUIDES.map(en.guideEn).filter(Boolean),
-            title: 'Your Situation | Before Filing, Examination, After Registration, Disputes, Funding',
+            title: 'Korean Patent & Trademark Guides by Situation',
             descriptionEn: 'Filing before a product launch, products already on sale, office actions, annuity fees, trademark warning letters and funding with patents. What you need to know in each situation, from Unic Patent & Law Firm in Incheon, Korea.'
         });
     }
@@ -652,8 +660,8 @@ router.get('/sitemap.xml', async (req, res) => {
         supabase.rpc('newsletter_archive_list'),
         // updated_at(글을 고친 시각)이 있으면 <lastmod>로 써서 구글이 바뀐 글을 다시 수집하게 함
         // 칸이 아직 없으면(supabase/column_updated_at.sql 실행 전) 처음 쓴 날짜만 사용
-        supabase.from('columns').select('url, published_on, updated_at, title_en').eq('summary_ready', true)
-            .then(r => r.error ? supabase.from('columns').select('url, published_on, title_en').eq('summary_ready', true) : r),
+        supabase.from('columns').select('url, title, published_on, updated_at, title_en').eq('summary_ready', true)
+            .then(r => r.error ? supabase.from('columns').select('url, title, published_on, title_en').eq('summary_ready', true) : r),
         // 홈페이지 안에 본문을 저장한 뉴스레터 (HTML 업로드, 스티비에서 옮겨 온 회차)
         supabase.from('newsletters').select('title, link, date').like('link', '/newsletter/%')
     ]);
