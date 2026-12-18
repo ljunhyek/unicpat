@@ -282,10 +282,3 @@ a.b-sit:hover h3{color:var(--accent)}
   .b-more,.b-case-link,.b-review-more a{display:inline-flex;align-items:center;min-height:44px}
   .b-review-more a{border-bottom:0;text-decoration:underline;text-underline-offset:4px}
 }
-
-/* ===== 흰색·살구색 교차 (2026-12-18) =====
-   첫 화면 → 출원 경험(흰) → 상황별 안내(살구) → 등록 사례(흰) → 고객 후기(살구) → 대표(남색)
-   → 기술 분야(흰) → 비용(살구) → 진행 과정(흰) → ipbot(테라코타) → 칼럼(흰) → 자주 묻는 질문(살구) → 상담(흰) */
-.b-home .b-sec:has(.b-sit){background:var(--sand)}
-.b-home .b-sec.b-white{background:var(--sand);border-color:transparent}
-.b-home .b-price{background:#fff}
