@@ -258,3 +258,14 @@ body.u-site{background:var(--paper)}
 .u-util a{color:#F6F4EF}.u-util a:hover{color:var(--aqua)}
 .u-util b{font-weight:700}
 @media (max-width:720px){.u-util{display:none}}
+
+/* 본문 바로가기 (키보드·화면 낭독기용, 2026-12-18) */
+.u-skip{position:absolute;left:16px;top:-100px;z-index:1000;background:#fff;color:#15233F;padding:12px 18px;border-radius:8px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.u-skip:focus{top:12px;outline:3px solid #377D47;outline-offset:2px}
+/* 휴대폰에서 아래 안내 링크·더 보기 링크 누르는 영역 넓히기 */
+@media (max-width:720px){
+  .u-foot li{padding:0}
+  .u-foot li a{display:inline-block;padding:8px 0}
+  .u-more{display:inline-block;padding:10px 0}
+}
+#main:focus{outline:none}
