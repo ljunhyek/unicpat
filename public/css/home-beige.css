@@ -1,6 +1,6 @@
 /* 메인 화면 — views/partials/home-beige.ejs
-   2026-12-18 2차 시안 반영: 흰 바탕 + 로고 녹색, 제목은 굵은 Pretendard (맨 아래 '2차 시안' 블록) */
-.b-home{--ink:#15233F;--paper:#F7F8F6;--sand:#EDF5EF;--line:#E3E7EC;--accent:#377D47;--accent-d:#2B6538;--accent-2:#8FD0A0;--body:#374151;--muted:#5E6878;--serif:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.6;letter-spacing:-.02em}
+   2026-12-18 4차 시안 반영: 흰 바탕 + 테라코타 강조(로고는 녹색 유지), 제목은 굵은 Pretendard (맨 아래 '2차 시안' 블록) */
+.b-home{--ink:#15233F;--paper:#F7F8F6;--sand:#F8F3EE;--line:#E3E7EC;--accent:#B23A0B;--accent-d:#9A3412;--accent-2:#F4A57A;--body:#374151;--muted:#5E6878;--serif:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:#fff;line-height:1.6;letter-spacing:-.02em}
 .b-home a{color:inherit;text-decoration:none}
 .b-home h1,.b-home h2,.b-home h3{font-family:var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .b-home h2,.b-home h1.b-h{font-size:clamp(26px,3vw,38px);line-height:1.3;margin:8px 0 0;font-weight:700}
@@ -186,7 +186,7 @@ a.b-card:hover{border-color:var(--ink);box-shadow:0 10px 24px rgba(21,35,63,.08)
 .b-tagline{display:inline-flex;align-items:center;gap:8px;font-size:16px}
 .b-tagline::before{content:"";flex:none;width:22px;height:2px;background:currentColor}
 .b-hero h1{margin-top:20px;font-size:clamp(38px,5vw,64px);line-height:1.2;font-weight:800;letter-spacing:-.05em}
-.b-hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(55,125,71,.28) 62%)}
+.b-hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,rgba(194,65,12,.18) 62%)}
 .b-hero .b-lead{font-size:18px;line-height:1.7;max-width:560px}
 .b-stats{display:flex;flex-wrap:wrap;gap:10px 0;max-width:none;margin-top:36px}
 .b-stats div{display:flex;align-items:baseline;gap:6px;padding:0 18px;border-left:1px solid #C9D0D8}
@@ -248,7 +248,7 @@ a.b-sit:hover h3{color:var(--accent)}
 .b-ipbar-tx span{color:#DDEEDF}
 .b-ipbar-tx p{color:#E5F1E7}
 .b-ipbar .b-btn-accent{background:#fff;color:var(--accent-d)!important}
-.b-ipbar .b-btn-accent:hover{background:#F1F7F2}
+.b-ipbar .b-btn-accent:hover{background:#FBF3EC}
 @media (max-width:720px){
   .b-hero{padding:40px 0 48px}
   .b-hero h1{font-size:34px;line-height:1.3}
