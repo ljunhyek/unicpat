@@ -379,3 +379,15 @@ a.b-sit:hover::after{right:2px;background-color:var(--accent);box-shadow:0 4px 1
   .b-hero .b-btns .b-m-only{display:inline-flex}
   .b-mprof .b-timeline{margin-bottom:6px}
 }
+
+/* 휴대폰: '맡겨 본 대표님들의 이야기'를 대표 변리사 소개처럼 진한 남색 바탕으로 (2026-12-21 사용자 요청) */
+@media (max-width:720px){
+  .b-reviews{background:var(--ink);color:#fff}
+  .b-home .b-reviews h2{color:#fff}
+  .b-reviews .b-eye{color:var(--accent-2)!important}
+  .b-reviews .b-review{background:#1F3156;border-color:rgba(255,255,255,.08)}
+  .b-reviews .b-review blockquote{color:#EEF1F6}
+  .b-reviews .b-review figcaption{color:#C9D1E3}
+  .b-reviews .b-review-more a{color:var(--accent-2)}
+  .b-reviews a:focus-visible{outline-color:var(--accent-2)}
+}
