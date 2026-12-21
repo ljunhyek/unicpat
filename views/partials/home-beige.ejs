@@ -103,7 +103,7 @@
             <h1>Beside <u>your next challenge</u>, <br>Unic is there.</h1>
             <p class="b-lead">After drafting patents for SAIT and KAIST, our lead patent attorney founded an eco-friendly coffee capsule company and carried out national R&amp;D projects. So before the certificate, we ask: will this right protect your business?</p>
             <div class="b-btns">
-                <a class="b-btn b-btn-ink" href="#b-check">Check your idea’s chances</a>
+                <a class="b-btn b-btn-ink b-to-check" href="#b-check">Check your idea’s chances</a>
                 <a class="b-btn b-btn-line" href="/price">See our fees first</a>
             </div>
             <dl class="b-stats">
@@ -117,7 +117,7 @@
             <h1><u>대표님의 도전</u> 곁에, <br>유니크가 있습니다.</h1>
             <p class="b-lead">삼성종합기술원·KAIST의 특허를 쓰던 변리사가 친환경 캡슐커피 회사를 직접 창업해 국가 R&amp;D 과제까지 수행했습니다. 그래서 등록증보다 “이 권리가 사업을 지켜 주는가”를 먼저 봅니다.</p>
             <div class="b-btns">
-                <a class="b-btn b-btn-ink" href="#b-check">내 아이디어 등록 가능성 확인</a>
+                <a class="b-btn b-btn-ink b-to-check" href="#b-check">내 아이디어 등록 가능성 확인</a>
                 <a class="b-btn b-btn-line" href="/price">비용 먼저 보기</a>
             </div>
             <dl class="b-stats">
@@ -155,6 +155,18 @@
             <a class="b-btn b-btn-accent b-full" href="/contact"><%= T('이 내용으로 무료 상담 신청', 'Request a free consultation') %></a>
             <p class="b-note"><%= T('평일 기준 24시간 안에 변리사가 직접 연락드립니다.', 'A patent attorney contacts you personally within 24 hours on weekdays.') %></p>
         </div>
+
+        <%# 휴대폰 전용: 위 질문 상자 대신 대표 변리사 소개 (2026-12-21 사용자 요청) %>
+        <div class="b-mprof">
+            <div class="b-mprof-top">
+                <span class="b-mprof-ph" role="img" aria-label="<%= T('이준혁 대표 변리사', 'Lead patent attorney Junhyeok Lee') %>"></span>
+                <div><p class="b-eye"><%= T('대표 변리사', 'Lead Patent Attorney') %></p><b><%= T('이준혁', 'Junhyeok Lee') %></b></div>
+            </div>
+            <p class="b-mprof-q"><%= T('“좋은 기술이 있다고 해서 저절로 권리가 만들어지는 것은 아닙니다. 기업의 상황과 전략에 맞게, 제대로 된 권리를 만들어 드리는 것이 제 일입니다.”', '“A good technology does not turn into a right by itself. My job is to build the right protection for your company’s situation and strategy.”') %></p>
+            <ol class="b-timeline"><% bHistory.forEach(h => { %><li><b><%= h[0] %></b> · <%= h[1] %></li><% }) %></ol>
+            <a class="b-btn b-btn-accent b-full" href="/contact"><%= T('무료 상담 신청', 'Request a free consultation') %></a>
+            <a class="b-more" href="/about"><%= T('변리사 소개 · 구성원 보기 →', 'About us and our team →') %></a>
+        </div>
     </div>
 </section>
 
@@ -184,7 +196,7 @@
 <% if (homeCases.length) { %><%- include('cases-reviews', { cases: homeCases, reviews: homeReviews, showMore: true }) %><% } %>
 
 <!-- 창업해 본 변리사 -->
-<section class="b-sec b-navy">
+<section class="b-sec b-navy b-story-sec">
     <div class="b-wrap b-story">
         <div class="b-story-ph" role="img" aria-label="<%= T('이준혁 대표 변리사', 'Lead patent attorney Junhyeok Lee') %>"></div>
         <div>

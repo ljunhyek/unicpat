@@ -306,3 +306,21 @@ a.b-sit:hover h3{color:var(--accent)}
 
 /* 휴대폰에서는 첫 화면 숫자 4칸(2004·90%+·24h·0원)을 숨김 (2026-12-21 사용자 요청) */
 @media (max-width:720px){.b-stats{display:none}}
+
+/* 휴대폰: 질문 상자 대신 남색 대표 변리사 소개 (2026-12-21 사용자 요청). PC는 그대로 */
+.b-mprof{display:none}
+@media (max-width:720px){
+  .b-check,.b-to-check,.b-story-sec{display:none}
+  .b-mprof{display:block;background:var(--ink);color:#fff;border-radius:20px;padding:26px 22px 22px;margin-top:8px}
+  .b-mprof-top{display:flex;align-items:center;gap:16px}
+  .b-mprof-ph{flex:0 0 auto;width:88px;height:88px;border-radius:50%;background:#fff url('/images/redesign/attorney-face.webp') center/cover no-repeat;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+  .b-mprof .b-eye{margin:0;color:var(--accent-2)}
+  .b-mprof-top b{display:block;font-size:26px;font-weight:800;line-height:1.3}
+  .b-mprof-q{margin:18px 0 0;font-size:15px;line-height:1.7;color:#CBD3E0}
+  .b-mprof .b-timeline{margin:18px 0 20px;border-left-color:rgba(255,255,255,.2)}
+  .b-mprof .b-timeline li{color:#DCE3EE;font-size:14px}
+  .b-mprof .b-timeline b{color:#fff}
+  .b-mprof .b-timeline li::before{background:var(--accent-2)}
+  .b-mprof .b-more{display:block;margin-top:14px;text-align:center;color:var(--accent-2)}
+  .b-mprof a:focus-visible{outline-color:var(--accent-2)}
+}
