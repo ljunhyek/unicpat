@@ -53,12 +53,12 @@
     ];
     const bPricesEn = [
         { name: 'Patent · Utility Model', total: 'KRW 2.2–2.8 million', note: 'From filing to registration (if registered without an office action)', items: ['Filing KRW 1.4–1.8 million (incl. request for examination)', 'Registration KRW 1–1.3 million', 'Office action response KRW 300,000–500,000', 'We also apply for official fee reductions'] },
-        { name: 'Trademark (1 class)', total: 'KRW 400,000', note: 'Filing 200,000 + registration 200,000', items: ['Search for similar marks and an opinion on registrability', 'Selection of designated goods', 'Official fees: filing KRW 56,000, registration KRW 220,120'] },
+        { name: 'Trademark (1 class)', total: 'KRW 300,000', note: 'Filing 200,000 + registration 100,000', items: ['Search for similar marks and an opinion on registrability', 'Selection of designated goods', 'Official fees: filing KRW 56,000, registration KRW 220,120'] },
         { name: 'Design (1 application)', total: 'KRW 600,000', note: 'Filing 300,000 + registration 300,000', items: ['Choice of full, partial or secret design', 'Drawing review', 'Official fee: filing KRW 25,200'] }
     ];
     const bPrices = en ? bPricesEn : [
         { name: '특허 · 실용신안', total: '220만~280만 원', note: '출원부터 등록까지 (의견서 없이 등록 시)', items: ['출원 140만~180만 원 (심사청구 포함)', '등록 100만~130만 원', '거절이유 대응 시 의견서·보정서 30만~50만 원', '관납료 감면 신청까지 챙겨 드립니다'] },
-        { name: '상표 (1상품류)', total: '40만 원', note: '출원 20만 + 등록 20만', items: ['유사 상표 검색과 등록 가능성 의견', '지정상품 선정', '관납료: 출원 56,000원, 등록 220,120원'] },
+        { name: '상표 (1상품류)', total: '30만 원', note: '출원 20만 + 등록 10만', items: ['유사 상표 검색과 등록 가능성 의견', '지정상품 선정', '관납료: 출원 56,000원, 등록 220,120원'] },
         { name: '디자인 (1건)', total: '60만 원', note: '출원 30만 + 등록 30만', items: ['전체·부분·비밀디자인 중 방식 결정', '도면 검토', '관납료: 출원 25,200원'] }
     ];
     const bStepsEn = [
@@ -310,7 +310,7 @@
     };
     var costEn = {
         patent: 'Patent attorney fees from filing to registration: KRW 2.2–2.8 million (if registered without an office action; VAT and official fees separate)',
-        tm: 'Trademark attorney fees for 1 class, filing to registration: KRW 400,000 (VAT and official fees separate)',
+        tm: 'Trademark attorney fees for 1 class, filing to registration: KRW 300,000 (VAT and official fees separate)',
         design: 'Design attorney fees for 1 application, filing to registration: KRW 600,000 (VAT and official fees separate)'
     };
     var adv = {
@@ -321,7 +321,7 @@
     };
     var cost = {
         patent: '특허 출원~등록 대리인 수수료 220만~280만 원 (의견서 없이 등록 시, VAT·관납료 별도)',
-        tm: '상표 1상품류 출원~등록 대리인 수수료 40만 원 (VAT·관납료 별도)',
+        tm: '상표 1상품류 출원~등록 대리인 수수료 30만 원 (VAT·관납료 별도)',
         design: '디자인 1건 출원~등록 대리인 수수료 60만 원 (VAT·관납료 별도)'
     };
     if (EN) { adv = advEn; cost = costEn; }
