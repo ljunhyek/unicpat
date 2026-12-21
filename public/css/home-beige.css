@@ -391,3 +391,7 @@ a.b-sit:hover::after{right:2px;background-color:var(--accent);box-shadow:0 4px 1
   .b-reviews .b-review-more a{color:var(--accent-2)}
   .b-reviews a:focus-visible{outline-color:var(--accent-2)}
 }
+
+/* 휴대폰 첫 화면 '무료 상담 신청' 버튼을 진한 주황으로 (2026-12-21 사용자 요청) */
+.b-hero .b-btns .b-m-only{background:#C2410C;color:#fff!important}
+.b-hero .b-btns .b-m-only:hover{background:#9A3412}
