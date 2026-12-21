@@ -327,3 +327,11 @@ a.b-sit:hover h3{color:var(--accent)}
 
 /* '지금 어떤 상황이신가요?' 질문 문장을 파란색으로 (2026-12-21 사용자 요청, PC·휴대폰 공통) */
 .b-home .b-sit h3{color:#1D4ED8}
+
+/* 첫 화면: 문장 4개가 차례로 바뀜 + 파란 소개 문구 (2026-12-21 사용자 요청) */
+.b-rot{display:grid}
+.b-rot>span{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.b-rot>span.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.b-rot>span{transition:none}}
+.b-home .b-tagline-blue{color:#1D4ED8;font-size:20px;font-weight:800}
+@media (max-width:720px){.b-home .b-tagline-blue{font-size:17px}}

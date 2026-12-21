@@ -113,8 +113,9 @@
                 <div><dt>Free</dt><dd>First consultation</dd></div>
             </dl>
             <% } else { %>
-            <p class="b-eye b-tagline">직접 창업해 본 20년 차 변리사</p>
-            <h1><u>대표님의 도전</u> 곁에, <br>유니크가 있습니다.</h1>
+            <p class="b-eye b-tagline b-tagline-blue">직접 창업해 본 20년 차 전문 변리사</p>
+            <%# 네 문장이 차례로 바뀜. 같은 칸에 겹쳐 두어 높이가 흔들리지 않음 (2026-12-21 사용자 요청) %>
+            <h1 class="b-rot"><span class="on"><u>대표님의 도전</u> 곁에, <br>유니크가 있습니다.</span><span aria-hidden="true">사업해 본 변리사, <br><u>대표님의 편</u>에서 설계합니다.</span><span aria-hidden="true">사업을 이해하는 변리사, <br><u>성장을 함께하는</u> 유니크</span><span aria-hidden="true">특허 등록에서 <u>사업 성공</u>까지 <br>유니크가 함께합니다.</span></h1>
             <p class="b-lead">삼성종합기술원·KAIST의 특허를 쓰던 변리사가 친환경 캡슐커피 회사를 직접 창업해 국가 R&amp;D 과제까지 수행했습니다. 그래서 등록증보다 “이 권리가 사업을 지켜 주는가”를 먼저 봅니다.</p>
             <div class="b-btns">
                 <a class="b-btn b-btn-ink b-to-check" href="#b-check">내 아이디어 등록 가능성 확인</a>
@@ -338,5 +339,15 @@
         });
     });
     draw();
+    // 첫 화면 문장 돌리기 (움직임 줄이기 설정이면 첫 문장만)
+    var rot = document.querySelectorAll('.b-rot span');
+    if (rot.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var ri = 0;
+        setInterval(function () {
+            rot[ri].classList.remove('on'); rot[ri].setAttribute('aria-hidden', 'true');
+            ri = (ri + 1) % rot.length;
+            rot[ri].classList.add('on'); rot[ri].removeAttribute('aria-hidden');
+        }, 4000);
+    }
 })();
 </script>
