@@ -303,3 +303,6 @@ a.b-sit:hover h3{color:var(--accent)}
   .b-logos{animation:none}
   .b-marquee{overflow-x:auto}
 }
+
+/* 휴대폰에서는 첫 화면 숫자 4칸(2004·90%+·24h·0원)을 숨김 (2026-12-21 사용자 요청) */
+@media (max-width:720px){.b-stats{display:none}}
