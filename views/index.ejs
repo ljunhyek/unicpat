@@ -1,4 +1,6 @@
-<%- include('partials/header') %>
+<%- include('partials/header', { headerCta: lang === 'en' ? undefined : '상담 신청' }) %>
+<% if (lang === 'en') { %>
+<%# 영어 메인은 기존 베이지 화면(partials/home-beige.ejs)을 그대로 쓴다. 한국어 메인은 아래 home-brass(2026-12-21 확정 시안) %>
 <%
     const en = lang === 'en';
     const catName = id => { const c = (categories || []).find(c => c.id === id); return c ? (en ? c.titleEn : c.title) : (en ? 'Column' : '칼럼'); };
@@ -186,5 +188,9 @@ Purpose: Processing consultation requests · Items: Name, phone, email · Retent
     });
 })();
 </script>
+<% } else { %>
+<link rel="stylesheet" href="/css/home-brass.css?v=20261221">
+<%- include('partials/home-brass') %>
+<% } %>
 
 <%- include('partials/footer') %>

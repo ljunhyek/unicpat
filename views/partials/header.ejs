@@ -132,7 +132,7 @@
                 <div class="u-lang">
                     <a href="<%= langUrls.ko %>" hreflang="ko" lang="ko" class="<%= !isEn ? 'on' : '' %>">KO</a><span>·</span><a href="<%= langUrls.en || '/en' %>" hreflang="en" lang="en" class="<%= isEn ? 'on' : '' %>">EN</a>
                 </div>
-                <a href="/contact" class="u-btn u-btn-navy u-head-cta"><%= isEn ? 'Free Consultation' : '무료 상담' %></a>
+                <a href="/contact" class="u-btn u-btn-navy u-head-cta"><%= typeof headerCta !== 'undefined' && headerCta ? headerCta : (isEn ? 'Free Consultation' : '무료 상담') %></a>
                 <button type="button" class="u-menu-btn" aria-label="<%= isEn ? 'Open menu' : '메뉴 열기' %>" aria-expanded="false" aria-controls="u-mnav">
                     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
                 </button>

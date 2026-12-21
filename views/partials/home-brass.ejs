@@ -1,0 +1,665 @@
+<%# 메인 화면 — 2026-12-21 확정 시안(유니크_홈페이지_시안.html). 스타일: /css/home-brass.css (모든 규칙은 .nh-home 안) %>
+<div class="nh-home">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v6c0 4.4-2.9 7.4-7 9.2-4.1-1.8-7-4.8-7-9.2v-6L12 3z"/><path d="M9 12l2.1 2.1L15 10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 15.5V8.5h2.6a2.1 2.1 0 1 1 0 4.2H9.8"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.3 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.3-4-8.5s1.4-6.1 4-8.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.4 2.7-5 5.5-5s5 1.6 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.6M17 14.2c2 .5 3.2 2 3.5 4.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a1.8 1.8 0 0 1-2 1.8C10.4 18.7 5.3 13.6 4.7 5.5a1.8 1.8 0 0 1 1.8-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M4 20h9M7 16l6-6M13.5 5.5l5 5M11 8l5-5 5 5-5 5-5-5z"/></symbol>
+</svg>
+
+<!-- ============ HERO (COPY 1) ============ -->
+<section class="hero" id="top">
+  <svg class="hero-rings" viewBox="0 0 720 720" aria-hidden="true">
+    <circle cx="360" cy="360" r="330"/>
+    <circle class="ring-gold" cx="360" cy="360" r="240"/>
+    <circle cx="360" cy="360" r="150"/>
+    <circle class="ring-dot" cx="360" cy="360" r="16"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow">Incheon · Patent &amp; IP Strategy</p>
+        <h1>등록으로 끝나지 않는 특허,<br><span class="hl">사업에 쓰이는 권리</span>를 설계합니다.</h1>
+        <p class="hero-lead">삼성종합기술원·KAIST의 특허를 쓰던 변리사가 친환경 캡슐커피 회사를 직접 창업해 국가 R&amp;D 과제까지 수행했습니다. 직접 창업을 해 보았기에 매출과 시장 방어에 실제로 힘이 되는 권리를 만듭니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#contact">상담 신청 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="tel:032-288-7960"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 032-288-7960</a>
+        </div>
+        <div class="hero-badges" aria-label="주요 업무 분야">
+          <a href="/patent">특허 · 실용신안</a>
+          <a href="/trademark">상표</a>
+          <a href="/design">디자인</a>
+          <a href="/dispute-transfer">분쟁 대응</a>
+          <a href="/startup">창업 · 정부지원</a>
+          <a href="/patent">해외 출원</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS MARQUEE ============ -->
+<section class="clients" id="clients" aria-label="대표 변리사 출원 경험 기관 및 고객사">
+  <div class="clients-head"><h2 class="clients-label">대표 변리사 출원 경험</h2></div>
+  <div class="clients-marquee" aria-label="대표 변리사 출원 경험 기관 및 고객사">
+    <ul class="clients-track">
+      <li><img src="/images/clients/samsung.svg" alt="삼성전자"><span>삼성전자</span></li>
+      <li><img src="/images/clients/samsung.svg" alt="삼성종합기술원"><span>삼성종합기술원</span></li>
+      <li><img src="/images/clients/samsung.svg" alt="제일모직"><span>제일모직</span></li>
+      <li><img src="/images/clients/hyosung-chem.png" alt="효성화학"><span>효성화학</span></li>
+      <li><img src="/images/clients/kaist.svg" alt="카이스트"><span>카이스트</span></li>
+      <li><img src="/images/clients/gist.png" alt="광주과학기술원"><span>광주과학기술원</span></li>
+      <li><img src="/images/clients/sogang.png" alt="서강대"><span>서강대</span></li>
+      <li><img src="/images/clients/jbnu.png" alt="전북대"><span>전북대</span></li>
+      <li><img src="/images/clients/hoseo.png" alt="호서대"><span>호서대</span></li>
+      <li><img src="/images/clients/gachon.png" alt="가천대"><span>가천대</span></li>
+      <li><img src="/images/clients/kopti.png" alt="한국광기술원"><span>한국광기술원</span></li>
+      <li><img src="/images/clients/kier.png" alt="한국에너지기술연구원"><span>한국에너지기술연구원</span></li>
+      <li><img src="/images/clients/kgs.svg" alt="한국가스안전공사"><span>한국가스안전공사</span></li>
+      <li class="is-text"><span>전주생물소재연구소</span></li>
+    </ul>
+    <ul class="clients-track" aria-hidden="true">
+      <li><img src="/images/clients/samsung.svg" alt=""><span>삼성전자</span></li>
+      <li><img src="/images/clients/samsung.svg" alt=""><span>삼성종합기술원</span></li>
+      <li><img src="/images/clients/samsung.svg" alt=""><span>제일모직</span></li>
+      <li><img src="/images/clients/hyosung-chem.png" alt=""><span>효성화학</span></li>
+      <li><img src="/images/clients/kaist.svg" alt=""><span>카이스트</span></li>
+      <li><img src="/images/clients/gist.png" alt=""><span>광주과학기술원</span></li>
+      <li><img src="/images/clients/sogang.png" alt=""><span>서강대</span></li>
+      <li><img src="/images/clients/jbnu.png" alt=""><span>전북대</span></li>
+      <li><img src="/images/clients/hoseo.png" alt=""><span>호서대</span></li>
+      <li><img src="/images/clients/gachon.png" alt=""><span>가천대</span></li>
+      <li><img src="/images/clients/kopti.png" alt=""><span>한국광기술원</span></li>
+      <li><img src="/images/clients/kier.png" alt=""><span>한국에너지기술연구원</span></li>
+      <li><img src="/images/clients/kgs.svg" alt=""><span>한국가스안전공사</span></li>
+      <li class="is-text"><span>전주생물소재연구소</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ COPY 2 · RESPONSIBLE ============ -->
+<section class="sec sec-navy" id="about">
+  <div class="container">
+    <div class="resp-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Why Unic · 책임 진행</p>
+        <h2 class="big-copy" style="color:#fff">상담은 변리사가,<br>서류는 직원이 쓰는<br>사무소가 아닙니다.</h2>
+        <p class="lead-copy" style="color:#D3DEEA">첫 상담부터 명세서 작성, 심사 대응까지 20년 차 대표 변리사가 직접 책임집니다.</p>
+        <h3 class="profile-label">대표변리사 소개</h3>
+
+        <ol class="milestones" aria-label="대표 변리사 이준혁 약력">
+          <li class="milestone"><span class="yr">2004–2014</span><p>제42회 변리사 시험 합격, <strong>삼성전자·삼성종합기술원·KAIST</strong> 등 특허 출원 담당</p></li>
+          <li class="milestone"><span class="yr">2014</span><p><strong>유니크 특허사무소</strong> 개업 (현 유니크 특허법률사무소)</p></li>
+          <li class="milestone"><span class="yr">2019</span><p>친환경 캡슐커피 회사 창업, <strong>국가 R&amp;D 과제</strong> 수행</p></li>
+          <li class="milestone"><span class="yr">현재</span><p>인천 청라에서 특허·상표·디자인 출원 및 분쟁 대응</p></li>
+        </ol>
+
+        <a class="about-team-card" href="/about">
+          <span class="at-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <span class="at-body">
+            <strong>구성원 보기</strong>
+            <span>화학·바이오, AI·소프트웨어, 디자인까지 분야별 구성원이 함께합니다.</span>
+          </span>
+          <svg class="ic at-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="resp-card reveal d1">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>좋은 기술이 있다고 해서 저절로 권리가 만들어지는 것은 아닙니다. 기업의 상황과 전략에 맞게, 제대로 된 권리를 만들어 드리는 것이 제 일입니다.</blockquote>
+        <div class="who">
+          <figure class="avatar-photo"><img src="/images/redesign/attorney-face.webp" alt="이준혁 대표 변리사" width="600" height="600"></figure>
+          <div><strong>이준혁 대표 변리사</strong><span>유니크 특허법률사무소 · 직접 창업과 국가 R&amp;D를 겪은 20년 차 변리사</span></div>
+        </div>
+        <div class="resp-foot">
+          <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
+          <span>상담 · 선행기술조사 · 명세서 작성 · 의견서·보정서 대응을 한 사람이 끝까지 맡습니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SITUATIONS ============ -->
+<section class="sec sec-paper" id="situations">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Situations · 상황별 안내</p>
+      <h2>지금 어떤 상황이신가요?</h2>
+      <p class="lead">상담에서 가장 많이 나오는 여덟 가지 상황만 골랐습니다. 내 상황과 가까운 카드를 먼저 찾아보세요.</p>
+    </div>
+    <div class="sit-grid">
+      <a class="sit-card reveal" href="/situations/design-registration-before-launch">
+        <span class="tag">출원 전</span>
+        <h3>제품 출시 전에 무엇부터 출원할까요?</h3>
+        <p>기능과 구조는 특허·실용신안, 모양은 디자인. 둘 다 필요한지, 무엇을 먼저 낼지부터 정합니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d1" href="/situations/patent-grace-period">
+        <span class="tag">출원 전</span>
+        <h3>벌써 팔고 있는데 아직 등록할 수 있나요?</h3>
+        <p>공개한 날부터 1년 안이면 공지예외 주장으로 출원할 수 있습니다. 공개 날짜와 자료부터 정리해 오세요.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d2" href="/situations/trademark-warning-letter">
+        <span class="tag">분쟁</span>
+        <h3>상표권 침해 경고장을 받았어요</h3>
+        <p>바로 답장하지 마세요. 상표적 사용이 아니면 침해가 아닐 수 있고, 상대 권리의 범위와 무효 가능성부터 봅니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d3" href="/situations/employee-filed-company-invention">
+        <span class="tag">분쟁</span>
+        <h3>퇴사한 직원이 회사 발명을 출원했어요</h3>
+        <p>무권리자 출원은 거절·무효 사유이고, 정당한 권리자가 권리를 되찾는 절차가 있습니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal" href="/situations/inventive-step-rejection">
+        <span class="tag">심사 중</span>
+        <h3>거절이유통지서를 받았어요</h3>
+        <p>구성의 곤란성, 예측하지 못한 효과 등을 근거로 진보성을 다툽니다. 의견서·보정서로 대응합니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d1" href="/situations/missed-patent-annual-fee">
+        <span class="tag">등록 후</span>
+        <h3>연차료 납부를 깜빡했어요</h3>
+        <p>추가납부 기간이나 회복 기간 안이라면 권리를 살릴 수 있습니다. 마감일을 놓치지 않도록 미리 확인하세요.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d2" href="/situations/kibo-patent-financing">
+        <span class="tag">자금·창업</span>
+        <h3>특허로 정책자금·투자를 받고 싶어요</h3>
+        <p>기술보증기금 평가와 지원사업 가점에 맞춰 권리를 준비합니다. 투자 실사에 대비한 IP 목록도 함께 정리합니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d3" href="/situations/fast-track-examination">
+        <span class="tag">심사 중</span>
+        <h3>투자 전에 빨리 등록받아야 해요</h3>
+        <p>우선심사나 초고속 심사를 이용하면 심사 기간을 크게 줄일 수 있습니다. 출시·발표가 급하면 출원일부터 확보합니다.</p>
+        <span class="more">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+    <p class="sec-note reveal">내 상황이 보이지 않아도 괜찮습니다. 첫 상담에서 무엇을 보호해야 할지부터 함께 정리합니다. <a class="text-link" href="#contact">상담 신청 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Services · 업무 분야</p>
+      <h2>특허부터 분쟁 대응까지, <span class="accent">한 곳에서</span></h2>
+      <p class="lead">출원부터 등록 후 관리까지 대표 변리사가 직접 맡습니다. 지금 필요한 권리부터 순서대로 설계합니다.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="/patent">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="svc-no">01</span></div>
+        <h3>특허·실용신안 출원</h3>
+        <p>선행기술조사로 등록 가능성부터 확인하고, 사업에 맞는 청구항을 설계합니다. 공개 전에 출원일을 확보합니다.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d1" href="/trademark">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-badge"/></svg></span><span class="svc-no">02</span></div>
+        <h3>상표 출원·등록</h3>
+        <p>상호·브랜드·로고의 등록 가능성부터 먼저 검토합니다. 선출원주의에 따라 먼저 출원해 이름을 지킵니다.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d2" href="/design">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="svc-no">03</span></div>
+        <h3>디자인 출원·등록</h3>
+        <p>제품의 외형과 패키지를 디자인권으로 보호해 모방품을 막습니다. 전체·부분·비밀디자인 방식을 함께 정합니다.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal" href="/dispute-transfer">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="svc-no">04</span></div>
+        <h3>IP 분쟁 대응</h3>
+        <p>경고장 대응, 침해 판단, 내용증명, 특허심판원 심판·소송 전략까지. 답장하기 전에 확인할 것부터 짚어 드립니다.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d1" href="/startup">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="svc-no">05</span></div>
+        <h3>창업·스타트업</h3>
+        <p>창업해 본 변리사가 창업 단계에 맞춰 IP 포트폴리오와 정부지원사업을 함께 설계합니다. 비용 부담을 줄이는 순서부터.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d2" href="/patent">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="svc-no">06</span></div>
+        <h3>해외 출원 (PCT·개별국)</h3>
+        <p>국내 출원일부터 12개월 안에 우선권을 지키며, PCT 국제출원 또는 미국·중국·일본 등 진출국별 출원을 설계합니다.</p>
+        <div class="svc-meta"><span class="text-link">자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+
+    <div class="strategy-panel reveal">
+      <div class="strategy-head">
+        <p class="eyebrow on-dark">Stage Strategy · 단계별 보호 전략</p>
+        <h3>사업 단계마다 <span class="accent">먼저 세워야 할 방패</span>가 다릅니다.</h3>
+        <p>특허·상표·디자인을 따로따로가 아니라 사업 단계에 맞춰 하나로 묶을 때, 적은 비용으로 빈틈없이 지킬 수 있습니다.</p>
+      </div>
+      <div class="matrix" aria-label="사업 단계별 보호 전략">
+        <div class="mx-col reveal">
+          <span class="stage-tag">Stage 01</span>
+          <h4>예비창업 · 아이디어 단계</h4>
+          <ul>
+            <li>공개하기 전에 출원 또는 가출원으로 출원일 확보</li>
+            <li>쓰려는 이름의 상표 등록 가능성 검색</li>
+            <li>지원사업 일정에 맞춘 출원 계획</li>
+          </ul>
+        </div>
+        <div class="mx-col reveal d1">
+          <span class="stage-tag">Stage 02</span>
+          <h4>초기 창업 · 출시 단계</h4>
+          <ul>
+            <li>핵심 기술 특허 1건 + 대표 브랜드 상표부터</li>
+            <li>IP나래·IP디딤돌로 출원 비용 줄이기</li>
+            <li>모양이 무기라면 디자인등록도 함께</li>
+          </ul>
+        </div>
+        <div class="mx-col reveal d2">
+          <span class="stage-tag">Stage 03</span>
+          <h4>성장·투자 · 확장 단계</h4>
+          <ul>
+            <li>권리를 법인 명의로 정리, 직무발명 규정 마련</li>
+            <li>투자 실사 대비 IP 목록과 권리범위 점검</li>
+            <li>수출·해외 판매 전 PCT·개별국 출원 검토</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sec-note">무엇부터 세워야 할지 모르겠다면, 첫 상담에서 지금 사업 단계에 꼭 맞는 방패 한 가지부터 짚어 드립니다. <a class="text-link" href="#contact">상담 신청 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COPY 3 · STARTUP & GOV SUPPORT ============ -->
+<section class="sec sec-paper" id="support">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Startup &amp; Gov. Support · 초기 기업·정부지원</p>
+        <h2 class="big-copy">기술은 있는데, 특허와 지원사업 <span class="accent">어디서부터 풀어야 할지</span> 막막할 때.</h2>
+        <p class="lead-copy">특허 출원부터 IP나래·디딤돌 연계까지, 초기 기업의 비용과 시간을 아끼는 길부터 열어드립니다.</p>
+        <div class="programs" aria-label="연계 가능한 지원사업">
+          <span class="program"><b>IP나래</b></span>
+          <span class="program"><b>IP디딤돌</b></span>
+          <span class="program"><b>인천지식재산센터</b></span>
+          <span class="program"><b>인천테크노파크</b> 연계</span>
+          <span class="program"><b>예비·초기창업패키지</b></span>
+          <span class="program"><b>국가 R&amp;D</b> 특허 컨설팅</span>
+        </div>
+        <div class="sup-emblem" style="margin-top:26px">
+          <p class="k">Cost Saving</p>
+          <h3>같은 출원이라도, 순서와 제도를 알면 비용이 달라집니다.</h3>
+          <p>개인·중소기업·스타트업은 특허청 관납료 감면을 받을 수 있고, 지원사업은 신청 기간과 조건이 정해져 있어 출원 일정을 미리 맞추는 것이 중요합니다. 감면 신청과 사업 일정 확인까지 함께 챙깁니다.</p>
+          <div class="sup-amounts">
+            <div><strong>최대 70%</strong><span>특허청 관납료 감면</span></div>
+            <div><strong>0원</strong><span>첫 상담 · 지원사업 상담</span></div>
+            <div><strong>1:1</strong><span>대표 변리사 직접 설계</span></div>
+          </div>
+          <div class="sup-cta">
+            <a class="btn btn-gold" href="/gov-support">정부지원사업 자세히 보기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-media reveal d1">
+        <ol class="stage-list">
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>01</span>
+            <div>
+              <h3>예비창업 — 공개하기 전에 순서를 정합니다</h3>
+              <ul>
+                <li>아이디어를 발표·크라우드펀딩·SNS로 공개하기 전에 출원 또는 가출원</li>
+                <li>쓰려는 회사 이름·브랜드가 상표로 등록 가능한지 먼저 검색</li>
+                <li>예비창업패키지 등 지원사업 일정에 맞춘 출원 계획</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>02</span>
+            <div>
+              <h3>초기 창업 — 꼭 필요한 권리부터 확보합니다</h3>
+              <ul>
+                <li>핵심 기술 특허 1건과 대표 브랜드 상표부터</li>
+                <li>IP나래·IP디딤돌 등 지원사업으로 출원 비용 줄이기</li>
+                <li>제품 모양이 중요하면 디자인등록도 함께 검토</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>03</span>
+            <div>
+              <h3>투자·성장 — 권리를 사업의 자산으로 정리합니다</h3>
+              <ul>
+                <li>특허·상표가 대표 개인이 아닌 법인 명의인지 확인</li>
+                <li>직원 발명을 정리할 직무발명 규정 마련</li>
+                <li>투자 실사에 대비한 IP 목록 정리, 해외 출원 검토</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <p class="sec-note">국가 R&amp;D 과제는 선행특허 분석부터 제안서 IP 항목 작성, 결과보고서까지 함께 만듭니다. <a class="text-link" href="#contact">지원사업 가능 여부 상담 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASES · 등록 사례 ============ -->
+<section class="sec" id="cases">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cases · 등록 사례</p>
+      <h2>“될까?” 하던 발명과 상표가 <span class="accent">등록되기까지</span></h2>
+      <p class="lead">실제로 등록까지 이끈 사례입니다. 무엇이 문제였고, 어떻게 풀었고, 결과가 어땠는지 보여 드립니다.</p>
+    </div>
+    <div class="case-grid">
+        <article class="case-card reveal">
+          <span class="type">특허 · 실용신안</span>
+          <h3>전자공학을 몰라도, 무인매장 아이디어를 특허로</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>SW 개발자 출신이라 하드웨어·전자공학 지식이 부족해 아이디어를 특허 문서로 풀어내기 어려움</dd></div>
+            <div><dt>해결</dt><dd>성인 인증, 냉동·냉장 무인 판매, 셀프 결제, 키오스크를 각각 기술 구성으로 정리해 따로 출원</dd></div>
+          </dl>
+          <p class="case-result">결과 · 특허 3건 · 실용신안 1건 등록 (2019~2021 출원, 2020~2023 등록)</p>
+        </article>
+        <article class="case-card reveal d1">
+          <span class="type">특허 · 실용신안</span>
+          <h3>출원 1건으로 특허와 실용신안을 함께</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>미세플라스틱 측정 장치가 구조는 단순해 장치 자체로는 특허가 어려워 보임</dd></div>
+            <div><dt>해결</dt><dd>관 크기별 정밀도 실험값을 명세서에 담고, 거절된 장치 청구항은 분할해 실용신안으로 변경</dd></div>
+          </dl>
+          <p class="case-result">결과 · 분석방법은 특허, 분리장치는 실용신안으로 모두 등록 (2023.10 출원)</p>
+        </article>
+        <article class="case-card reveal d2">
+          <span class="type">상표</span>
+          <h3>‘천수삼’ 브랜드를 여섯 개 상표로 지키다</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>인삼·홍삼 건강기능식품 브랜드를 내놓으며 이름과 확장 제품명까지 지켜야 했음</dd></div>
+            <div><dt>해결</dt><dd>‘천수삼’, ‘천수삼플러스’, 회사명을 붙인 이름을 묶어 지정상품을 구체적으로 적어 함께 출원</dd></div>
+          </dl>
+          <p class="case-result">결과 · 6건 모두 상표 등록 (2023.12 출원, 2025 등록)</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="type">상표</span>
+          <h3>지역 이름이 들어간 농산물 브랜드, 이렇게 등록했다</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>지역 이름과 상품 이름만으로는 상표 등록이 어려움</dd></div>
+            <div><dt>해결</dt><dd>산지의 모습을 담은 표현을 더해 하나의 브랜드로 만들고, 오이 상품과 판매 서비스를 함께 지정</dd></div>
+          </dl>
+          <p class="case-result">결과 · ‘이슬 먹은 배방 노지 오이’ 상표 등록, 10년 넘게 유지 (2013.11 출원, 2014.7 등록)</p>
+        </article>
+        <article class="case-card reveal d1">
+          <span class="type">디자인</span>
+          <h3>와인 방울을 잡아 주는 링, 모양 그대로 디자인권으로</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>와인을 따르고 나면 병 입구에 남은 방울이 병을 타고 흘러내림</dd></div>
+            <div><dt>해결</dt><dd>병목에 감아 자석으로 고정하고 안쪽 스웨이드가 방울을 흡수하는 제품의 형상과 모양을 도면으로 정리해 출원</dd></div>
+          </dl>
+          <p class="case-result">결과 · 디자인 등록 (2023.2 출원, 같은 해 12월 등록)</p>
+        </article>
+        <article class="case-card reveal d2">
+          <span class="type">디자인</span>
+          <h3>둘로 나뉘고 하트가 되는 손난로, 3개월 만에 디자인 등록</h3>
+          <dl class="case-rows">
+            <div><dt>문제</dt><dd>나뉘고 돌아가며 모양이 바뀌는 제품이라 도면 한 벌로는 특징을 다 보여 주기 어려움</dd></div>
+            <div><dt>해결</dt><dd>기본 모습은 일곱 방향 도면, 하트·분리된 모습은 참고 도면으로 함께 제출</dd></div>
+          </dl>
+          <p class="case-result">결과 · 디자인 등록 (2025.9 출원, 12월 등록)</p>
+        </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec sec-paper" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-bottom:32px">
+      <p class="eyebrow">Reviews · 고객 이야기</p>
+      <h2>맡겨 본 대표님들의 이야기</h2>
+    </div>
+    <div class="review-grid">
+      <figure class="review reveal">
+        <blockquote>“다른 곳에서 두 번이나 특허로는 불가능한 발명품이라는 말을 들었던 저에게 이준혁 변리사님은 가능성이 있어 보인다며 함께 만들어 보자 해 주셨어요. 덕분에 발명 특허도 등록하고 사업도 시작하게 되었어요.”</blockquote>
+        <figcaption class="who2">포기했던 발명의 부활 · 특허 고객</figcaption>
+      </figure>
+      <figure class="review reveal d1">
+        <blockquote>“SW 개발자 출신이고 전자공학 지식이 부족한 저에게 무인매장용 다양한 아이디어를 특허화하는 데 유니크 특허사무소에 의뢰하여 특허 등록을 완료하였습니다.”</blockquote>
+        <figcaption class="who2">SW 개발자 출신 대표 · 특허 고객</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="sec sec-ice" id="pricing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Pricing · 비용 안내</p>
+      <h2>진행 전에 전부 알려 드립니다</h2>
+      <p class="lead">대리인 수수료 기준, 부가세·특허청 관납료 별도. 개인·중소기업은 관납료 감면을 받을 수 있고, 감면 신청까지 챙겨 드립니다.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card featured reveal">
+        <p class="phead">Patent</p>
+        <h3>특허 · 실용신안</h3>
+        <p class="amount">300만~350만 원<small>출원 150만~200만 원 + 등록 150만 원</small></p>
+        <ul class="price-list">
+          <li><span>출원 (심사청구 포함)</span><b>150만~200만 원</b></li>
+          <li><span>등록</span><b>150만 원</b></li>
+          <li><span>거절이유 대응 시 의견서·보정서</span><b>비용 없음</b></li>
+          <li><span>특허청 관납료</span><b>별도</b></li>
+        </ul>
+        <p class="price-foot">관납료 감면 신청까지 챙겨 드립니다. 기술 난이도·청구항 수에 따라 금액이 달라질 수 있습니다.</p>
+      </article>
+      <article class="price-card reveal d1">
+        <p class="phead">Trademark</p>
+        <h3>상표 (1상품류)</h3>
+        <p class="amount">40만 원<small>출원 20만 + 등록 20만</small></p>
+        <ul class="price-list">
+          <li><span>유사 상표 검색과 등록 가능성 의견</span><b>포함</b></li>
+          <li><span>지정상품 선정</span><b>포함</b></li>
+          <li><span>중간사건 대응 수수료</span><b>없음</b></li>
+          <li><span>관납료 (출원 56,000 / 등록 220,120)</span><b>별도</b></li>
+        </ul>
+        <p class="price-foot">상품류가 늘면 그만큼 추가됩니다. 사업에 꼭 필요한 류만 골라 드립니다.</p>
+      </article>
+      <article class="price-card reveal d2">
+        <p class="phead">Design</p>
+        <h3>디자인 (1건)</h3>
+        <p class="amount">100만 원<small>출원 70만 + 등록 30만</small></p>
+        <ul class="price-list">
+          <li><span>전체·부분·비밀디자인 방식 결정</span><b>포함</b></li>
+          <li><span>도면 검토</span><b>포함</b></li>
+          <li><span>중간사건 대응 수수료</span><b>없음</b></li>
+          <li><span>관납료 (출원 25,200)</span><b>별도</b></li>
+        </ul>
+        <p class="price-foot">등록료는 상담 시 안내드립니다. 해외 출원은 국가와 번역 분량에 따라 상담 후 안내합니다.</p>
+      </article>
+    </div>
+    <div class="price-bar reveal">
+      <p><strong>비용을 줄이는 세 가지</strong> — 특허청 관납료 감면(최대 70%) · 정부지원사업(IP나래·IP디딤돌) 연계 · 꼭 필요한 권리만 고르기</p>
+      <a class="btn btn-navy" href="#contact">견적 상담 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<%
+    // 새로 올라온 뉴스레터 3건 (routes/pages.js 가 넘겨주는 newsletters). 없으면 시안의 2026년 하반기 회차를 보여 준다
+    const nhNewsletters = (typeof newsletters !== 'undefined' && newsletters && newsletters.length)
+        ? newsletters.slice(0, 3)
+        : [
+            { date: '2026.12.21', title: '[유니크 특허 인사이트 · 12월] 직무발명 규정, 꼭 만들어야 하나요? 중소기업 대표님이 알아야 할 발명진흥법', link: '/newsletter/7' },
+            { date: '2026.11.16', title: '[유니크 특허 인사이트 · 11월] 특허 우선심사, 가출원, 우선권 주장출원이 어떻게 다를까요?', link: '/newsletter/6' },
+            { date: '2026.10.23', title: '[유니크 특허 인사이트 · 10월] 부품만 팔아도 특허침해일까요?', link: '/newsletter/2' }
+        ];
+%>
+<section class="sec" id="insights">
+  <div class="container">
+    <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:24px;flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">Insights · 칼럼 &amp; 뉴스레터</p>
+        <h2>새로 올라온 칼럼과 뉴스레터</h2>
+      </div>
+      <p class="sec-note" style="margin-top:0">대표 변리사가 직접 쓰는 지식재산 전략 이야기입니다.</p>
+    </div>
+    <div class="ins-grid">
+      <% nhNewsletters.forEach((n, i) => { const ext = /^https?:\/\//.test(n.link || ''); %>
+      <a class="ins-card reveal<%= i === 1 ? ' d1' : i === 2 ? ' d2' : '' %>" href="<%= n.link %>"<%- ext ? ' target="_blank" rel="noopener"' : '' %>>
+        <span class="date"><%= n.date %> · 뉴스레터</span>
+        <h3><%= n.title %></h3>
+        <span class="more">읽어 보기 →</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+
+<%
+    const nhFaqs = [
+        { q: '인천에서 특허출원 상담은 어디서 받을 수 있나요?',
+          a: '유니크 특허법률사무소는 인천 청라(청라커낼로 288번길 26, 청라썬앤빌더테라스 103동 279호)에 있는 특허사무소입니다. 20년 경력의 이준혁 대표 변리사가 특허·실용신안·상표·디자인 출원을 직접 1:1로 상담합니다.' },
+        { q: '송도, 남동구, 부평 등 청라가 아닌 인천 지역에서도 상담받을 수 있나요?',
+          a: '네. 전화(032-288-7960)와 메일(ljunhyek@naver.com) 상담이 가능해 인천 어느 지역에서나 이용하실 수 있습니다. 직접 만나서 상담받고 싶으시면 예약 후 청라 사무소로 방문해 주세요.' },
+        { q: '상담 비용이 있나요?',
+          a: '첫 상담은 별도 비용 없이 진행합니다. 전화, 메일, 홈페이지 상담 신청으로 문의하실 수 있으며, 메일 문의는 평일 기준 24시간 안에 변리사가 직접 답변드립니다.' },
+        { q: '특허출원 비용은 얼마인가요?',
+          a: '변리사 수수료(VAT 별도)는 출원 150만~200만 원(심사청구 포함), 의견서·보정서 비용 없음, 등록 150만 원입니다. 특허청 관납료는 별도로 출원 10만~15만 원, 심사청구 15만~25만 원, 등록 10만~30만 원입니다. 기술 내용과 난이도에 따라 달라질 수 있어 상담 후 정확한 금액을 안내드립니다.' },
+        { q: '상표등록과 디자인등록도 맡길 수 있나요?',
+          a: '네. 기계, 전기전자, IT, 바이오 등 다양한 기술 분야의 특허·실용신안 출원은 물론 상표 등록과 디자인 보호까지 한 곳에서 도와드립니다.' },
+        { q: '정부지원사업과 연계해서 출원할 수 있나요?',
+          a: '네. IP나래, IP디딤돌, 인천지식재산센터, 인천테크노파크 등 각종 정부지원사업 연계 서비스를 제공합니다. 대표 변리사가 직접 창업하고 정부지원사업을 경험해, 사업 일정에 맞춘 출원 계획을 함께 세워 드립니다.' },
+        { q: '상담 시간과 찾아오는 방법을 알려주세요.',
+          a: '평일 09:00~18:00에 상담하며, 예약하시면 야간·주말 상담도 가능합니다. 대면 상담은 사전 예약 후 방문해 주세요. 건물 지하주차장을 이용하실 수 있고 방문 상담 시 주차 등록을 지원합니다. 버스(702, 2-1 등)는 청라센트럴에일린의뜰 정류장에서 내려 도보 3~5분 거리입니다.' }
+    ];
+%>
+<script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: nhFaqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+}).replace(/</g, '\\u003c') %></script>
+<section class="sec sec-ice" id="faq">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">FAQ · 자주 묻는 질문</p>
+      <h2>인천 특허사무소 자주 묻는 질문</h2>
+    </div>
+    <div class="faq reveal">
+      <% nhFaqs.forEach(f => { %>
+      <details>
+        <summary><span class="q-mark">Q</span><%= f.q %><span class="plus" aria-hidden="true"></span></summary>
+        <p class="ans"><%= f.a %></p>
+      </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ CONTACT ============ -->
+<section class="sec sec-navy" id="contact" style="padding-bottom:clamp(64px,7vw,96px)">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Contact · 상담 신청</p>
+        <h2 class="big-copy" style="color:#fff">첫 상담부터<br><span class="accent">변리사가 직접</span> 봅니다.</h2>
+        <p class="lead-copy" style="color:#D3DEEA">무엇을 보호하고 싶은지 알려 주시면, 대표 변리사가 직접 1차 의견과 예상 비용을 안내드립니다. 평일 기준 24시간 안에 답변드립니다.</p>
+        <dl class="contact-info">
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div><dt>전화 상담</dt><dd><strong><a href="tel:032-288-7960">032-288-7960</a></strong><small>평일 09:00–18:00 · 예약 시 야간·주말 상담 가능</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div><dt>메일 상담</dt><dd><strong><a href="mailto:ljunhyek@naver.com">ljunhyek@naver.com</a></strong><small>평일 기준 24시간 안에 변리사가 직접 답변</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div><dt>찾아오시는 길</dt><dd><strong>인천광역시 서해구 청라커낼로 288번길 26, 103동 279호</strong><small>청라썬앤빌더테라스 103동 2층 · 방문 상담은 사전 예약제</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div><dt>주차 · 대중교통</dt><dd>건물 지하주차장 이용 · 방문 상담 시 주차 등록 지원<small>버스 702, 2-1 등 청라센트럴에일린의뜰 정류장 하차 도보 3~5분</small></dd></div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="form-card reveal d1">
+        <h3>상담 신청</h3>
+        <p>아래 내용을 남겨 주시면 변리사가 확인 후 연락드립니다.</p>
+        <form id="consultForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="dd3c9ad5-1802-4bd1-b7e6-397002308afa">
+          <input type="hidden" name="redirect" value="https://unicpat.com/thanks">
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">이름 <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">연락처 <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+            </div>
+            <div class="field">
+              <label for="f-email">이메일</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="f-type">보호하고 싶은 것</label>
+              <select id="f-type" name="inquiry_type">
+                <option value="">잘 모르겠어요</option>
+                <option value="tech">기술 · 제품 기능 (특허·실용신안)</option>
+                <option value="brand">브랜드 · 이름 (상표)</option>
+                <option value="design">제품 외형 · 디자인</option>
+                <option value="dispute">분쟁 대응 · 경고장</option>
+                <option value="support">창업 · 정부지원</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-msg">문의 내용 <span class="req">*</span></label>
+              <textarea id="f-msg" name="message" placeholder="어떤 기술이나 브랜드인지, 지금 어느 단계인지 편하게 적어 주세요." required></textarea>
+            </div>
+          </div>
+          <label class="consent" for="f-consent">
+            <input id="f-consent" name="privacy_consent" type="checkbox" required>
+            <span>보내주신 개인정보와 아이디어, 상표 내용에 대해 비밀을 엄수합니다. 상담 답변 처리를 위해 이름·연락처·이메일·문의 내용을 상담 완료 시까지 수집·이용하는 데 동의합니다. 동의는 거부할 수 있으며, 거부 시 상담이 제한됩니다.</span>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-navy" type="submit">상담 신청하기 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="form-hint">또는 전화 <a href="tel:032-288-7960" style="font-weight:700;color:var(--navy)">032-288-7960</a></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function () {
+    document.documentElement.classList.add('js');
+    /* 스크롤하면 나타나기 (시안과 같은 동작) */
+    var reveals = document.querySelectorAll('.nh-home .reveal');
+    if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+    }
+})();
+</script>
