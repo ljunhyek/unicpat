@@ -2,7 +2,7 @@
    views/partials/home-brass.ejs 전용. 모든 규칙은 .nh-home 안으로 한정해 머리말·꼬리말·다른 페이지에 영향이 없다. */
 html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body.u-home-ko .quick-fab{display:none}
+body.u-home-ko .quick-fab, body.u-home-page .quick-fab{display:none}
 
 
 /* 사이트 머리말(80px)·모바일(68px)에 맞춘 앵커 위치 보정 */
@@ -156,6 +156,7 @@ body.u-home-ko .quick-fab{display:none}
 .nh-home .clients-track li{flex:0 0 auto;width:184px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;border:1px solid #E7E1D4;border-radius:10px;padding:12px 16px;box-shadow:0 6px 16px -14px rgba(14,36,64,.35)}
 .nh-home .clients-track img{max-width:132px;max-height:38px;width:auto;height:auto;object-fit:contain;display:block}
 .nh-home .clients-track span{font-size:12.5px;font-weight:700;color:#34475C;letter-spacing:-.01em;text-align:center;line-height:1.25;white-space:nowrap}
+.nh-home.nh-home-en .clients-track span{white-space:normal;line-height:1.3}
 .nh-home .clients-track li.is-text span{font-size:14px;font-weight:800;color:var(--navy)}
 @keyframes nh-marquee{to{transform:translateX(-100%)}}
 .nh-home .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -219,6 +220,7 @@ body.u-home-ko .quick-fab{display:none}
 .nh-home .case-card h3, .nh-home .case-card h4{margin-top:14px;font-size:16.5px;font-weight:800;line-height:1.48;letter-spacing:-.025em;color:var(--navy);word-break:keep-all}
 .nh-home .case-rows{margin-top:16px;display:grid;gap:10px;flex:1}
 .nh-home .case-rows div{display:grid;grid-template-columns:44px 1fr;gap:10px;font-size:13.3px;line-height:1.62}
+.nh-home.nh-home-en .case-rows div{grid-template-columns:66px 1fr}
 .nh-home .case-rows dt{font-weight:800;color:var(--brass-d);font-size:12px;padding-top:1px}
 .nh-home .case-rows dd{margin:0;color:var(--muted)}
 .nh-home .case-result{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line-2);font-size:12.8px;font-weight:700;color:var(--navy);line-height:1.55}
@@ -230,6 +232,7 @@ body.u-home-ko .quick-fab{display:none}
 .nh-home .price-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px 26px 24px;display:flex;flex-direction:column;position:relative}
 .nh-home .price-card.featured{border-color:var(--navy);box-shadow:var(--shadow)}
 .nh-home .price-card.featured::before{content:"가장 많이 찾는 상담";position:absolute;top:-1px;right:22px;transform:translateY(-50%);background:var(--brass);color:var(--navy-deep);font-size:11px;font-weight:800;padding:4px 10px;border-radius:2px}
+.nh-home.nh-home-en .price-card.featured::before{content:"Most Requested Consultation"}
 .nh-home .price-card .phead{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brass-d);text-transform:uppercase}
 .nh-home .price-card h3{margin-top:8px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
 .nh-home .price-card .amount{margin-top:14px;font-size:clamp(1.5rem,2.3vw,1.9rem);font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.2}
@@ -240,6 +243,9 @@ body.u-home-ko .quick-fab{display:none}
 .nh-home .price-foot{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
 .nh-home .price-bar{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px 22px}
 .nh-home .price-bar p{font-size:13.5px;color:var(--muted);line-height:1.6}
+.nh-home.nh-home-en .price-bar{flex-wrap:nowrap;align-items:center}
+.nh-home.nh-home-en .price-bar p{flex:1;min-width:0}
+.nh-home.nh-home-en .price-bar .btn{flex:none}
 .nh-home .price-bar p strong{color:var(--navy)}
 .nh-home .ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .nh-home .ins-card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 24px 20px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}

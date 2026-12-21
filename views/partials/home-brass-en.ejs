@@ -1,0 +1,663 @@
+<%# 메인 화면 (영어) — 한국어 메인(partials/home-brass.ejs)과 같은 디자인·구성. 스타일: /css/home-brass.css %>
+<div class="nh-home nh-home-en">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v6c0 4.4-2.9 7.4-7 9.2-4.1-1.8-7-4.8-7-9.2v-6L12 3z"/><path d="M9 12l2.1 2.1L15 10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 15.5V8.5h2.6a2.1 2.1 0 1 1 0 4.2H9.8"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 4 5.3 4 8.5s-1.4 6.1-4 8.5c-2.6-2.4-4-5.3-4-8.5s1.4-6.1 4-8.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.4 2.7-5 5.5-5s5 1.6 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.6M17 14.2c2 .5 3.2 2 3.5 4.3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a1.8 1.8 0 0 1-2 1.8C10.4 18.7 5.3 13.6 4.7 5.5a1.8 1.8 0 0 1 1.8-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="M4 20h9M7 16l6-6M13.5 5.5l5 5M11 8l5-5 5 5-5 5-5-5z"/></symbol>
+</svg>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="hero-rings" viewBox="0 0 720 720" aria-hidden="true">
+    <circle cx="360" cy="360" r="330"/>
+    <circle class="ring-gold" cx="360" cy="360" r="240"/>
+    <circle cx="360" cy="360" r="150"/>
+    <circle class="ring-dot" cx="360" cy="360" r="16"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow">Incheon · Patent &amp; IP Strategy</p>
+        <h1>Beside your challenge,<br><span class="hl">Unic</span> is here.</h1>
+        <p class="hero-lead">A patent attorney who drafted patents for SAIT and KAIST went on to found an eco-friendly capsule coffee company and carry out national R&amp;D projects. Because he has built a business himself, he creates rights that genuinely strengthen your revenue and defend your market.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#contact">Request a Consultation <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="tel:032-288-7960"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> 032-288-7960</a>
+        </div>
+        <div class="hero-badges" aria-label="Practice areas">
+          <a href="/patent">Patent · Utility Model</a>
+          <a href="/trademark">Trademark</a>
+          <a href="/design">Design</a>
+          <a href="/dispute-transfer">IP Disputes</a>
+          <a href="/startup">Startups · Gov. Support</a>
+          <a href="/patent">Overseas Filings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS MARQUEE ============ -->
+<section class="clients" id="clients" aria-label="Filing experience of our lead patent attorney">
+  <div class="clients-head"><h2 class="clients-label">Filing Experience of Our Lead Attorney</h2></div>
+  <div class="clients-marquee" aria-label="Institutions and clients our lead patent attorney has filed for">
+    <ul class="clients-track">
+      <li><img src="/images/clients/samsung.svg" alt="Samsung Electronics"><span>Samsung Electronics</span></li>
+      <li><img src="/images/clients/samsung.svg" alt="SAIT"><span>SAIT</span></li>
+      <li><img src="/images/clients/samsung.svg" alt="Cheil Industries"><span>Cheil Industries</span></li>
+      <li><img src="/images/clients/hyosung-chem.png" alt="Hyosung Chemical"><span>Hyosung Chemical</span></li>
+      <li><img src="/images/clients/kaist.svg" alt="KAIST"><span>KAIST</span></li>
+      <li><img src="/images/clients/gist.png" alt="GIST"><span>GIST</span></li>
+      <li><img src="/images/clients/sogang.png" alt="Sogang University"><span>Sogang University</span></li>
+      <li><img src="/images/clients/jbnu.png" alt="Jeonbuk National University"><span>Jeonbuk National University</span></li>
+      <li><img src="/images/clients/hoseo.png" alt="Hoseo University"><span>Hoseo University</span></li>
+      <li><img src="/images/clients/gachon.png" alt="Gachon University"><span>Gachon University</span></li>
+      <li><img src="/images/clients/kopti.png" alt="KOPTI"><span>KOPTI</span></li>
+      <li><img src="/images/clients/kier.png" alt="KIER"><span>KIER</span></li>
+      <li><img src="/images/clients/kgs.svg" alt="Korea Gas Safety Corp."><span>Korea Gas Safety Corp.</span></li>
+      <li class="is-text"><span>Jeonju Biomaterials Institute</span></li>
+    </ul>
+    <ul class="clients-track" aria-hidden="true">
+      <li><img src="/images/clients/samsung.svg" alt=""><span>Samsung Electronics</span></li>
+      <li><img src="/images/clients/samsung.svg" alt=""><span>SAIT</span></li>
+      <li><img src="/images/clients/samsung.svg" alt=""><span>Cheil Industries</span></li>
+      <li><img src="/images/clients/hyosung-chem.png" alt=""><span>Hyosung Chemical</span></li>
+      <li><img src="/images/clients/kaist.svg" alt=""><span>KAIST</span></li>
+      <li><img src="/images/clients/gist.png" alt=""><span>GIST</span></li>
+      <li><img src="/images/clients/sogang.png" alt=""><span>Sogang University</span></li>
+      <li><img src="/images/clients/jbnu.png" alt=""><span>Jeonbuk National University</span></li>
+      <li><img src="/images/clients/hoseo.png" alt=""><span>Hoseo University</span></li>
+      <li><img src="/images/clients/gachon.png" alt=""><span>Gachon University</span></li>
+      <li><img src="/images/clients/kopti.png" alt=""><span>KOPTI</span></li>
+      <li><img src="/images/clients/kier.png" alt=""><span>KIER</span></li>
+      <li><img src="/images/clients/kgs.svg" alt=""><span>Korea Gas Safety Corp.</span></li>
+      <li class="is-text"><span>Jeonju Biomaterials Institute</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RESPONSIBLE ============ -->
+<section class="sec sec-navy" id="about">
+  <div class="container">
+    <div class="resp-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Why Unic · Led by the Attorney</p>
+        <h2 class="big-copy" style="color:#fff">This is not a firm where<br>the attorney meets you<br>and staff draft the papers.</h2>
+        <p class="lead-copy" style="color:#D3DEEA">From your first consultation to drafting the specification and responding to the examiner, our lead attorney — 20 years in practice — takes personal responsibility.</p>
+        <h3 class="profile-label">About the Lead Attorney</h3>
+
+        <ol class="milestones" aria-label="Career of lead patent attorney Junhyeok Lee">
+          <li class="milestone"><span class="yr">2004–2014</span><p>Passed the 42nd Korean Patent Attorney Examination; handled patent filings for <strong>Samsung Electronics, SAIT and KAIST</strong></p></li>
+          <li class="milestone"><span class="yr">2014</span><p>Founded <strong>Unic Patent &amp; Law Firm</strong></p></li>
+          <li class="milestone"><span class="yr">2019</span><p>Founded an eco-friendly capsule coffee company and carried out <strong>national R&amp;D projects</strong></p></li>
+          <li class="milestone"><span class="yr">Today</span><p>Patent, trademark and design filings and IP dispute response in Cheongna, Incheon</p></li>
+        </ol>
+
+        <a class="about-team-card" href="/about">
+          <span class="at-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <span class="at-body">
+            <strong>Meet Our Team</strong>
+            <span>Our team brings together specialists in chemistry and bio, AI and software, and design.</span>
+          </span>
+          <svg class="ic at-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="resp-card reveal d1">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>A good technology does not turn into a right by itself. My job is to build the right protection for your company’s situation and strategy.</blockquote>
+        <div class="who">
+          <figure class="avatar-photo"><img src="/images/redesign/attorney-face.webp" alt="Junhyeok Lee, lead patent attorney" width="600" height="600"></figure>
+          <div><strong>Junhyeok Lee, Lead Patent Attorney</strong><span>Unic Patent &amp; Law Firm · A 20-year patent attorney who has founded a company and run national R&amp;D projects</span></div>
+        </div>
+        <div class="resp-foot">
+          <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
+          <span>One person handles everything from consultation and prior-art search to drafting and responding with a written opinion and amendment.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SITUATIONS ============ -->
+<section class="sec sec-paper" id="situations">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Situations · Find Your Case</p>
+      <h2>What situation are you facing?</h2>
+      <p class="lead">These are the eight situations we hear most often in consultations. Find the card closest to yours first.</p>
+    </div>
+    <div class="sit-grid">
+      <a class="sit-card reveal" href="/situations/design-registration-before-launch">
+        <span class="tag">Before Filing</span>
+        <h3>What should I file first before launching a product?</h3>
+        <p>Function and structure go to a patent or utility model; appearance goes to a design. We first decide whether you need both and which to file first.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d1" href="/situations/patent-grace-period">
+        <span class="tag">Before Filing</span>
+        <h3>I’m already selling it — can I still register it?</h3>
+        <p>Within one year of the disclosure date, you can still file by claiming the grace period. Start by gathering the disclosure date and materials.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d2" href="/situations/trademark-warning-letter">
+        <span class="tag">Dispute</span>
+        <h3>I received a trademark infringement warning letter</h3>
+        <p>Don’t reply right away. Use that is not trademark use may not infringe; we first review the scope of the other side’s right and whether it can be invalidated.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d3" href="/situations/employee-filed-company-invention">
+        <span class="tag">Dispute</span>
+        <h3>A former employee filed our company’s invention</h3>
+        <p>A filing by a person without the right to file is grounds for rejection or invalidation, and the rightful owner has procedures to reclaim the right.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal" href="/situations/inventive-step-rejection">
+        <span class="tag">During Examination</span>
+        <h3>I received an office action</h3>
+        <p>We challenge inventiveness based on the difficulty of the structure, unexpected effects and other evidence, responding with a written opinion and amendment.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d1" href="/situations/missed-patent-annual-fee">
+        <span class="tag">After Registration</span>
+        <h3>I forgot to pay the annual fee</h3>
+        <p>If the late-payment or restoration period is still open, the right can be saved. Check the deadline early so you don’t miss it.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d2" href="/situations/kibo-patent-financing">
+        <span class="tag">Funding · Startup</span>
+        <h3>I want to raise policy funding or investment with my patents</h3>
+        <p>We prepare your rights around KIBO technology appraisal and support-program scoring, and organize an IP list for investment due diligence.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="sit-card reveal d3" href="/situations/fast-track-examination">
+        <span class="tag">During Examination</span>
+        <h3>I need registration quickly, before investment</h3>
+        <p>Accelerated or ultra-fast examination can greatly shorten examination time. If a launch or announcement is urgent, we secure your filing date first.</p>
+        <span class="more">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+    <p class="sec-note reveal">Not sure which situation fits? In your first consultation, we start by sorting out together what needs protection. <a class="text-link" href="#contact">Request a Consultation <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Services · Practice Areas</p>
+      <h2>From patents to disputes, <span class="accent">all in one place</span></h2>
+      <p class="lead">Our lead attorney personally handles everything from filing to post-registration management. We design the rights you need now, in the right order.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="/patent">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="svc-no">01</span></div>
+        <h3>Patent &amp; Utility Model Filings</h3>
+        <p>We begin with a prior-art search to assess registrability, then draft claims that fit your business. We secure your filing date before you disclose.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d1" href="/trademark">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-badge"/></svg></span><span class="svc-no">02</span></div>
+        <h3>Trademark Filing &amp; Registration</h3>
+        <p>We first review whether your name, brand and logo can be registered, then file early under Korea’s first-to-file rule to protect your name.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d2" href="/design">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="svc-no">03</span></div>
+        <h3>Design Filing &amp; Registration</h3>
+        <p>We protect your product’s shape and packaging with design rights to guard against copies, choosing together between full, partial and secret design.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal" href="/dispute-transfer">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-gavel"/></svg></span><span class="svc-no">04</span></div>
+        <h3>IP Dispute Response</h3>
+        <p>From warning letters and infringement assessments to certified notices, IP Trial and Appeal Board trials and litigation strategy, we identify what to check before you reply.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d1" href="/startup">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="svc-no">05</span></div>
+        <h3>Startups</h3>
+        <p>An attorney who has founded a company designs your IP portfolio and government support applications for your stage of growth, starting with ways to reduce cost.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a class="svc-card reveal d2" href="/patent">
+        <div class="svc-top"><span class="svc-icon"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="svc-no">06</span></div>
+        <h3>Overseas Filings (PCT &amp; National)</h3>
+        <p>Preserving priority within 12 months of your Korean filing, we plan a PCT international application or filings in the countries you target, such as the US, China and Japan.</p>
+        <div class="svc-meta"><span class="text-link">Learn more <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+
+    <div class="strategy-panel reveal">
+      <div class="strategy-head">
+        <p class="eyebrow on-dark">Stage Strategy · Protection by Stage</p>
+        <h3>Every stage of your business needs <span class="accent">a different shield first</span>.</h3>
+        <p>When patents, trademarks and designs are combined to fit your business stage rather than filed piecemeal, you can protect your business thoroughly at lower cost.</p>
+      </div>
+      <div class="matrix" aria-label="Protection strategy by business stage">
+        <div class="mx-col reveal">
+          <span class="stage-tag">Stage 01</span>
+          <h4>Pre-founding · Idea Stage</h4>
+          <ul>
+            <li>Secure a filing date with a full or provisional application before disclosing</li>
+            <li>Search registrability of the trademark you plan to use</li>
+            <li>Align your filing plan with support-program deadlines</li>
+          </ul>
+        </div>
+        <div class="mx-col reveal d1">
+          <span class="stage-tag">Stage 02</span>
+          <h4>Early Startup · Launch Stage</h4>
+          <ul>
+            <li>Start with one core technology patent and your lead brand trademark</li>
+            <li>Reduce filing costs through IP Narae and IP Didimdol</li>
+            <li>If appearance is your weapon, add a design registration</li>
+          </ul>
+        </div>
+        <div class="mx-col reveal d2">
+          <span class="stage-tag">Stage 03</span>
+          <h4>Growth · Investment · Expansion Stage</h4>
+          <ul>
+            <li>Put rights in the company’s name and establish an employee invention policy</li>
+            <li>Prepare an IP list and review claim scope for investment due diligence</li>
+            <li>Review PCT and national filings before export or overseas sales</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sec-note">If you are not sure where to start, your first consultation will identify the one shield that fits your current stage best. <a class="text-link" href="#contact">Request a Consultation <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STARTUP & GOV SUPPORT ============ -->
+<section class="sec sec-paper" id="support">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Startup &amp; Gov. Support · Early-Stage Companies</p>
+        <h2 class="big-copy">You have the technology — but <span class="accent">where do you begin</span> with patents and support programs?</h2>
+        <p class="lead-copy">From patent filings to IP Narae and IP Didimdol links, we start with the path that saves an early-stage company the most cost and time.</p>
+        <div class="programs" aria-label="Government support programs we can connect you with">
+          <span class="program"><b>IP Narae</b></span>
+          <span class="program"><b>IP Didimdol</b></span>
+          <span class="program"><b>Incheon IP Center</b></span>
+          <span class="program"><b>Incheon Technopark</b> partnership</span>
+          <span class="program"><b>Pre-Startup &amp; Early Startup Package</b></span>
+          <span class="program"><b>National R&amp;D</b> patent consulting</span>
+        </div>
+        <div class="sup-emblem" style="margin-top:26px">
+          <p class="k">Cost Saving</p>
+          <h3>Even for the same filing, cost changes when you know the order and the programs.</h3>
+          <p>Individuals, SMEs and startups can receive KIPO official fee reductions, and support programs have fixed application windows and conditions — so aligning your filing schedule in advance matters. We handle the reduction applications and track program schedules with you.</p>
+          <div class="sup-amounts">
+            <div><strong>Up to 70%</strong><span>KIPO official fee reduction</span></div>
+            <div><strong>KRW 0</strong><span>First consultation · support program consult</span></div>
+            <div><strong>1:1</strong><span>Designed by the lead attorney</span></div>
+          </div>
+          <div class="sup-cta">
+            <a class="btn btn-gold" href="/startup">Explore Startup &amp; Support Programs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-media reveal d1">
+        <ol class="stage-list">
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>01</span>
+            <div>
+              <h3>Pre-founding — set the order before you disclose</h3>
+              <ul>
+                <li>File a full or provisional application before pitching, crowdfunding or posting on social media</li>
+                <li>Search first whether your company name or brand can be registered as a trademark</li>
+                <li>Plan filings around the Pre-Startup Package and other program schedules</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>02</span>
+            <div>
+              <h3>Early startup — secure only the rights you truly need first</h3>
+              <ul>
+                <li>Start with one core technology patent and your lead brand trademark</li>
+                <li>Lower filing costs with programs such as IP Narae and IP Didimdol</li>
+                <li>If your product’s appearance matters, consider a design registration as well</li>
+              </ul>
+            </div>
+          </li>
+          <li class="stage">
+            <span class="step-no"><small>STEP</small>03</span>
+            <div>
+              <h3>Investment &amp; growth — turn your rights into business assets</h3>
+              <ul>
+                <li>Confirm that patents and trademarks are held by the company, not the CEO personally</li>
+                <li>Adopt an employee invention policy to manage inventions by staff</li>
+                <li>Organize an IP list for due diligence and review overseas filings</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+        <p class="sec-note">For national R&amp;D projects, we work with you from prior-patent analysis and the IP sections of your proposal through the final report. <a class="text-link" href="#contact">Check Your Eligibility for Support Programs <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASES ============ -->
+<section class="sec" id="cases">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Cases · Registered Cases</p>
+      <h2>From “Will this even work?” to <span class="accent">a registered right</span></h2>
+      <p class="lead">These are cases we actually carried through to registration — what the problem was, how we solved it, and what the result was.</p>
+    </div>
+    <div class="case-grid">
+        <article class="case-card reveal">
+          <span class="type">Patent · Utility Model</span>
+          <h3>Turning unmanned store ideas into patents, without an electronics background</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>As a software developer without hardware or electronics knowledge, he found it hard to turn his ideas into patent documents</dd></div>
+            <div><dt>Solution</dt><dd>Adult verification, unmanned frozen and chilled sales, self-checkout and kiosks were each organized into technical structures and filed separately</dd></div>
+          </dl>
+          <p class="case-result">Result · 3 patents and 1 utility model registered (filed 2019–2021, registered 2020–2023)</p>
+        </article>
+        <article class="case-card reveal d1">
+          <span class="type">Patent · Utility Model</span>
+          <h3>A patent and a utility model from one application</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>A microplastic measuring device had a simple structure, so a patent on the device itself looked difficult</dd></div>
+            <div><dt>Solution</dt><dd>Precision test results for each tube size went into the specification, and the rejected device claims were divided out and converted into a utility model</dd></div>
+          </dl>
+          <p class="case-result">Result · The analysis method registered as a patent and the separation device as a utility model (filed Oct 2023)</p>
+        </article>
+        <article class="case-card reveal d2">
+          <span class="type">Trademark</span>
+          <h3>Protecting the “Cheonsusam” brand with six trademarks</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>Launching a ginseng and red ginseng health food brand meant protecting both the name and future product names</dd></div>
+            <div><dt>Solution</dt><dd>“Cheonsusam”, “Cheonsusam Plus” and company-linked names were filed together with specific designated goods</dd></div>
+          </dl>
+          <p class="case-result">Result · All six trademarks registered (filed Dec 2023, registered 2025)</p>
+        </article>
+        <article class="case-card reveal">
+          <span class="type">Trademark</span>
+          <h3>How a farm brand with a place name got registered</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>A place name plus a product name alone is difficult to register as a trademark</dd></div>
+            <div><dt>Solution</dt><dd>We added a phrase evoking the growing region to create one brand, and designated both cucumbers and their sale as goods and services</dd></div>
+          </dl>
+          <p class="case-result">Result · “Dew-kissed Baebang open-field cucumber” trademark registered and maintained for over 10 years (filed Nov 2013, registered Jul 2014)</p>
+        </article>
+        <article class="case-card reveal d1">
+          <span class="type">Design</span>
+          <h3>A ring that catches wine drips, protected as a design</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>After pouring wine, drops left at the bottle’s mouth ran down the bottle</dd></div>
+            <div><dt>Solution</dt><dd>The product — wrapped around the neck, held with a magnet and lined with suede to absorb drips — was documented in drawings and filed</dd></div>
+          </dl>
+          <p class="case-result">Result · Design registered (filed Feb 2023, registered Dec 2023)</p>
+        </article>
+        <article class="case-card reveal d2">
+          <span class="type">Design</span>
+          <h3>A hand warmer that splits in two and becomes a heart, registered in three months</h3>
+          <dl class="case-rows">
+            <div><dt>Issue</dt><dd>Because the product splits and rotates into new shapes, one set of drawings could not show all its features</dd></div>
+            <div><dt>Solution</dt><dd>The basic form was shown in seven views, with the heart and separated forms submitted as reference drawings</dd></div>
+          </dl>
+          <p class="case-result">Result · Design registered (filed Sep 2025, registered Dec 2025)</p>
+        </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="sec sec-paper" id="reviews">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-bottom:32px">
+      <p class="eyebrow">Reviews · Client Stories</p>
+      <h2>What our clients say</h2>
+    </div>
+    <div class="review-grid">
+      <figure class="review reveal">
+        <blockquote>“I had been told twice elsewhere that my invention could not be patented. Patent attorney Junhyeok Lee said it looked possible and offered to work on it together. Thanks to him, I registered my patent and started my business.”</blockquote>
+        <figcaption class="who2">An invention brought back to life · Patent client</figcaption>
+      </figure>
+      <figure class="review reveal d1">
+        <blockquote>“As a former software developer with little electronics knowledge, I asked Unic Patent &amp; Law Firm to turn my various unmanned store ideas into patents, and the patents were registered.”</blockquote>
+        <figcaption class="who2">CEO and former software developer · Patent client</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="sec sec-ice" id="pricing">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Pricing · Fees</p>
+      <h2>Every cost, explained before we start</h2>
+      <p class="lead">Attorney fees shown; VAT and KIPO official fees are separate. Individuals and SMEs may qualify for official fee reductions, and we handle the reduction application for you.</p>
+    </div>
+    <div class="price-grid">
+      <article class="price-card featured reveal">
+        <p class="phead">Patent</p>
+        <h3>Patent · Utility Model</h3>
+        <ul class="price-list">
+          <li><span>Filing (incl. request for examination)</span><b>KRW 1.5–2 million</b></li>
+          <li><span>Registration</span><b>KRW 1.5 million</b></li>
+          <li><span>Written opinion &amp; amendment for an office action</span><b>No charge</b></li>
+          <li><span>KIPO official fees</span><b>Separate</b></li>
+        </ul>
+        <p class="price-foot">We handle the official fee reduction application. The amount may vary with the complexity of the technology and the number of claims.</p>
+      </article>
+      <article class="price-card reveal d1">
+        <p class="phead">Trademark</p>
+        <h3>Trademark (1 class)</h3>
+        <ul class="price-list">
+          <li><span>Filing</span><b>KRW 200,000</b></li>
+          <li><span>Registration</span><b>KRW 200,000</b></li>
+          <li><span>Search for similar marks &amp; registrability opinion</span><b>Included</b></li>
+          <li><span>Selection of designated goods</span><b>Included</b></li>
+          <li><span>Response fee for office actions</span><b>None</b></li>
+          <li><span>Official fees (filing 56,000 / registration 220,120)</span><b>Separate</b></li>
+        </ul>
+        <p class="price-foot">Each additional class adds the same amount. We select only the classes your business truly needs.</p>
+      </article>
+      <article class="price-card reveal d2">
+        <p class="phead">Design</p>
+        <h3>Design (1 application)</h3>
+        <ul class="price-list">
+          <li><span>Filing</span><b>KRW 400,000</b></li>
+          <li><span>Registration</span><b>KRW 300,000</b></li>
+          <li><span>Choice of full, partial or secret design</span><b>Included</b></li>
+          <li><span>Drawing review</span><b>Included</b></li>
+          <li><span>Response fee for office actions</span><b>None</b></li>
+          <li><span>Official fees (filing 25,200)</span><b>Separate</b></li>
+        </ul>
+        <p class="price-foot">Overseas filings are quoted after consultation, based on the country and translation volume.</p>
+      </article>
+    </div>
+    <div class="price-bar reveal">
+      <p><strong>Three ways to lower your cost</strong> — KIPO official fee reduction (up to 70%) · government support programs (IP Narae, IP Didimdol) · choosing only the rights you really need</p>
+      <a class="btn btn-navy" href="#contact">Request a Quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<%
+    const nhNewslettersEn = (typeof newsletters !== 'undefined' && newsletters && newsletters.length)
+        ? newsletters.slice(0, 3)
+        : [
+            { date: '2026.12.21', title: '[Unic Patent Insights · December] Do you need an employee invention policy? The Invention Promotion Act every SME CEO should know', link: '/newsletter/7' },
+            { date: '2026.11.16', title: '[Unic Patent Insights · November] Patent accelerated examination, provisional filings and priority claims — how do they differ?', link: '/newsletter/6' },
+            { date: '2026.10.23', title: '[Unic Patent Insights · October] Does selling parts alone count as patent infringement?', link: '/newsletter/2' }
+        ];
+%>
+<section class="sec" id="insights">
+  <div class="container">
+    <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;gap:24px;flex-wrap:wrap">
+      <div>
+        <p class="eyebrow">Insights · Columns &amp; Newsletter</p>
+        <h2>Latest columns and newsletters</h2>
+      </div>
+      <p class="sec-note" style="margin-top:0">IP strategy stories written by our lead attorney.</p>
+    </div>
+    <div class="ins-grid">
+      <% nhNewslettersEn.forEach((n, i) => { const ext = /^https?:\/\//.test(n.link || ''); %>
+      <a class="ins-card reveal<%= i === 1 ? ' d1' : i === 2 ? ' d2' : '' %>" href="<%= n.link %>"<%- ext ? ' target="_blank" rel="noopener"' : '' %>>
+        <span class="date"><%= n.date %> · Newsletter</span>
+        <h3><%= n.title %></h3>
+        <span class="more">Read more →</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%
+    const nhFaqsEn = [
+        { q: 'Where can I get patent filing consultation in Incheon?',
+          a: 'Unic Patent & Law Firm is an IP law firm in Cheongna, Incheon (Room 279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil, Seohae-gu, Incheon). Lead patent attorney Junhyeok Lee, with 20 years of experience, personally consults one-on-one on patent, utility model, trademark and design filings.' },
+        { q: 'Can I consult if I am in Songdo, Namdong-gu, Bupyeong or elsewhere in Incheon, not Cheongna?',
+          a: 'Yes. Consultations are available by phone (032-288-7960) and email (ljunhyek@naver.com) anywhere in Incheon. For an in-person meeting, please book in advance and visit our Cheongna office.' },
+        { q: 'Is there a fee for the first consultation?',
+          a: 'Your first consultation is provided at no charge. You can reach us by phone, email or the consultation form on this website, and a patent attorney personally replies to email inquiries within one business day.' },
+        { q: 'How much does a patent filing cost?',
+          a: 'Attorney fees (VAT separate) are KRW 1.5–2 million for filing (including the request for examination), no charge for a written opinion or amendment in response to an office action, and KRW 1.5 million for registration. KIPO official fees are separate: about KRW 100,000–150,000 for filing, KRW 150,000–250,000 for the request for examination, and KRW 100,000–300,000 for registration. The exact amount may vary with the technology and its complexity, so we confirm it after a consultation.' },
+        { q: 'Can you also handle trademark and design registration?',
+          a: 'Yes. We help with patent and utility model filings across fields such as mechanical, electrical and electronic, IT and bio technology, as well as trademark registration and design protection, all in one place.' },
+        { q: 'Can you file in connection with government support programs?',
+          a: 'Yes. We support linkage with programs such as IP Narae, IP Didimdol, the Incheon Intellectual Property Center and Incheon Technopark. Our lead attorney has founded a company and worked with these programs himself, so we build a filing plan that fits your business schedule.' },
+        { q: 'What are your consultation hours, and how do I get to your office?',
+          a: 'We consult weekdays from 09:00 to 18:00, with evening and weekend consultations available by appointment. Please book in advance for an in-person visit. You can use the building’s underground parking, and we register your parking for in-person consultations. By bus (702, 2-1, etc.), get off at the Cheongna Central Eillin Garden stop — a 3–5 minute walk.' }
+    ];
+%>
+<script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: nhFaqsEn.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+}).replace(/</g, '\\u003c') %></script>
+<section class="sec sec-ice" id="faq">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">FAQ · Frequently Asked Questions</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq reveal">
+      <% nhFaqsEn.forEach(f => { %>
+      <details>
+        <summary><span class="q-mark">Q</span><%= f.q %><span class="plus" aria-hidden="true"></span></summary>
+        <p class="ans"><%= f.a %></p>
+      </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec sec-navy" id="contact" style="padding-bottom:clamp(64px,7vw,96px)">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Contact · Request a Consultation</p>
+        <h2 class="big-copy" style="color:#fff">From your first consultation,<br><span class="accent">the attorney</span> handles it personally.</h2>
+        <p class="lead-copy" style="color:#D3DEEA">Tell us what you want to protect, and our lead attorney will give you a first opinion and estimated cost personally. You will hear from us within 24 hours on weekdays.</p>
+        <dl class="contact-info">
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div><dt>Phone</dt><dd><strong><a href="tel:032-288-7960">032-288-7960</a></strong><small>Weekdays 09:00–18:00 · Evenings and weekends by appointment</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <div><dt>Email</dt><dd><strong><a href="mailto:ljunhyek@naver.com">ljunhyek@naver.com</a></strong><small>Replies from the attorney within 24 hours on weekdays</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div><dt>Location</dt><dd><strong>#279, Bldg. 103, 26 Cheongna Canal-ro 288beon-gil, Seohae-gu, Incheon</strong><small>2F, Bldg. 103, Cheongna Sun &amp; Builder Terrace · Visits by appointment</small></dd></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div><dt>Parking &amp; Transit</dt><dd>Underground parking in the building · Parking registration provided for in-person consultations<small>Bus 702, 2-1 and others — Cheongna Central Eillin Garden stop, 3–5 min walk</small></dd></div>
+          </div>
+        </dl>
+      </div>
+
+      <div class="form-card reveal d1">
+        <h3>Request a Consultation</h3>
+        <p>Leave your details below, and a patent attorney will review them and contact you.</p>
+        <form id="consultForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="dd3c9ad5-1802-4bd1-b7e6-397002308afa">
+          <input type="hidden" name="redirect" value="https://unicpat.com/thanks">
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Name <span class="req">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="req">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            </div>
+            <div class="field">
+              <label for="f-type">What do you want to protect?</label>
+              <select id="f-type" name="inquiry_type">
+                <option value="">I’m not sure yet</option>
+                <option value="tech">Technology · Product function (patent / utility model)</option>
+                <option value="brand">Brand · Name (trademark)</option>
+                <option value="design">Product appearance · Design</option>
+                <option value="dispute">Dispute · Warning letter</option>
+                <option value="support">Startup · Government support</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-msg">Message <span class="req">*</span></label>
+              <textarea id="f-msg" name="message" placeholder="Tell us what the technology or brand is and what stage you are at." required></textarea>
+            </div>
+          </div>
+          <label class="consent" for="f-consent">
+            <input id="f-consent" name="privacy_consent" type="checkbox" required>
+            <span>We keep your personal information, ideas and trademark details strictly confidential. You agree to the collection and use of your name, phone number, email and message until the consultation is complete, for the purpose of replying to your inquiry. You may refuse consent; if you do, consultation services may be limited.</span>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-navy" type="submit">Submit Request <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="form-hint">Or call <a href="tel:032-288-7960" style="font-weight:700;color:var(--navy)">032-288-7960</a></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function () {
+    document.documentElement.classList.add('js');
+    /* Scroll reveal (same motion as the Korean page) */
+    var reveals = document.querySelectorAll('.nh-home .reveal');
+    if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+        reveals.forEach(function (el) { io.observe(el); });
+    }
+})();
+</script>
