@@ -497,13 +497,20 @@
 </section>
 
 <%
+    // 영어 메인: 뉴스레터 제목이 번역되지 않고 남아 있으면(한글) 알려진 회차는 영어 제목으로 바꿔 보여 준다
+    const nhNewsFallbackEn = [
+        { date: '2026.12.21', title: '[Unic Patent Insights · December] Do you need an employee invention policy? The Invention Promotion Act every SME CEO should know', link: '/newsletter/7' },
+        { date: '2026.11.16', title: '[Unic Patent Insights · November] Patent accelerated examination, provisional filings and priority claims — how do they differ?', link: '/newsletter/6' },
+        { date: '2026.10.23', title: '[Unic Patent Insights · October] Does selling parts alone count as patent infringement?', link: '/newsletter/2' }
+    ];
+    const nhNewsTitleEn = {};
+    nhNewsFallbackEn.forEach(n => { nhNewsTitleEn[n.link] = n.title; });
     const nhNewslettersEn = (typeof newsletters !== 'undefined' && newsletters && newsletters.length)
-        ? newsletters.slice(0, 3)
-        : [
-            { date: '2026.12.21', title: '[Unic Patent Insights · December] Do you need an employee invention policy? The Invention Promotion Act every SME CEO should know', link: '/newsletter/7' },
-            { date: '2026.11.16', title: '[Unic Patent Insights · November] Patent accelerated examination, provisional filings and priority claims — how do they differ?', link: '/newsletter/6' },
-            { date: '2026.10.23', title: '[Unic Patent Insights · October] Does selling parts alone count as patent infringement?', link: '/newsletter/2' }
-        ];
+        ? newsletters.slice(0, 3).map((n, i) => {
+            const koTitle = /[\uac00-\ud7a3]/.test(n.title || '');
+            return { ...n, title: koTitle ? (nhNewsTitleEn[n.link] || 'Unic Patent Insights · Newsletter') : n.title };
+        })
+        : nhNewsFallbackEn;
 %>
 <section class="sec" id="insights">
   <div class="container">
