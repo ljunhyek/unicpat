@@ -352,3 +352,6 @@ a.b-sit:hover h3{color:var(--accent)}
 /* 첫 화면 큰 문장은 파란색, 위 소개 문구는 사이트 강조색(주황 갈색)으로 (2026-12-21 사용자 요청) */
 .b-home .b-hero h1.b-rot{color:#1D4ED8}
 .b-home .b-tagline-blue{color:var(--accent)}
+
+/* 휴대폰에서도 큰 문장의 줄 나눔(br)을 그대로 보여 줌 (2026-12-21 사용자 요청) */
+@media (max-width:720px){.b-hero h1.b-rot br{display:inline}}
