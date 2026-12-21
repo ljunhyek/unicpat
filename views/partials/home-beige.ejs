@@ -81,7 +81,14 @@
     const homeCases = allCases.filter(c => (kindCount[c.kind] = (kindCount[c.kind] || 0) + 1) <= 2).slice(0, 6);
     allCases.forEach(c => { if (homeCases.length < 6 && !homeCases.includes(c)) homeCases.push(c); });
     const homeReviews = typeof reviewList !== 'undefined' ? reviewList : [];
-    const bClients = en ? ['SAIT', 'Cheil Industries', 'Hyosung Chemical', 'KAIST', 'GIST', 'Sogang Univ.'] : ['삼성종합기술원', '제일모직', '효성화학', 'KAIST', '광주과학기술원', '서강대'];
+    // 유니크 소개(about.ejs '특허 출원')에 적힌 곳. 로고는 public/images/clients (위키미디어 공용·각 기관 홈페이지에서 받음)
+    const bClients = [
+        ['삼성전자', 'Samsung Electronics', 'samsung.svg'], ['삼성종합기술원', 'SAIT', 'samsung.svg'], ['제일모직', 'Cheil Industries', 'samsung.svg'],
+        ['효성화학', 'Hyosung Chemical', 'hyosung-chem.png'], ['카이스트', 'KAIST', 'kaist.svg'], ['광주과학기술원', 'GIST', 'gist.png'],
+        ['서강대', 'Sogang Univ.', 'sogang.png'], ['전북대', 'Jeonbuk Nat’l Univ.', 'jbnu.png'], ['호서대', 'Hoseo Univ.', 'hoseo.png'],
+        ['가천대', 'Gachon Univ.', 'gachon.png'], ['한국광기술원', 'KOPTI', 'kopti.png'], ['한국에너지기술연구원', 'KIER', 'kier.png'],
+        ['한국가스안전공사', 'Korea Gas Safety Corp.', 'kgs.svg'], ['전주생물소재연구소', 'Jeonju Biomaterials Institute', '']
+    ].map(([ko, enName, logo]) => ({ name: en ? enName : ko, logo }));
     const bUrgent = en ? null : govProjects.find(g => typeof g.daysLeft === 'number' && g.daysLeft >= 0) || govProjects[0];
     const T = (ko, e) => en ? e : ko;
 %>
@@ -153,7 +160,10 @@
 
 <!-- 출원 경험 -->
 <section class="b-clients" aria-label="<%= T('대표 변리사 출원 경험', 'Filing experience of our lead attorney') %>">
-    <div class="b-wrap"><b><%= T('대표 변리사 출원 경험', 'Our lead attorney has filed for') %></b><% bClients.forEach(c => { %><span><%= c %></span><% }) %></div>
+    <div class="b-wrap"><b><%= T('대표 변리사 출원 경험', 'Our lead attorney has filed for') %></b></div>
+    <div class="b-marquee">
+        <% [0, 1].forEach(copy => { %><ul class="b-logos"<%- copy ? ' aria-hidden="true"' : '' %>><% bClients.forEach(c => { %><li><% if (c.logo) { %><img src="/images/clients/<%= c.logo %>" alt="<%= copy ? '' : c.name %>"><% } %><span><%= c.name %></span></li><% }) %></ul><% }) %>
+    </div>
 </section>
 
 <!-- 상황별 안내 -->
