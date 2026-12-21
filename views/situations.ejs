@@ -22,6 +22,10 @@
     .sit-c a:hover{color:var(--teal)}
     .sit-c a.sit-guide{background:var(--navy);color:var(--paper)}
     .sit-c a.sit-guide:hover{background:var(--teal);color:#fff}
+    /* 화살표: 홈 '상황별 안내'와 같은 동그란 파란 아이콘 (2026-12-21) */
+    .sit-c a.sit-guide{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .sit-ico{flex:none;width:32px;height:32px;border-radius:50%;background:#1D4ED8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85);transition:transform .15s,background-color .15s}
+    .sit-c a.sit-guide:hover .sit-ico{transform:translateX(3px);background-color:var(--accent,#B23A0B)}
     .sit-cta{background:var(--navy);color:var(--paper);border-radius:16px;padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
     .sit-cta h2{color:var(--paper);margin:0;font-size:clamp(22px,2.4vw,28px)}
     .sit-cta p{margin:6px 0 0;color:#C9D1E3}
@@ -42,7 +46,7 @@
             <article class="sit-c">
                 <h3><%= it.card.q %></h3>
                 <p><%= it.card.a %></p>
-                <a href="/situations/<%= it.slug %>" class="sit-guide"><%= en ? 'Read more' : '자세히 보기' %> · <%= it.title %> →</a>
+                <a href="/situations/<%= it.slug %>" class="sit-guide"><span><%= en ? 'Read more' : '자세히 보기' %> · <%= it.title %></span><i class="sit-ico" aria-hidden="true"></i></a>
             </article>
             <% }) %>
         </div>
