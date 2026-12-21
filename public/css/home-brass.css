@@ -339,7 +339,10 @@ body.u-home-ko .quick-fab, body.u-home-page .quick-fab{display:none}
   .nh-home .hero-inner{padding:30px 0 48px}
   .nh-home .cta-row{gap:10px}
   .nh-home .cta-row .btn{flex:1 1 auto;padding:14px 18px}
-  .nh-home .hero .cta-row-sub .btn{flex:1 1 42%;padding:11px 14px;font-size:13.5px}
+  .nh-home .hero .cta-row-sub{gap:8px}
+  .nh-home .hero .cta-row-sub .btn{flex:1 1 42%;padding:11px 10px;font-size:13px;gap:6px}
+  .nh-home .hero .cta-row-sub .btn .ic{width:15px;height:15px}
+  .nh-home .hero .cta-row-sub .btn .ic-ext{width:12px;height:12px}
   .nh-home .sec{padding:60px 0}
   .nh-home .sec-head{margin-bottom:32px}
   .nh-home .sit-grid, .nh-home .svc-grid, .nh-home .case-grid, .nh-home .ins-grid, .nh-home .price-grid, .nh-home .review-grid, .nh-home .form-grid{grid-template-columns:1fr}
