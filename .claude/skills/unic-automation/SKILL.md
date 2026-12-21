@@ -42,9 +42,10 @@ API 비용을 쓰지 않기 위해(사용자 결정) 서버에서 AI를 부르�
 , 강조 *단어*),"sub","steps":[2~3개 흐름 상자]},"en":{…}}` (영문 제목이 길면 `"size":54`). 여러 장은 PIL로 한 장에 모아 Read로 눈으로 확인
    (make.js·unique-mark.png는 scripts/thumb에 있음. 결과는 spec과 같은 폴더에 생김. Chrome·Python PIL 필요)
 6. `초안/칼럼_<글번호>.json`: `no`, `blog_title`, `title`, `body_file`, `thumbnail_file`, `title_en`, `body_file_en`, `thumbnail_file_en`, (새 글이면) `faq` — 경로는 JSON 기준 상대경로
-7. `node scripts/auto.js preview 초안/칼럼_<글번호>.json` → `초안/칼럼_<글번호>.html`, `_en.html` 검토용. **사용자가 확인한 뒤**
+7. `node scripts/auto.js preview 초안/칼럼_<글번호>.json` → `초안/칼럼_<글번호>.html`, `_en.html` 검토용.
    `node scripts/auto.js column <칼럼id> 초안/칼럼_<글번호>.json`로 DB 저장 (칸: supabase/column_article.sql, column_article_en.sql).
-   새 글은 승인 대기, **이미 공개된 글은 저장 즉시 공개 페이지에 반영**.
+   **새 글은 확인을 기다리지 말고 바로 저장**(승인 대기 상태라 공개 안 됨, 사용자 결정 2026-12-07).
+   **이미 공개된 글은 저장 즉시 공개 페이지에 반영**되므로 사용자가 확인한 뒤 저장.
 8. 블로그 성격이 아닌 글(예: 드라마 후기)은 쓰지 말고 사용자에게 칼럼에서 뺄지 묻는다.
 
 ## 2. 뉴스레터 초안 → `초안/뉴스레터_YYYY-MM.html`
