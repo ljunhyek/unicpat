@@ -348,3 +348,7 @@ a.b-sit:hover h3{color:var(--accent)}
 /* 첫 화면 큰 문장 두 줄 사이를 조금 넓힘 (2026-12-21 사용자 요청) */
 .b-hero h1.b-rot{line-height:1.34}
 @media (max-width:720px){.b-hero h1.b-rot{line-height:1.45}}
+
+/* 첫 화면 큰 문장은 파란색, 위 소개 문구는 사이트 강조색(주황 갈색)으로 (2026-12-21 사용자 요청) */
+.b-home .b-hero h1.b-rot{color:#1D4ED8}
+.b-home .b-tagline-blue{color:var(--accent)}
