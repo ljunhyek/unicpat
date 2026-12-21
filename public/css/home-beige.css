@@ -361,3 +361,6 @@ a.b-sit:hover h3{color:var(--accent)}
 a.b-sit:hover::after{right:2px;background-color:var(--accent);box-shadow:0 4px 10px rgba(178,58,11,.28)}
 .b-sit{padding-right:58px}
 @media (max-width:720px){.b-sit::after{width:32px;height:32px;top:20px;background-size:16px}.b-sit,.b-sit:nth-child(even){padding-right:46px}}
+
+/* 상황별 질문 위 분류(출시 전·분쟁 등)를 둥근 상자로 강조 (2026-12-21 사용자 요청) */
+.b-sit .b-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#FCEDE5;border:1px solid #F3D3C2;color:var(--accent);font-size:13px;font-weight:800;line-height:1.5}
