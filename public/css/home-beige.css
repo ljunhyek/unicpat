@@ -355,3 +355,9 @@ a.b-sit:hover h3{color:var(--accent)}
 
 /* 휴대폰에서도 큰 문장의 줄 나눔(br)을 그대로 보여 줌 (2026-12-21 사용자 요청) */
 @media (max-width:720px){.b-hero h1.b-rot br{display:inline}}
+
+/* 상황별 질문 옆 화살표를 동그란 아이콘으로 (2026-12-21 사용자 요청) */
+.b-sit::after{content:"";right:6px;top:26px;width:36px;height:36px;border-radius:50%;background:#1D4ED8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 4px 10px rgba(29,78,216,.25)}
+a.b-sit:hover::after{right:2px;background-color:var(--accent);box-shadow:0 4px 10px rgba(178,58,11,.28)}
+.b-sit{padding-right:58px}
+@media (max-width:720px){.b-sit::after{width:32px;height:32px;top:20px;background-size:16px}.b-sit,.b-sit:nth-child(even){padding-right:46px}}
