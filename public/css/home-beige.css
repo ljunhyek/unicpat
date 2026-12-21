@@ -364,3 +364,9 @@ a.b-sit:hover::after{right:2px;background-color:var(--accent);box-shadow:0 4px 1
 
 /* 상황별 질문 위 분류(출시 전·분쟁 등)를 둥근 상자로 강조 (2026-12-21 사용자 요청) */
 .b-sit .b-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#FCEDE5;border:1px solid #F3D3C2;color:var(--accent);font-size:13px;font-weight:800;line-height:1.5}
+
+/* 등록 사례 '자세히 보기'를 흰 버튼 + 동그란 파란 화살표로 강조 (2026-12-21 사용자 요청, PC·휴대폰 공통) */
+.b-case .b-case-link{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 6px 6px 18px;border-radius:999px;background:#fff;border:1px solid rgba(29,78,216,.25);color:#1D4ED8;font-size:15px;font-weight:800;box-shadow:0 3px 10px rgba(21,35,63,.08);transition:.15s}
+.b-case-ico{flex:none;width:32px;height:32px;border-radius:50%;background:#1D4ED8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;transition:.15s}
+.b-case .b-case-link:hover{color:var(--accent);border-color:rgba(178,58,11,.35)}
+.b-case .b-case-link:hover .b-case-ico{background-color:var(--accent);transform:translateX(2px)}

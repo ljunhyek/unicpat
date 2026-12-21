@@ -19,7 +19,7 @@
                     <dt><%= cEn ? 'Solution' : '해결' %></dt><dd><%= c.solve %></dd>
                     <dt class="b-res"><%= cEn ? 'Result' : '결과' %></dt><dd class="b-res"><%= c.result %><% if (c.regNo) { %> · 등록번호 <%= c.regNo %><% } %><% if (c.period) { %> · <%= c.period %><% } %></dd>
                 </dl>
-                <% const href = c.slug ? "/cases/" + c.slug : c.link; if (href) { %><a class="b-case-link" href="<%= href %>"<%- href.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : "" %>><%= cEn ? 'Read the case →' : '자세히 보기 →' %></a><% } %>
+                <% const href = c.slug ? "/cases/" + c.slug : c.link; if (href) { %><a class="b-case-link" href="<%= href %>"<%- href.startsWith("http") ? " target=\"_blank\" rel=\"noopener\"" : "" %>><%= cEn ? 'Read the case' : '자세히 보기' %><i class="b-case-ico" aria-hidden="true"></i></a><% } %>
             </article>
             <% }) %>
         </div>
