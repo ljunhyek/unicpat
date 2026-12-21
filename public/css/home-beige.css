@@ -335,3 +335,12 @@ a.b-sit:hover h3{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.b-rot>span{transition:none}}
 .b-home .b-tagline-blue{color:#1D4ED8;font-size:20px;font-weight:800}
 @media (max-width:720px){.b-home .b-tagline-blue{font-size:17px}}
+
+/* 등록 사례 카드: 연한 파스텔 바탕을 돌아가며 (2026-12-21 사용자 요청) */
+.b-card.b-case{background:var(--pc,#fff);border-color:var(--pcl,var(--line))}
+.b-case:nth-child(6n+1){--pc:#EEF4FC;--pcl:#DCE7F6}
+.b-case:nth-child(6n+2){--pc:#EEF7F1;--pcl:#D9EDE0}
+.b-case:nth-child(6n+3){--pc:#FCF1EA;--pcl:#F3DFD1}
+.b-case:nth-child(6n+4){--pc:#F3F0FA;--pcl:#E3DDF3}
+.b-case:nth-child(6n+5){--pc:#FBF6E6;--pcl:#EFE5C7}
+.b-case:nth-child(6n+6){--pc:#FCEFF2;--pcl:#F2DCE1}
