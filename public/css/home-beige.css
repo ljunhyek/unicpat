@@ -325,5 +325,5 @@ a.b-sit:hover h3{color:var(--accent)}
   .b-mprof a:focus-visible{outline-color:var(--accent-2)}
 }
 
-/* 휴대폰: '지금 어떤 상황이신가요?' 질문 문장을 파란색으로 (2026-12-21 사용자 요청) */
-@media (max-width:720px){.b-home .b-sit h3{color:#1D4ED8}}
+/* '지금 어떤 상황이신가요?' 질문 문장을 파란색으로 (2026-12-21 사용자 요청, PC·휴대폰 공통) */
+.b-home .b-sit h3{color:#1D4ED8}
