@@ -57,6 +57,28 @@
             <span><%= lang === 'en' ? 'Call' : '전화상담' %></span>
         </a>
     </nav>
+    <script>
+        // 한국어 서브페이지(sub-brass-sample): 모바일 상담 바로가기가 첫 화면의 버튼·글을 가리지 않도록
+        // 첫 화면에서는 숨기고, 어느 정도 내려간 뒤에 컴팩트하게 보여 준다. (모양은 sub-brass.css)
+        (function () {
+            var fab = document.querySelector('.quick-fab');
+            if (!fab || !document.body.classList.contains('sub-brass-sample')) return;
+            var ticking = false;
+            function update() {
+                ticking = false;
+                var y = window.scrollY || window.pageYOffset || 0;
+                var scrollable = document.documentElement.scrollHeight - window.innerHeight > 80;
+                fab.classList.toggle('is-on', !scrollable || y > 160);
+            }
+            function onScroll() {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            window.addEventListener('load', update);
+            update();
+        })();
+    </script>
 
     <!-- 공통 클라이언트 JavaScript -->
     <script src="/js/load.js"></script>

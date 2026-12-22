@@ -153,7 +153,7 @@ app.use('/admin', purgePages, adminRoutes);
 const FILE_LIKE_RE = /\.[a-z0-9]{1,5}$|^\/(\.|wp-|cgi-bin)/i;
 app.use((req, res) => {
     if (FILE_LIKE_RE.test(req.path)) return res.status(404).type('text').send('Not Found');
-    res.status(404).render('404', { title: '페이지를 찾을 수 없습니다' });
+    res.status(404).render('404', { title: '페이지를 찾을 수 없습니다', noSubBrass: true });
 });
 
 

@@ -85,12 +85,16 @@
     <link rel="stylesheet" href="/css/site.css?v=20261218b">
     <link rel="stylesheet" href="/css/services.css?v=20261210">
     <%
-        // 2026-12-22: 서브페이지 디자인 샘플 3개(특허·상표·비용 안내, 한국어)에만 네이비·브래스 다듬기를 입힌다.
-        // 나머지 페이지에는 아무 영향이 없도록 body 클래스와 CSS 파일을 이 세 곳에서만 붙인다.
+        // 2026-12-22: 한국어 서브페이지 전체(메인 제외)에 네이비·브래스·페이퍼 다듬기를 입힌다.
+        // 영문(/en) 페이지와 메인(/), 간단한 안내·수신거부·404 화면에는 영향이 없도록 한다.
         const samplePath = typeof pagePath !== 'undefined' ? pagePath : '';
-        const samplePolish = lang !== 'en' && ['/patent', '/trademark', '/price'].includes(samplePath);
+        const plainSubPage = ['/subscribe', '/thanks', '/thanks-subscribe', '/unsubscribe'].includes(samplePath);
+        const samplePolish = lang !== 'en' && samplePath !== '/' && !plainSubPage && !(typeof noSubBrass !== 'undefined' && noSubBrass);
+        // 맨 아래 상담 띠(남색 바탕 + 브래스 버튼)를 쓰는 대표 서비스·비용 페이지
+        const ctaPaths = ['/patent', '/trademark', '/price', '/design', '/startup', '/dispute-transfer'];
+        const subBrassCta = samplePolish && ctaPaths.includes(samplePath);
     %>
-    <% if (samplePolish) { %><link rel="stylesheet" href="/css/sub-brass.css?v=20261222a"><% } %>
+    <% if (samplePolish) { %><link rel="stylesheet" href="/css/sub-brass.css?v=20261222b"><% } %>
 </head>
 <%
     // 지금 보고 있는 메뉴: 주소로 판단 (/column/123 → 유니크 칼럼)
@@ -101,7 +105,7 @@
     const label = o => isEn ? (o.en || o.ko) : o.ko;
     const curSection = (menuShown.find(m => itemsOf(m).some(i => !i.anchor && (curPath === i.href || curPath.startsWith(i.href + '/')))) || {}).key;
 %>
-<body class="u-site<%= curPath === '/' ? (isEn ? ' u-home-page' : ' u-home-ko') : '' %><%= curSection === 'service' ? ' u-svcpage' : '' %><%= samplePolish ? ' sub-brass-sample' : '' %>">
+<body class="u-site<%= curPath === '/' ? (isEn ? ' u-home-page' : ' u-home-ko') : '' %><%= curSection === 'service' ? ' u-svcpage' : '' %><%= samplePolish ? ' sub-brass-sample' : '' %><%= subBrassCta ? ' sub-brass-cta' : '' %>">
     <a class="u-skip" href="#main"><%= isEn ? 'Skip to main content' : '본문 바로가기' %></a>
     <!-- lang 값을 클라이언트 JS에 전달 -->
     <script>window.SITE_LANG = '<%= lang %>';</script>
