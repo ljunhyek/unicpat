@@ -376,10 +376,10 @@ router.get('/gov-support', async (req, res) => {
 // Contact Us 페이지
 router.get('/contact', (req, res) => {
     res.render('contact', {
-        title: '상담 신청 | 인천 변리사 특허·상표 무료 상담',
+        title: '상담 신청 | 인천 변리사 특허·상표 상담',
         titleEn: 'Contact a Patent Attorney in Incheon, Korea',
         descriptionEn: 'Contact Unic Patent & Law Firm in Cheongna, Incheon, Korea by phone, email or form. A patent attorney replies personally, and your first consultation is free.',
-        description: '인천 청라 유니크 특허사무소 상담 신청. 전화 032-288-7960, 메일, 상담 신청 폼으로 문의하시면 변리사가 직접 답변드립니다. 첫 상담은 무료이며, 예약 후 청라 사무실에서 방문 상담도 가능합니다.'
+        description: '인천 청라 유니크 특허사무소 상담 신청. 전화 032-288-7960, 메일, 상담 신청 폼으로 문의하시면 변리사가 직접 답변드립니다. 첫 상담은 별도 비용 없이 진행하며, 예약 후 청라 사무실에서 방문 상담도 가능합니다.'
     });
 });
 
@@ -516,10 +516,10 @@ router.get('/patent', (req, res) => {
 
 router.get('/trademark', (req, res) => {
     res.render('trademark', {
-        title: '인천 상표등록 | 상표출원 절차와 비용, 등록 가능성 무료 검토',
+        title: '인천 상표등록 | 상표출원 절차와 비용, 등록 가능성 검토',
         titleEn: 'Trademark Registration',
         descriptionEn: 'Trademark registration in Korea with Unic Patent & Law Firm, Incheon: protect your brand name and logo, with the filing process, costs per class and fee reductions.',
-        description: '인천 청라 유니크 특허사무소의 상표등록 안내. 상호·브랜드·로고 등록 가능성 검토는 무료이며, 상표출원 절차와 비용(1상품류 기준), 관납료 감면, 10년 갱신까지 인천 변리사가 직접 챙겨 드립니다.',
+        description: '인천 청라 유니크 특허사무소의 상표등록 안내. 상호·브랜드·로고의 등록 가능성을 먼저 검토하고, 상표출원 절차와 비용(1상품류 기준), 관납료 감면, 10년 갱신까지 인천 변리사가 직접 챙겨 드립니다.',
     });
 });
 
@@ -528,7 +528,7 @@ router.get('/design', (req, res) => {
         title: '인천 디자인등록 | 디자인 출원 절차와 비용',
         titleEn: 'Design Registration',
         descriptionEn: 'Design registration in Korea with Unic Patent & Law Firm, Incheon. Protect the look of your products and packaging and stop copycats: process and costs explained.',
-        description: '인천 청라 유니크 특허사무소의 디자인등록 안내. 제품 외형과 패키지 디자인을 디자인권으로 보호해 모방 제품을 막습니다. 디자인 출원 절차와 비용, 등록 가능성 무료 검토까지 인천 변리사가 직접 상담합니다.',
+        description: '인천 청라 유니크 특허사무소의 디자인등록 안내. 제품 외형과 패키지 디자인을 디자인권으로 보호해 모방 제품을 막습니다. 디자인 출원 절차와 비용, 등록 가능성 검토까지 인천 변리사가 직접 상담합니다.',
     });
 });
 
