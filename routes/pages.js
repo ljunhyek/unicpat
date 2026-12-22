@@ -378,7 +378,7 @@ router.get('/contact', (req, res) => {
     res.render('contact', {
         title: '상담 신청 | 인천 변리사 특허·상표 상담',
         titleEn: 'Contact a Patent Attorney in Incheon, Korea',
-        descriptionEn: 'Contact Unic Patent & Law Firm in Cheongna, Incheon, Korea by phone, email or form. A patent attorney replies personally, and your first consultation is free.',
+        descriptionEn: 'Contact Unic Patent & Law Firm in Cheongna, Incheon, Korea by phone, email or form. A patent attorney replies personally, and your first consultation is offered at no extra cost.',
         description: '인천 청라 유니크 특허사무소 상담 신청. 전화 032-288-7960, 메일, 상담 신청 폼으로 문의하시면 변리사가 직접 답변드립니다. 첫 상담은 별도 비용 없이 진행하며, 예약 후 청라 사무실에서 방문 상담도 가능합니다.'
     });
 });
