@@ -3,91 +3,47 @@
     // 카드는 lib/situation-guides.js의 글(card.q·card.a)에서 만든다 — 카드를 누르면 홈페이지 안의 글이 열린다
     const en = lang === 'en';
     const groups = guideGroups.map(gr => ({ ...gr, items: guides.filter(g => g.group === gr.id) }));
-    const totalGuides = guides.length;
 %>
-<%
-    // 검색엔진용 구조화 데이터: 목록 페이지, 이동 경로, 글 목록
-    const sitLd = [{
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: en ? 'Korean Patent & Trademark Guides by Situation' : '상황별 안내',
-        description: en ? 'What you need to know in each situation, from Unic Patent & Law Firm in Incheon, Korea.' : '제품 출시 전 출원부터 심사 대응, 등록 후 관리, 분쟁, 자금·창업까지. 인천 청라 유니크 특허사무소가 상황별로 정리한 안내 목록입니다.',
-        inLanguage: en ? 'en' : 'ko',
-        url: canonicalUrl,
-        mainEntity: {
-            '@type': 'ItemList',
-            numberOfItems: totalGuides,
-            itemListElement: (en ? guides : guides.map(g => ({ title: g.title, slug: g.slug }))).map((g, i) => ({
-                '@type': 'ListItem', position: i + 1,
-                name: g.title,
-                url: siteUrl + (en ? '/en' : '') + '/situations/' + g.slug
-            }))
-        }
-    }, {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-            { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: siteUrl + (en ? '/en' : '/') },
-            { '@type': 'ListItem', position: 2, name: en ? 'Your Situation' : '상황별 안내', item: siteUrl + (en ? '/en/situations' : '/situations') }
-        ]
-    }];
-%>
-<script type="application/ld+json"><%- JSON.stringify(sitLd).replace(/</g, '\\u003c') %></script>
 <%- include('partials/page-top', { key: 'situations' }) %>
 <style>
-    .sit-bg{background:linear-gradient(180deg,#F6F3EC 0%,#FBF9F5 52%,#F6F3EC 100%);border-top:1px solid #E7E0D2;border-bottom:1px solid #E7E0D2}
-    .sit{--sit-navy:#0E2440;--sit-brass:#C29B4A;--sit-brass-d:#8E6B25;--sit-paper:#F6F3EC;--sit-line:#E2DED4;--sit-ink:#1B2836;--sit-muted:#5B6B7B;
-        max-width:1200px;margin:0 auto;padding:52px 24px 96px;color:var(--sit-ink)}
-    .sit-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sit-brass-d)}
-    .sit-count{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--sit-brass);font-size:12px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--sit-navy)}
-    .sit-lead{font-size:17px;line-height:1.75;color:var(--sit-muted);max-width:780px;margin:0 0 28px}
-    .sit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px;position:sticky;top:80px;z-index:5;background:var(--sit-paper);padding:10px 0;border-bottom:1px solid transparent}
-    .sit-tabs a{min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:0 18px;border:1px solid #D8D0BE;border-radius:999px;background:#fff;font-weight:700;font-size:15px;color:var(--sit-navy);transition:background .15s,border-color .15s,color .15s}
-    .sit-tabs a b{font-size:12px;font-weight:800;color:var(--sit-brass-d)}
-    .sit-tabs a:hover{background:var(--sit-navy);border-color:var(--sit-navy);color:#fff}
-    .sit-tabs a:hover b{color:#E7D8B4}
+    .sit{max-width:1200px;margin:0 auto;padding:48px 24px 96px;color:var(--navy)}
+    .sit-lead{font-size:17px;color:var(--muted);max-width:760px;margin:0 0 28px}
+    .sit-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;position:sticky;top:80px;z-index:5;background:var(--paper);padding:10px 0}
+    .sit-tabs a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #CFC9BC;border-radius:999px;background:#fff;font-weight:700;font-size:15px}
+    .sit-tabs a:hover{background:var(--navy);border-color:var(--navy);color:var(--paper)}
     .sit-g{scroll-margin-top:160px;margin-bottom:56px}
-    .sit-g-head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px;padding-bottom:12px;border-bottom:2px solid var(--sit-navy)}
-    .sit-g-head h2{font-size:clamp(24px,2.6vw,32px);margin:0;color:var(--sit-navy)}
-    .sit-g-head span{margin-left:auto;font-size:13px;font-weight:800;color:var(--sit-brass-d);white-space:nowrap}
-    .sit-g>p{margin:0 0 20px;color:var(--sit-muted)}
+    .sit-g h2{font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
+    .sit-g>p{margin:0 0 20px;color:var(--muted)}
     .sit-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-    .sit-c{background:#fff;border:1px solid var(--sit-line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-    .sit-c:hover{transform:translateY(-3px);box-shadow:0 16px 34px -22px rgba(14,36,64,.35);border-color:var(--sit-brass)}
-    .sit-c .sit-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sit-brass-d);background:rgba(194,155,74,.14);border-radius:2px;padding:3px 8px}
-    .sit-c h3{margin:0;font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--sit-navy);letter-spacing:-.02em}
-    .sit-c p{margin:0;font-size:15px;line-height:1.7;color:#374151}
-    .sit-c a{margin-top:auto;font-size:14px;font-weight:700;background:var(--sit-paper);border-radius:8px;padding:10px 12px;color:var(--sit-navy)}
-    .sit-c a:hover{color:var(--sit-brass-d)}
-    .sit-c a.sit-guide{background:var(--sit-navy);color:#fff}
-    .sit-c a.sit-guide:hover{background:var(--sit-brass);color:var(--sit-navy)}
+    .sit-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+    .sit-c h3{margin:0;font-family:var(--serif);font-size:20px;line-height:1.4}
+    .sit-c p{margin:0;font-size:15px;color:#374151}
+    .sit-c a{margin-top:auto;font-size:14px;font-weight:700;background:var(--paper);border-radius:8px;padding:10px 12px}
+    .sit-c a:hover{color:var(--teal)}
+    .sit-c a.sit-guide{background:var(--navy);color:var(--paper)}
+    .sit-c a.sit-guide:hover{background:var(--teal);color:#fff}
     /* 화살표: 홈 '상황별 안내'와 같은 동그란 파란 아이콘 (2026-12-21) */
     .sit-c a.sit-guide{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .sit-ico{flex:none;width:32px;height:32px;border-radius:50%;background:#1D4ED8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.85);transition:transform .15s,background-color .15s}
-    .sit-c a.sit-guide:hover .sit-ico{transform:translateX(3px);background-color:var(--sit-brass)}
-    .sit-cta{background:var(--sit-navy);color:#F6F3EC;border-radius:12px;padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-top:4px solid var(--sit-brass)}
-    .sit-cta h2{color:#fff;margin:0;font-size:clamp(22px,2.4vw,28px)}
+    .sit-c a.sit-guide:hover .sit-ico{transform:translateX(3px);background-color:var(--accent,#B23A0B)}
+    .sit-cta{background:var(--navy);color:var(--paper);border-radius:16px;padding:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+    .sit-cta h2{color:var(--paper);margin:0;font-size:clamp(22px,2.4vw,28px)}
     .sit-cta p{margin:6px 0 0;color:#C9D1E3}
-    .sit-cta .u-btn{background:var(--sit-brass);color:var(--sit-navy);font-weight:800}
-    .sit-cta .u-btn:hover{background:#D2AC5C;color:var(--sit-navy)}
-    @media (max-width:720px){.sit{padding:36px 18px 72px}.sit-tabs{top:64px;flex-wrap:nowrap;overflow-x:auto}.sit-tabs a{flex:none}.sit-list{grid-template-columns:1fr}.sit-g-head{flex-wrap:wrap}.sit-g-head span{margin-left:0}}
+    @media (max-width:720px){.sit-tabs{top:64px;flex-wrap:nowrap;overflow-x:auto}.sit-tabs a{flex:none}.sit-list{grid-template-columns:1fr}}
 </style>
-<div class="sit-bg">
 <div class="sit">
-    <p class="sit-eyebrow"><%= en ? 'Situation Guide' : 'Situation Guide · 상황별 안내' %><span class="sit-count"><%= en ? totalGuides + ' guides' : '전체 ' + totalGuides + '개 안내' %></span></p>
-    <h1 style="font-size:clamp(28px,3vw,38px);margin:0 0 12px;color:var(--sit-navy)"><%= en ? 'What situation are you in?' : '지금 어떤 상황이신가요?' %></h1>
-    <p class="sit-lead"><%= en ? 'These are the situations that come up most often in our consultations. Pick yours to see what you need to know, with a detailed guide written by our patent attorney.' : '상담에서 자주 나오는 상황을 단계별로 묶었습니다. 내 상황을 고르면 꼭 알아야 할 것과 변리사가 직접 정리한 자세한 글을 바로 볼 수 있습니다.' %></p>
+    <h1 style="font-size:clamp(28px,3vw,38px);margin:0 0 12px"><%= en ? 'What situation are you in?' : '지금 어떤 상황이신가요?' %></h1>
+    <p class="sit-lead"><%= en ? 'These are the situations that come up most often in our consultations. Pick yours to see what you need to know, with a detailed guide written by our patent attorney.' : '상담에서 자주 나오는 상황만 묶었습니다. 내 상황을 고르면 꼭 알아야 할 것과 변리사가 직접 정리한 자세한 글을 바로 볼 수 있습니다.' %></p>
     <nav class="sit-tabs" aria-label="<%= en ? 'Choose a situation' : '상황 고르기' %>">
-        <% groups.forEach(g => { %><a href="#<%= g.id %>"><%= g.name %> <b><%= g.items.length %></b></a><% }) %>
+        <% groups.forEach(g => { %><a href="#<%= g.id %>"><%= g.name %></a><% }) %>
     </nav>
     <% groups.forEach(g => { %>
     <section class="sit-g" id="<%= g.id %>">
-        <div class="sit-g-head"><h2><%= g.name %></h2><span><%= g.items.length %><%= en ? ' guides' : '개 안내' %></span></div>
+        <h2><%= g.name %></h2>
         <p><%= g.lead %></p>
         <div class="sit-list">
             <% g.items.forEach(it => { %>
             <article class="sit-c">
-                <span class="sit-tag"><%= g.name %></span>
                 <h3><%= it.card.q %></h3>
                 <p><%= it.card.a %></p>
                 <a href="/situations/<%= it.slug %>" class="sit-guide"><span><%= en ? 'Read more' : '자세히 보기' %> · <%= it.title %></span><i class="sit-ico" aria-hidden="true"></i></a>
@@ -97,9 +53,8 @@
     </section>
     <% }) %>
     <div class="sit-cta">
-        <div><h2><%= en ? 'Don’t see your situation?' : '내 상황이 여기 없나요?' %></h2><p><%= en ? 'Our lead patent attorney listens to you directly and gives you a first opinion.' : '대표 변리사가 직접 듣고 1차 의견을 드립니다.' %></p></div>
-        <a href="/contact" class="u-btn u-btn-navy"><%= en ? 'Request a consultation' : '상담 신청' %></a>
+        <div><h2><%= en ? 'Don’t see your situation?' : '내 상황이 여기 없나요?' %></h2><p><%= en ? 'Your first consultation is free. Our lead patent attorney listens to you directly and gives you a first opinion.' : '첫 상담은 무료입니다. 대표 변리사가 직접 듣고 1차 의견을 드립니다.' %></p></div>
+        <a href="/contact" class="u-btn u-btn-navy" style="background:var(--teal)"><%= en ? 'Request a free consultation' : '무료 상담 신청' %></a>
     </div>
-</div>
 </div>
 <%- include('partials/footer') %>

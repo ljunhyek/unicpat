@@ -109,12 +109,6 @@ body.u-home-ko .quick-fab, body.u-home-page .quick-fab{display:none}
 .nh-home .sec-navy .sec-head .lead{color:#D3DEEA}
 .nh-home .sec-head.center .lead{margin-left:auto;margin-right:auto}
 .nh-home .sec-note{margin-top:26px;font-size:13.5px;color:var(--muted)}
-.nh-home .sit-all{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:26px}
-.nh-home .sit-all .sec-note{margin-top:0;flex:1 1 340px}
-.nh-home .sit-all-btn{padding:13px 22px;font-size:14.5px;background:#fff;border-color:var(--brass);color:var(--navy);white-space:nowrap}
-.nh-home .sit-all-btn:hover{border-color:var(--navy);background:var(--ice);transform:translateY(-1px)}
-.nh-home .sit-all-btn .ic{color:var(--brass-d)}
-@media (max-width:720px){.nh-home .sit-all{gap:12px}.nh-home .sit-all-btn{width:100%;padding:13px 16px}}
 .nh-home .sec-navy .sec-note{color:var(--muted-l)}
 .nh-home .sit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .nh-home .sit-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 22px 20px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative}

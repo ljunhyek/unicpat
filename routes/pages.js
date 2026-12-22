@@ -121,8 +121,7 @@ router.get('/', async (req, res) => {
             newsletters: homeNewsletters,
             govProjects: homeProjects,
             caseList: require('../lib/cases').CASES.filter(c => !c.hideOnHome).map(c => lang === 'en' ? require('../lib/en').caseEn(c) : c),
-            reviewList: lang === 'en' ? require('../lib/en').reviewsEn(require('../lib/cases').REVIEWS) : require('../lib/cases').REVIEWS,
-            guideCount: require('../lib/situation-guides').GUIDES.length
+            reviewList: lang === 'en' ? require('../lib/en').reviewsEn(require('../lib/cases').REVIEWS) : require('../lib/cases').REVIEWS
         });
     } catch (err) {
         console.error('Homepage error:', err);
@@ -455,7 +454,7 @@ router.get('/situations', (req, res) => {
     res.render('situations', {
         guideGroups: GROUPS, guides: GUIDES,
         title: '상황별 안내 | 출원 전·심사 중·등록 후·분쟁·자금',
-        description: '제품 출시 전 출원, BM특허, 직무발명 규정, 거절이유통지, 연차료, 상표권 침해 경고장, 상표 무효심판, 불사용취소심판, 특허로 정책자금 받기까지. 인천 청라 유니크 특허사무소가 상황별로 꼭 알아야 할 것을 정리했습니다.'
+        description: '제품 출시 전 출원, 이미 판매 중인 제품, 거절이유통지, 연차료, 상표권 침해 경고장, 무권리자 출원, 특허로 정책자금 받기까지. 인천 청라 유니크 특허사무소가 상황별로 꼭 알아야 할 것을 정리했습니다.'
     });
 });
 
@@ -660,11 +659,6 @@ const SITEMAP_PAGES = [
 const SITEMAP_LASTMOD = {
     '/': '2026-12-22', '/incheon': '2026-12-22', '/about': '2026-12-22',
     '/price': '2026-12-22', '/patent': '2026-12-22', '/trademark': '2026-12-22', '/design': '2026-12-22',
-    '/situations': '2026-12-22',
-    '/situations/bm-patent-app-platform': '2026-12-22',
-    '/situations/employee-invention-policy': '2026-12-22',
-    '/situations/trademark-invalidation-import': '2026-12-22',
-    '/situations/trademark-non-use-cancellation': '2026-12-22',
     '/en': '2026-12-22', '/en/price': '2026-12-22', '/en/trademark': '2026-12-22', '/en/design': '2026-12-22', '/en/patent': '2026-12-22'
 };
 
