@@ -655,6 +655,13 @@ const SITEMAP_PAGES = [
     ['/startup', 'monthly', '0.8'], ['/dispute-transfer', 'monthly', '0.8'], ['/subscribe', 'monthly', '0.5']
 ];
 
+// 주요 페이지 최신 수정일 — 검색엔진이 바뀐 내용을 빨리 다시 수집하도록 <lastmod>로 표시
+const SITEMAP_LASTMOD = {
+    '/': '2026-12-22', '/incheon': '2026-12-22', '/about': '2026-12-22',
+    '/price': '2026-12-22', '/patent': '2026-12-22', '/trademark': '2026-12-22', '/design': '2026-12-22',
+    '/en': '2026-12-22', '/en/price': '2026-12-22', '/en/trademark': '2026-12-22', '/en/design': '2026-12-22', '/en/patent': '2026-12-22'
+};
+
 router.get('/sitemap.xml', async (req, res) => {
     const [{ data, error }, colRes, nlRes] = await Promise.all([
         supabase.rpc('newsletter_archive_list'),
@@ -671,11 +678,12 @@ router.get('/sitemap.xml', async (req, res) => {
         && !sentTitles.has(newsletterTitleKey(n.title)));
     const columns = withColumnLinks((colRes.data || []).map(c => ({ ...c, summary_ready: true })));
     const url = (loc, extra) => `  <url><loc>${res.locals.siteUrl}${loc}</loc>${extra}</url>`;
+    const lastmodTag = loc => SITEMAP_LASTMOD[loc] ? `<lastmod>${SITEMAP_LASTMOD[loc]}</lastmod>` : '';
     const urls = [
-        ...SITEMAP_PAGES.map(([loc, freq, priority]) => url(loc, `<changefreq>${freq}</changefreq><priority>${priority}</priority>`)),
+        ...SITEMAP_PAGES.map(([loc, freq, priority]) => url(loc, `${lastmodTag(loc)}<changefreq>${freq}</changefreq><priority>${priority}</priority>`)),
         // 영어 페이지 (/en/...) — 영어 검색에 따로 색인되도록
         ...SITEMAP_PAGES.filter(([loc]) => EN_PAGES.has(loc) || require('../lib/en').hasEnArticle(loc))
-            .map(([loc, freq]) => url(enPath(loc), `<changefreq>${freq}</changefreq><priority>0.5</priority>`)),
+            .map(([loc, freq]) => url(enPath(loc), `${lastmodTag(enPath(loc))}<changefreq>${freq}</changefreq><priority>0.5</priority>`)),
         ...columns.map(c => {
             const edited = c.updated_at ? kstDate(c.updated_at).replace(/\./g, '-') : '';
             const lastmod = [c.published_on, edited].filter(Boolean).sort().pop();
