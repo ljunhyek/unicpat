@@ -84,6 +84,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
     <link rel="stylesheet" href="/css/site.css?v=20261218b">
     <link rel="stylesheet" href="/css/services.css?v=20261210">
+    <%
+        // 2026-12-22: 서브페이지 디자인 샘플 3개(특허·상표·비용 안내, 한국어)에만 네이비·브래스 다듬기를 입힌다.
+        // 나머지 페이지에는 아무 영향이 없도록 body 클래스와 CSS 파일을 이 세 곳에서만 붙인다.
+        const samplePath = typeof pagePath !== 'undefined' ? pagePath : '';
+        const samplePolish = lang !== 'en' && ['/patent', '/trademark', '/price'].includes(samplePath);
+    %>
+    <% if (samplePolish) { %><link rel="stylesheet" href="/css/sub-brass.css?v=20261222a"><% } %>
 </head>
 <%
     // 지금 보고 있는 메뉴: 주소로 판단 (/column/123 → 유니크 칼럼)
@@ -94,7 +101,7 @@
     const label = o => isEn ? (o.en || o.ko) : o.ko;
     const curSection = (menuShown.find(m => itemsOf(m).some(i => !i.anchor && (curPath === i.href || curPath.startsWith(i.href + '/')))) || {}).key;
 %>
-<body class="u-site<%= curPath === '/' ? (isEn ? ' u-home-page' : ' u-home-ko') : '' %><%= curSection === 'service' ? ' u-svcpage' : '' %>">
+<body class="u-site<%= curPath === '/' ? (isEn ? ' u-home-page' : ' u-home-ko') : '' %><%= curSection === 'service' ? ' u-svcpage' : '' %><%= samplePolish ? ' sub-brass-sample' : '' %>">
     <a class="u-skip" href="#main"><%= isEn ? 'Skip to main content' : '본문 바로가기' %></a>
     <!-- lang 값을 클라이언트 JS에 전달 -->
     <script>window.SITE_LANG = '<%= lang %>';</script>
