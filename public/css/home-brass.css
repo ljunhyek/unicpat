@@ -185,7 +185,7 @@ body.u-home-ko .quick-fab, body.u-home-page .quick-fab{display:none}
 .nh-home .sup-emblem .k{font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--brass);text-transform:uppercase}
 .nh-home .sup-emblem h3{margin-top:12px;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.42}
 .nh-home .sup-emblem p{margin-top:12px;font-size:13.5px;color:#C7D3E0;line-height:1.7}
-.nh-home .sup-amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.nh-home .sup-amounts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
 .nh-home .sup-amounts div{background:rgba(255,255,255,.06);border:1px solid var(--line-dark);border-radius:3px;padding:12px 12px;min-width:0}
 .nh-home .sup-amounts strong{display:block;font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:800;color:var(--brass-l);letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
 .nh-home .sup-amounts span{display:block;font-size:11.5px;color:var(--muted-l);margin-top:4px;line-height:1.45}
