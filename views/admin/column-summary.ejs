@@ -16,7 +16,7 @@
 
     <h1 class="text-2xl font-bold mt-4">칼럼 글 편집</h1>
     <p class="text-gray-600 mt-1"><%= post.title %></p>
-    <p class="text-sm mt-1"><a href="<%= post.url %>" target="_blank" class="text-blue-600 hover:underline">블로그 원문 보기 ↗</a></p>
+    <p class="text-sm mt-1"><a href="<%= post.url %>" target="_blank" class="text-blue-600 hover:underline"><%= /blog\.naver\.com\/unicpat\/\d+/.test(post.url || '') ? '블로그 원문 보기 ↗' : '칼럼 주소 보기 ↗' %></a></p>
 
     <% if (saved) { %>
         <div class="bg-green-50 border border-green-200 text-green-800 p-3 rounded-lg text-sm mt-4">저장했습니다.</div>

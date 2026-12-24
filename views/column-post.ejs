@@ -198,11 +198,14 @@
         </section>
 
         <% if (!en) { %>
+        <% const blogSource = /blog\.naver\.com\/unicpat\/\d+/.test(String(post.url || '')); %>
         <p class="text-sm text-gray-500 mt-6" style="word-break: keep-all;">
-            <% if (bodyHtml) { %>
+            <% if (blogSource && bodyHtml) { %>
             이 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#C2410C] underline hover:no-underline">네이버 블로그 글 ↗</a>을 바탕으로 다시 정리했습니다.
-            <% } else { %>
+            <% } else if (blogSource) { %>
             판례·사례와 표로 정리한 전체 글은 <a href="<%= post.url %>" target="_blank" rel="noopener" class="text-[#C2410C] underline hover:no-underline">네이버 블로그 원문 ↗</a>에서 볼 수 있습니다.
+            <% } else { %>
+            이 글은 유니크 특허법률사무소 변리사가 직접 쓴 칼럼입니다.
             <% } %>
             새 칼럼은 <a href="/subscribe" class="text-[#C2410C] underline hover:no-underline">월간 뉴스레터</a>로도 받아보실 수 있습니다.
         </p>

@@ -4,7 +4,7 @@ const { createAnonClient } = require('../lib/supabase');
 const { translatePostTitles } = require('../lib/translate');
 const { sortByDateDesc, currentByDeadline, daysLeft } = require('../lib/sort');
 const { UUID_RE, TEST_TOKEN, archiveHtml, sendSignupNotice } = require('../lib/newsletter-mailer');
-const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, koOnlyColumn, parseFaq, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
+const { COLUMN_LIST_FIELDS, COLUMN_POST_FIELDS, renderBodyHtml, bodyLeadText, decodeDataUri, withColumnLinks, koOnlyColumn, parseFaq, columnUrlCandidates, CATEGORY_NAMES, CATEGORY_NAMES_EN } = require('../lib/columns');
 const { dataImages } = require('../lib/newsletter-import');
 const { EN_PAGES, hasEnPage, enPath } = require('../lib/i18n');
 // 큰 PNG/JPG → 같은 해상도의 가벼운 WebP (원본 주소 → WebP 주소). 원본 파일은 이미 보낸 메일이 쓰므로 그대로 둠
@@ -213,9 +213,10 @@ router.get('/column/:cat(strategy|patent|trademark)', (req, res, next) =>
     renderColumnList(req, res, next, COLUMN_CATEGORIES.find(c => c.id === req.params.cat)));
 
 // 칼럼 글 페이지: 블로그 글의 요약 + 블로그 전체 글 링크 (관리자가 요약을 '공개'한 글만)
+// url은 네이버 블로그 글 주소이거나, 블로그 없이 홈페이지에만 올린 칼럼이면 홈페이지 주소(/column/번호)
 router.get('/column/:no(\\d+)', async (req, res, next) => {
     const find = fields => supabase.from('columns').select(fields)
-        .eq('url', `https://blog.naver.com/unicpat/${req.params.no}`)
+        .in('url', columnUrlCandidates(req.params.no))
         .eq('summary_ready', true)
         .maybeSingle();
     let { data: post, error } = await find(COLUMN_POST_FIELDS);
@@ -253,7 +254,7 @@ router.get('/column/:no(\\d+)', async (req, res, next) => {
 router.get('/column/:no(\\d+)/:file(thumbnail|thumbnail-en).jpg', async (req, res, next) => {
     const field = req.params.file === 'thumbnail-en' ? 'thumbnail_en' : 'thumbnail';
     const { data } = await supabase.from('columns').select(field)
-        .eq('url', `https://blog.naver.com/unicpat/${req.params.no}`)
+        .in('url', columnUrlCandidates(req.params.no))
         .eq('summary_ready', true)
         .maybeSingle();
     const image = data && decodeDataUri(data[field]);
