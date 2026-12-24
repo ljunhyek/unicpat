@@ -157,13 +157,13 @@ router.post('/add', requireLogin, async (req, res) => {
   try {
     switch (type) {
       case 'column': {
-        // Get current max sort_order
-        const { data: maxRow } = await supabase
+        // 새 칼럼은 목록 맨 앞(최신)에 오도록 가장 작은 sort_order보다 1 작게 (블로그에서 가져오기와 같은 방식)
+        const { data: minRow } = await supabase
           .from('columns')
           .select('sort_order')
-          .order('sort_order', { ascending: false })
+          .order('sort_order', { ascending: true })
           .limit(1);
-        const nextOrder = (maxRow && maxRow.length > 0) ? maxRow[0].sort_order + 1 : 0;
+        const nextOrder = (minRow && minRow.length > 0) ? minRow[0].sort_order - 1 : 0;
 
         await supabase.from('columns').insert({
           title,
