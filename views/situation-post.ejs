@@ -13,7 +13,7 @@
         datePublished: guide.date,
         dateModified: guide.updated || guide.date,
         author: { '@type': 'Person', name: en ? 'Junhyeok Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + (en ? '/en/about' : '/about') },
-        publisher: { '@type': 'Organization', name: en ? 'Unic Patent & Law Firm' : '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        publisher: { '@type': 'Organization', '@id': siteUrl + '/#organization', name: en ? 'Unic Patent & Law Firm' : '유니크 특허사무소', alternateName: en ? ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', '유니크특허법률사무소'] : ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', 'Unic Patent & Law Firm'], logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
         mainEntityOfPage: canonicalUrl,
         ...(sources.length ? { citation: sources.map(c => ({ '@type': c.type, name: en ? c.en : c.ko, url: c.url })) } : {})
     }, {

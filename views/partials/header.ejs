@@ -39,14 +39,23 @@
     <meta property="og:image" content="<%= siteUrl %><%= pageOgImage || '/images/unic_logo.png' %>">
     <meta property="og:locale" content="<%= lang === 'en' ? 'en_US' : 'ko_KR' %>">
     <meta name="twitter:card" content="<%= pageOgImage ? 'summary_large_image' : 'summary' %>">
-    <% if (canonicalUrl === siteUrl + '/' || canonicalUrl === siteUrl + '/en') { const ldEn = lang === 'en'; %>
+    <%
+    // 2026-12-25: '유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소' 표기를 검색엔진이 같은 공식 브랜드로 인식하도록 구조화 데이터 보강
+    const ldFront = canonicalUrl === siteUrl + '/' || canonicalUrl === siteUrl + '/en';
+    const ldEn = lang === 'en';
+    const brandAlt = ldEn
+        ? ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', '유니크특허법률사무소']
+        : ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', 'Unic Patent & Law Firm'];
+    %>
+    <% if (ldFront) { %>
     <script type="application/ld+json">
     <%- JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'LegalService',
+        '@id': siteUrl + '/#organization',
         name: ldEn ? 'Unic Patent & Law Firm' : '유니크 특허사무소',
         legalName: '유니크특허법률사무소',
-        alternateName: ldEn ? ['유니크 특허사무소', '유니크특허법률사무소'] : ['유니크특허법률사무소', 'Unic Patent & Law Firm'],
+        alternateName: brandAlt,
         url: canonicalUrl,
         logo: siteUrl + '/images/unic_logo.png',
         image: siteUrl + '/images/unic_logo.png',
@@ -76,6 +85,18 @@
             'https://map.naver.com/p/entry/place/35886703',
             'https://www.youtube.com/channel/UCL54RRPri0hOAINC61MT6RA'
         ]
+    }).replace(/</g, '\\u003c') %>
+    </script>
+    <script type="application/ld+json">
+    <%- JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': siteUrl + (ldEn ? '/en#website' : '/#website'),
+        name: ldEn ? 'Unic Patent & Law Firm' : '유니크 특허사무소',
+        alternateName: brandAlt,
+        url: canonicalUrl,
+        inLanguage: ldEn ? 'en' : 'ko-KR',
+        publisher: { '@id': siteUrl + '/#organization' }
     }).replace(/</g, '\\u003c') %>
     </script>
     <% } %>

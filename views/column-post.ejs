@@ -49,7 +49,7 @@
         inLanguage: en ? 'en' : 'ko',
         datePublished: post.published_on || undefined,
         author: { '@type': 'Person', name: en ? 'Junhyek Lee' : '이준혁', jobTitle: en ? 'Patent Attorney' : '변리사', url: siteUrl + '/about' },
-        publisher: { '@type': 'Organization', name: '유니크 특허사무소', logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
+        publisher: { '@type': 'Organization', '@id': siteUrl + '/#organization', name: '유니크 특허사무소', alternateName: en ? ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', '유니크특허법률사무소'] : ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', 'Unic Patent & Law Firm'], logo: { '@type': 'ImageObject', url: siteUrl + '/images/unic_logo.png' } },
         image: ogImage ? siteUrl + ogImage : undefined,
         mainEntityOfPage: pageUrl
     }, {
