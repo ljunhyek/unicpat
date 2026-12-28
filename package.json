@@ -1,7 +1,7 @@
 {
   "name": "unic-patent-website",
   "version": "1.0.0",
-  "description": "Unic Patent Law Firm dynamic website powered by Node.js and Express.",
+  "description": "Unic Patent Law Office dynamic website powered by Node.js and Express.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

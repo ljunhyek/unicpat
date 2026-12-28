@@ -6,7 +6,7 @@
     <%
         // 검색 결과에서 잘리지 않도록: 영어 제목은 짧을 때만 사무소 이름을 붙이고, 설명은 160자 안에서 단어 단위로 자름
         const enTitle = typeof titleEn !== 'undefined' ? titleEn : title;
-        const enFullTitle = enTitle.length <= 35 ? enTitle + ' - Unic Patent & Law Firm' : enTitle;
+        const enFullTitle = enTitle.length <= 35 ? enTitle + ' - Unic Patent & Law Office' : enTitle;
         const clip = t => t.length <= 160 ? t : t.slice(0, 158).replace(/[\s,.:;-]+\S*$/, '') + '…';
     %>
     <% if (lang === 'en') { %>
@@ -27,7 +27,7 @@
     <% if (googleVerification) { %><meta name="google-site-verification" content="<%= googleVerification %>"><% } %>
     <% if (naverVerification) { %><meta name="naver-site-verification" content="<%= naverVerification %>"><% } %>
     <meta property="og:type" content="<%= typeof ogType !== 'undefined' && ogType ? ogType : 'website' %>">
-    <meta property="og:site_name" content="<%= lang === 'en' ? 'Unic Patent & Law Firm' : '유니크 특허사무소' %>">
+    <meta property="og:site_name" content="<%= lang === 'en' ? 'Unic Patent & Law Office' : '유니크 특허사무소' %>">
     <% if (lang === 'en') { %>
     <meta property="og:title" content="<%= enFullTitle %>">
     <% } else { %>
@@ -44,8 +44,8 @@
     const ldFront = canonicalUrl === siteUrl + '/' || canonicalUrl === siteUrl + '/en';
     const ldEn = lang === 'en';
     const brandAlt = ldEn
-        ? ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', '유니크특허법률사무소']
-        : ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', 'Unic Patent & Law Firm'];
+        ? ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', '유니크특허법률사무소', 'Unic Patent & Law Firm']
+        : ['유니크 특허', '유니크 특허사무소', '유니크 특허법률사무소', '유니크특허', '유니크특허사무소', 'Unic Patent & Law Firm', 'Unic Patent & Law Office'];
     %>
     <% if (ldFront) { %>
     <script type="application/ld+json">
@@ -53,7 +53,7 @@
         '@context': 'https://schema.org',
         '@type': 'LegalService',
         '@id': siteUrl + '/#organization',
-        name: ldEn ? 'Unic Patent & Law Firm' : '유니크 특허사무소',
+        name: ldEn ? 'Unic Patent & Law Office' : '유니크 특허사무소',
         legalName: '유니크특허법률사무소',
         alternateName: brandAlt,
         url: canonicalUrl,
@@ -92,7 +92,7 @@
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         '@id': siteUrl + (ldEn ? '/en#website' : '/#website'),
-        name: ldEn ? 'Unic Patent & Law Firm' : '유니크 특허사무소',
+        name: ldEn ? 'Unic Patent & Law Office' : '유니크 특허사무소',
         alternateName: brandAlt,
         url: canonicalUrl,
         inLanguage: ldEn ? 'en' : 'ko-KR',
@@ -140,7 +140,7 @@
     </div>
     <header class="u-head">
         <div class="u-wrap u-head-in">
-            <a href="/" class="u-logo" aria-label="<%= isEn ? 'Unic Patent & Law Firm home' : '유니크 특허사무소 홈' %>">
+            <a href="/" class="u-logo" aria-label="<%= isEn ? 'Unic Patent & Law Office home' : '유니크 특허사무소 홈' %>">
                 <img src="/images/unique-mark.png" alt="" width="34" height="34">
                 <span><b><%= isEn ? 'Unic' : '유니크' %></b><small><%= isEn ? 'Patent Firm' : '특허사무소' %></small></span>
             </a>

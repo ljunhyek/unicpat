@@ -1,10 +1,10 @@
-# 유니크 특허사무소 (유니크특허법률사무소, Unic Patent & Law Firm)
+# 유니크 특허사무소 (유니크특허법률사무소, Unic Patent & Law Office)
 
 > 인천 청라에 있는 특허사무소입니다. 2004년 변리사 시험에 합격한 20년 경력의 이준혁 대표 변리사가 특허·실용신안·상표·디자인 출원과 심사 대응, 심판·분쟁을 상담부터 등록까지 직접 맡습니다. 상담은 대표 변리사가 직접 하며, 비용은 진행 전에 항목별로 안내합니다.
 
 ## 사무소 기본 정보
 
-- 정식 상호: 유니크특허법률사무소 (홈페이지 표기: 유니크 특허사무소, 영문: Unic Patent & Law Firm)
+- 정식 상호: 유니크특허법률사무소 (홈페이지 표기: 유니크 특허사무소, 영문: Unic Patent & Law Office)
 - 개업: 2014년 8월
 - 주소: 인천광역시 서해구 청라커낼로 288번길 26, 청라썬앤빌더테라스 103동 2층 279호
 - 전화: 032-288-7960
@@ -67,4 +67,4 @@
 
 ## English
 
-Unic Patent & Law Firm is a patent firm in Cheongna, Incheon, Korea. Patent attorney Junhyeok Lee (licensed 2004) personally handles patent, utility model, trademark and design filings in Korea. English site: https://www.unicpat.com/en (contact: https://www.unicpat.com/en/contact).
+Unic Patent & Law Office is a patent firm in Cheongna, Incheon, Korea. Patent attorney Junhyeok Lee (licensed 2004) personally handles patent, utility model, trademark and design filings in Korea. English site: https://www.unicpat.com/en (contact: https://www.unicpat.com/en/contact).
