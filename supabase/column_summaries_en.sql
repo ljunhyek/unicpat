@@ -137,7 +137,7 @@ where url = 'https://blog.naver.com/unicpat/224235771123';
 
 update public.columns set
 title_en = $$Introducing ipbot1.com: Check Your Patent Fees and Filing Status in Real Time$$,
-summary_en = $$This column introduces ipbot1.com, a patent lookup service developed by Unic Patent Firm. With just a business registration number or patent customer number, you can check your registered patents, pending applications and annuity fees in one place.
+summary_en = $$This column introduces ipbot1.com, a patent lookup service developed by Unic Patent & Law Office. With just a business registration number or patent customer number, you can check your registered patents, pending applications and annuity fees in one place.
 
 For each registered patent, the service shows whether annuity fees have been paid, any unpaid amounts, the fee and due date, the late-payment period and the reinstatement period, based on the latest Korean IP Office data. The applications menu lists granted, rejected and pending applications, and lets you download the list and full patent documents (PDF).
 
