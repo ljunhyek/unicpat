@@ -118,19 +118,38 @@
 @media (max-width:1080px){.gv-body{padding:32px 32px 90px}.gv-now{grid-template-columns:1fr 1fr}.gv-rnd{grid-template-columns:1fr;gap:40px}}
 @media (max-width:720px){.gv-body{padding:28px 20px 80px}.gv-now{grid-template-columns:1fr}.gv-card{min-height:0}
   .gv-table thead{display:none}.gv-table tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.gv-table th,.gv-table td{display:block;border:0;padding:3px 0;width:auto!important}.gv-table .r{text-align:left}}
+.gv-asof{display:inline-block;margin-top:16px;font-size:13px;font-weight:800;letter-spacing:0;color:var(--navy);background:var(--aqua);padding:5px 12px}
+.gv-sub{margin:38px 0 14px;font-size:20px;font-weight:800;color:var(--navy)}
+.gv-table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line)}
+.gv-table-wrap .gv-table thead th{white-space:nowrap}
+.gv-table td strong{color:var(--navy)}
+.gv-table a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.gv-table tbody th small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:3px}
+.gv-note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
+.gv-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gv-link{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:#fff;padding:20px 22px;text-decoration:none;transition:.2s}
+.gv-link:hover{border-color:var(--navy);box-shadow:0 18px 40px -24px rgba(14,34,54,.35);transform:translateY(-2px)}
+.gv-link b{color:var(--navy);font-weight:800;line-height:1.55;word-break:keep-all}
+.gv-link span{font-size:13px;color:var(--teal);font-weight:700}
+.gv-src{list-style:none;padding:0;margin:0;border-top:2px solid var(--navy)}
+.gv-src li{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7;word-break:keep-all}
+.gv-src a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gv-src a:hover{color:var(--teal)}
+@media (max-width:720px){.gv-links{grid-template-columns:1fr}}
 </style>
 
 <%- include('partials/page-top', { key: 'gov' }) %>
 <section class="u-intro">
-    <h1>정부지원사업</h1>
-    <p>인천 기업이 활용할 수 있는 특허·상표 지원사업을 안내하고, 국가 R&amp;D 지원사업 신청에 필요한 특허 관련 자료를 제공하며, 과제 준비부터 제안서 작성, 선정 및 결과보고서까지 함께 고민하고 작성합니다.</p>
+    <h1>2027 정부지원사업</h1>
+    <p>인천 기업과 스타트업이 활용할 수 있는 2027년 특허·상표·디자인 지원사업과 창업·국가 R&amp;D 통합공고를 한눈에 정리합니다. 과제 준비부터 제안서 IP 전략, 선정 후 성과물 출원·결과보고서까지 함께 챙겨 드립니다.</p>
+    <p class="gv-asof">2027년 1월 2일 기준 · 2027 통합공고 반영</p>
 </section>
 
 <div class="gv-body">
-    <!-- 지금 신청할 수 있는 사업 (마감 임박순) -->
+    <!-- 2027 지금 신청·주목할 사업 -->
     <section class="gv-sec" id="now">
         <div class="gv-head">
-            <div><div class="u-eyebrow">Open Now</div><h2>지금 신청할 수 있는 사업</h2><p>접수 중이거나 곧 열리는 지원사업 공고입니다. 마감이 가까운 순서이며, 인천 지역 기관 공고는 '인천' 표시를 붙였습니다.</p></div>
+            <div><div class="u-eyebrow">Open Now</div><h2>지금 신청·주목할 2027년 사업</h2><p>2027년 1월 2일 기준 접수 중이거나 곧 열리는 사업입니다. 공고 일정은 변동될 수 있으니 신청 전 공식 공고문을 확인해 주세요.</p></div>
         </div>
         <% if (govProjects.length) { %>
         <div class="gv-now">
@@ -148,31 +167,95 @@
             </a>
             <% }) %>
         </div>
-        <% } else { %>
-        <div class="gv-empty">지금 접수 중인 공고가 없습니다. 새 공고가 올라오면 뉴스레터로 알려 드립니다.</div>
         <% } %>
+
+        <h3 class="gv-sub">지금 접수 중 (KEIT · 융자)</h3>
+        <div class="gv-table-wrap">
+        <table class="gv-table">
+            <thead><tr><th>구분</th><th>사업명</th><th>일정·상태</th><th class="r">공식 링크</th></tr></thead>
+            <tbody>
+                <tr><td>융자</td><td>창업기업지원자금(1조 6,898억)·재창업융자(1,200억)</td><td><strong>2027.01.04 접수 시작</strong></td><td class="r"><a href="https://www.kosmes.or.kr/nsh/map/main.do" target="_blank" rel="noopener noreferrer">kosmes.or.kr ↗</a></td></tr>
+                <tr><td>KEIT 기획</td><td>2027 유망시험서비스개발사업 인터넷공시</td><td><strong>~2027.01.08 접수 중</strong></td><td class="r"><a href="https://itech.keit.re.kr/bsnsancm/retrieveSbjtPlnnAncmList.do" target="_blank" rel="noopener noreferrer">itech.keit.re.kr ↗</a></td></tr>
+                <tr><td>KEIT 수요</td><td>27년 기계장비산업기술개발(AI팩토리) 수요조사</td><td><strong>~2027.01.08 접수 중</strong></td><td class="r"><a href="https://itech.keit.re.kr/bsnsancm/retrieveSbjtPlnnAncmList.do" target="_blank" rel="noopener noreferrer">itech.keit.re.kr ↗</a></td></tr>
+                <tr><td>KEIT 수요</td><td>조선해양 중장기 R&amp;D 로드맵 수요조사</td><td><strong>~2027.01.14 접수 중</strong></td><td class="r"><a href="https://itech.keit.re.kr/bsnsancm/retrieveSbjtPlnnAncmList.do" target="_blank" rel="noopener noreferrer">itech.keit.re.kr ↗</a></td></tr>
+                <tr><td>KEIT 수요</td><td>2027 국가 제조데이터 라이브러리 수요조사</td><td><strong>~2027.01.29 접수 중</strong></td><td class="r"><a href="https://itech.keit.re.kr/bsnsancm/retrieveSbjtPlnnAncmList.do" target="_blank" rel="noopener noreferrer">itech.keit.re.kr ↗</a></td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <h3 class="gv-sub">곧 열리는 2027년 1~3월 핵심 공고 (예정)</h3>
+        <div class="gv-table-wrap">
+        <table class="gv-table">
+            <thead><tr><th>구분</th><th>사업명</th><th>2027 예산 (신규)</th><th>공고 예정</th></tr></thead>
+            <tbody>
+                <tr><td>창업 3년 이내</td><td>초기창업패키지</td><td>469.2억</td><td>1월</td></tr>
+                <tr><td>창업 3~7년</td><td>창업도약패키지</td><td>585억</td><td>1월</td></tr>
+                <tr><td>기술·신산업</td><td>초격차 스타트업 / 팁스(TIPS) R&amp;D</td><td>1,563.2억 / 6,699억(신규 1,390.6억)</td><td>1월</td></tr>
+                <tr><td>재창업</td><td>재도전성공패키지 (학교·응원은 4월)</td><td>469억</td><td>1월</td></tr>
+                <tr><td>예비창업</td><td>모두의 창업 프로젝트 <em>(예창패 재편)</em></td><td>4,411억 (신규 4,221억)</td><td>2~3월</td></tr>
+                <tr><td>지역창업</td><td>지역창업패키지(창업도시) / 창업중심대학</td><td>1,700억 / 1,082억</td><td>2월</td></tr>
+                <tr><td><strong>IP 신규</strong></td><td><strong>IP전략패키지 · 청년 IP바우처</strong></td><td><strong>141억 · 32억</strong></td><td><strong>1~2월</strong></td></tr>
+                <tr><td><strong>인천 · IP</strong></td><td><strong>인천지식재산센터 권리화·IP나래·긴급지원</strong></td><td>지역 공고별 상이</td><td>연초~수시</td></tr>
+                <tr><td><strong>인천 · 특화</strong></td><td><strong>인천 방산혁신클러스터 창업지원</strong></td><td><strong>18억 (신규)</strong></td><td>세부 공고 예정</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="gv-note">※ 공고 예정 월과 예산은 2027년 창업지원사업 통합공고 기준이며, 실제 모집공고일과 지원 한도는 바뀔 수 있습니다.</p>
+
         <div class="gv-help">
             <p><b>어떤 사업에 맞는지 모르겠다면,</b> 상담에서 사업 단계에 맞는 지원사업을 함께 찾아 드립니다.</p>
             <a class="u-btn u-btn-navy" href="/contact">상담 신청</a>
         </div>
     </section>
 
-    <!-- 기관별 지원사업 -->
-    <% if (programTypes.length) { %>
+    <!-- 기관별 2027년 주요 지원사업 -->
     <section class="gv-sec" id="programs">
         <div class="gv-head">
-            <div><div class="u-eyebrow">Programs</div><h2>기관별 지원사업</h2><p>정부와 공공기관이 운영하는 주요 창업·지식재산 지원사업입니다.</p></div>
+            <div><div class="u-eyebrow">Programs</div><h2>기관별 2027년 주요 지원사업</h2><p>정부와 공공기관이 운영하는 2027년 주요 창업·지식재산 지원사업입니다.</p></div>
         </div>
+        <div class="gv-table-wrap">
         <table class="gv-table">
-            <thead><tr><th>주관기관</th><th>사업명</th><th class="r">사이트 바로가기</th></tr></thead>
+            <thead><tr><th>주관기관</th><th>2027년 주요 사업명</th><th class="r">공식 링크</th></tr></thead>
             <tbody>
-                <% programTypes.forEach(item => { %>
-                <tr><th><%= item.agency %></th><td><%= item.programs %></td><td class="r"><a class="u-more" href="<%= item.url %>" target="_blank" rel="noopener"><%= String(item.url || '').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '') %></a></td></tr>
-                <% }) %>
+                <tr><th>중소벤처기업부 · 창업진흥원</th><td>모두의 창업 프로젝트, 초기창업패키지, 창업도약패키지, 초격차 스타트업, 팁스(TIPS) R&amp;D, 재도전성공패키지·학교·응원, 창업중심대학, 지역창업패키지</td><td class="r"><a class="u-more" href="https://www.k-startup.go.kr" target="_blank" rel="noopener">k-startup.go.kr ↗</a></td></tr>
+                <tr><th>중소벤처기업진흥공단</th><td>창업기업지원자금(1월 4일 접수), 재창업융자, 청년창업사관학교(3월)</td><td class="r"><a class="u-more" href="https://www.kosmes.or.kr/nsh/map/main.do" target="_blank" rel="noopener">kosmes.or.kr ↗</a></td></tr>
+                <tr><th>산업통상부 · KEIT</th><td>2027 산업기술혁신사업(제조AI·소재부품·로봇·반도체·배터리·자동차·화학공정 등), 기술수요조사·인터넷공시</td><td class="r"><a class="u-more" href="https://itech.keit.re.kr/bsnsancm/retrieveSbjtPlnnAncmList.do" target="_blank" rel="noopener">itech.keit.re.kr ↗</a></td></tr>
+                <tr><th>지식재산처 · 지역지식재산센터</th><td>IP 디딤돌, IP 나래, 지식재산 긴급지원(중소기업 IP 바로지원), IP전략패키지(신규), 청년 IP바우처(신규)</td><td class="r"><a class="u-more" href="https://pms.ripc.org/" target="_blank" rel="noopener">pms.ripc.org ↗</a></td></tr>
+                <tr><th>인천테크노파크 · 인천시</th><td>인천지식재산센터 국내외 권리화·IP나래·지식재산 긴급지원(기초지자체별 확인)</td><td class="r"><a class="u-more" href="https://bizok.incheon.go.kr" target="_blank" rel="noopener">bizok.incheon.go.kr ↗</a></td></tr>
+                <tr><th>한국환경산업기술원</th><td>에코스타트업 등 친환경 창업·R&amp;D 지원</td><td class="r"><a class="u-more" href="https://www.keiti.re.kr/site/keiti/main.do" target="_blank" rel="noopener">keiti.re.kr ↗</a></td></tr>
+                <tr><th>한국지식재산보호원</th><td>국제 지재권분쟁 대응전략 지원사업</td><td class="r"><a class="u-more" href="https://www.koipa.re.kr" target="_blank" rel="noopener">koipa.re.kr ↗</a></td></tr>
+                <tr><th>한국스마트컨설팅협회</th><td>혁신 바우처, 지식서비스 R&amp;D, 소상공인 역량강화사업</td><td class="r"><a class="u-more" href="http://www.korsca.kr" target="_blank" rel="noopener">korsca.kr ↗</a></td></tr>
             </tbody>
         </table>
+        </div>
     </section>
-    <% } %>
+
+    <!-- 함께 읽으면 좋은 2027 지원사업 실무 칼럼 -->
+    <section class="gv-sec" id="columns">
+        <div class="gv-head">
+            <div><div class="u-eyebrow">Columns</div><h2>함께 읽으면 좋은 2027 지원사업 실무 칼럼</h2><p>공고 해석부터 특허 전략, 사업계획서 작성까지 2027년 준비에 바로 쓰는 칼럼입니다.</p></div>
+        </div>
+        <div class="gv-links">
+            <a class="gv-link" href="/column/224136173878"><b>2027년 창업지원사업 통합공고 총정리</b><span>칼럼 읽기 →</span></a>
+            <a class="gv-link" href="/column/224009764741"><b>[2027 스타트업 정부과제 준비] 특허 가점의 오해와 진실</b><span>칼럼 읽기 →</span></a>
+            <a class="gv-link" href="/column/224018809586"><b>[2027 R&amp;D 과제 준비] 산업부·중기부 통합 시행계획 &amp; KEIT 공고 전략</b><span>칼럼 읽기 →</span></a>
+            <a class="gv-link" href="/column/20270102"><b>2027년 국내 지식재산 권리화·정부지원사업 준비 - 인천지역 한정</b><span>칼럼 읽기 →</span></a>
+        </div>
+    </section>
+
+    <!-- 공식 통합공고 원문 모음 -->
+    <section class="gv-sec" id="sources">
+        <div class="gv-head">
+            <div><div class="u-eyebrow">Official Sources</div><h2>공식 통합공고 원문 모음</h2><p>2027년 사업의 신청 자격·예산·일정은 아래 주관기관 원문에서 최종 확인하세요.</p></div>
+        </div>
+        <ul class="gv-src">
+            <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978635" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 · 2027년 창업지원사업 통합공고(4조 6,943억 원, 2026.12.23)</a></li>
+            <li><a href="https://bizinfo.go.kr/biz/biza/selectBIZA200Detail.do?condition=&amp;cpage=1&amp;keyword=&amp;policyNewsId=NEWS_000000000001254&amp;rows=15" target="_blank" rel="noopener noreferrer">기업마당 · 2027년 창업지원 통합공고 보도자료 PDF(2026.12.24)</a></li>
+            <li><a href="https://www.motir.go.kr/kor/article/ATCLc01b2801b/71492/view" target="_blank" rel="noopener noreferrer">산업통상부 · 2027년도 산업부-중기부 R&amp;D 통합 시행계획 공고(PDF/HWPX, 2026.12.23)</a></li>
+            <li><a href="https://www.moip.go.kr/ko/kpoContentView.do?menuCd=SCD0200324" target="_blank" rel="noopener noreferrer">지식재산처 · 지식재산 긴급지원(중소기업 IP 바로지원)</a></li>
+            <li><a href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200314" target="_blank" rel="noopener noreferrer">지식재산처 · IP 나래</a> · <a href="https://kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200313" target="_blank" rel="noopener noreferrer">IP 디딤돌</a></li>
+        </ul>
+    </section>
 
     <!-- 국가 R&D · IP 지원사업 준비 -->
     <section class="gv-sec" id="rnd">
@@ -193,6 +276,7 @@
                 <div><span class="n">03</span><h3>과제 수행·결과보고</h3><p>성과물 특허 출원과 결과보고서의 IP 성과를 정리합니다.</p></div>
             </div>
         </div>
+        <p class="gv-note">유니크 특허법률사무소 · T. 032-288-7960 · 인천광역시 서해구 청라커낼로 288번길 26, 103동 279호<br>※ 세부 신청 자격·지원 한도·접수 마감일은 각 주관기관의 최신 공식 공고문을 반드시 확인해 주세요.</p>
     </section>
 </div>
 

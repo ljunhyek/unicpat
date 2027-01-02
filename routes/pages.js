@@ -363,8 +363,8 @@ router.get('/gov-support', async (req, res) => {
             supabase.from('gov_projects').select('*')
         ]);
         res.render('gov-support', {
-            title: '정부지원사업 안내 | 인천 특허 지원사업·국가 R&D 특허 컨설팅',
-            description: '인천 기업이 활용할 수 있는 특허·상표 정부지원사업과 국가 R&D 과제 특허 컨설팅 안내. 출원비용 지원사업 정보부터 과제 준비, 제안서 작성, 선정과 결과보고서까지 인천 청라 유니크 특허사무소 변리사가 함께합니다.',
+            title: '2027 정부지원사업 안내 | 인천 특허 지원사업·국가 R&D 특허 컨설팅 - 유니크 특허법률사무소',
+            description: '2027년 창업지원사업 통합공고(4조 6,943억 원), 산업부·중기부 R&D 통합 시행계획, 인천지식재산센터(IP나래·IP디딤돌·긴급지원)와 현재 접수·오픈 예정 공고를 한눈에 정리했습니다.',
             programTypes: typesRes.data || [],
             govProjects: currentByDeadline(projRes.data || []).map(p => ({ ...p, daysLeft: daysLeft(p.period) }))
         });
@@ -660,7 +660,7 @@ const SITEMAP_PAGES = [
 const SITEMAP_LASTMOD = {
     '/': '2026-12-22', '/incheon': '2026-12-22', '/about': '2026-12-22',
     '/price': '2026-12-22', '/patent': '2026-12-22', '/trademark': '2026-12-22', '/design': '2026-12-22',
-    '/en': '2026-12-22', '/en/price': '2026-12-22', '/en/trademark': '2026-12-22', '/en/design': '2026-12-22', '/en/patent': '2026-12-22'
+    '/gov-support': '2027-01-02', '/en': '2026-12-22', '/en/price': '2026-12-22', '/en/trademark': '2026-12-22', '/en/design': '2026-12-22', '/en/patent': '2026-12-22'
 };
 
 router.get('/sitemap.xml', async (req, res) => {
